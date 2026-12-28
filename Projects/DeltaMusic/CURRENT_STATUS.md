@@ -18,7 +18,7 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 ## Uploaded redstone sample audit
 - **VERIFIED** — `红石样板.zip` / world `红石方块示范` was parsed; latest visible DB has 1,445 subchunks and 30 block identifiers.
 - **VERIFIED** — Unpowered repeater palette includes four directions × delays 0–3; redstone wire includes signal 0–15; observer has 9 observed state combinations. See BLOCK_DATA.md.
-- **LIMITATION** — This uploaded archive has no current `minecraft:noteblock` palette entry or note-block BlockEntity, so it does not expose the claimed complete note pitch/instrument test layout. A separate correct note-block world/archive is needed for exact extraction.
+- **CORRECTION / OPEN ISSUE** — User confirms the same `红石方块示范` world contains the note-block pitch/instrument display and supplied a screenshot showing rows of note blocks over varied support blocks (player position `(5,14,-25)`). The previous parser did not locate the corresponding data; treat that as a parser/coverage problem, not as evidence the display is absent. Need reprocess the full world database and all relevant subchunks/BlockEntities. Exact pitch values, coordinates, and support-block mapping remain pending.
 
 ## MIDI source and schedule
 - **VERIFIED** — Original MIDI has 328 note events, 324 distinct triggers after deduplication, 248 onset time steps, duration 56.8879 seconds.

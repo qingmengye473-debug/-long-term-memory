@@ -19,3 +19,11 @@
 - [ ] Design the MIDI time scheduler while preserving the original 56.8879-second duration.
 - [ ] Generate a full pure-redstone MIDI map and test complete playback in Bedrock 26.51.
 - [ ] Retrieve the latest source/scripts and update exact script paths and reproducible commands.
+
+- [x] Validate the new instrument-aware trigger schedule: 328 source events → 328 triggers, 0 merged duplicates, 248 time steps, maximum 4 simultaneous triggers; 66 Guitar and 262 Harp triggers.
+- [ ] Design four parallel trigger lanes, with events dynamically assigned to lanes at each time step; do not permanently bind lanes to instruments.
+- [ ] Implement quartz placeholders (minecraft:quartz_block) for empty note slots; active slots must retain their note block and correct instrument support block.
+- [ ] Add one continuous quartz-block foundation layer beneath the structure.
+- [ ] Add three-block-high quartz side walls along both sides of the music corridor.
+- [ ] Generate a separate prototype world for the four-lane pulse/corridor design; never overwrite the verified repeater test world.
+- [ ] In Bedrock 26.51, verify pulse isolation, four-way simultaneous triggering, reset/retrigger behavior, and that foundation/walls/placeholders do not interfere with active note-block timbres.

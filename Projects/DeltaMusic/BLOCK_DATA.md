@@ -38,7 +38,7 @@ Source: user upload `红石样板.zip`, world name `红石方块示范`, Bedrock
   - detector rail: directions 0, 1, 3 with rail_data_bit 0
   - activator rail: directions 0, 1, 3 with rail_data_bit 0/1
 - **VERIFIED** — Other observed redstone-related identifiers include redstone_block, redstone_lamp, lit_redstone_lamp, unpowered_comparator, trip_wire, and tripwire_hook.
-- **IMPORTANT LIMITATION** — This archive's latest visible palettes contain no `minecraft:noteblock` / note-block block identifier and no current BlockEntity (`0x31`) record for a note block. Therefore this archive does NOT provide the user's claimed all-pitches / all-instruments note-block test array. It may be a separate world/archive; do not invent its coordinates or note values.
+- **PARSER DISCREPANCY — NOT RESOLVED** — The user confirms the note-block pitch/instrument array is in the same `红石方块示范` world and supplied a screenshot showing rows of note blocks over different support blocks at player position `(5,14,-25)`. The earlier SST/subchunk extraction found no current `minecraft:noteblock` palette or note-block BlockEntity in the records it examined. Do NOT conclude the world lacks note blocks. Likely causes include incomplete region/subchunk coverage, wrong record-version selection, or an extraction/parser limitation. Reinspect the full archive/database and all relevant subchunks before drawing conclusions. The screenshot confirms the display exists but does not expose exact block coordinates or NBT note values.
 
 ## Note-block instrument reference (Bedrock; web-researched 2026-12-28)
 

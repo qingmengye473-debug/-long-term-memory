@@ -1,6 +1,13 @@
 # DeltaMusic Experiment Log
 
 ## 2026-12-28 — Uploaded redstone sample archive audit
+- **CORRECTED** — First pass missed note blocks because it inspected the SSTable without replaying the active WAL. Reprocessed the re-uploaded archive by parsing `000005.ldb` and then applying all `000006.log` WriteBatch operations by sequence number.
+- **VERIFIED** — SST has 3,641 records (seq 1–3641); WAL has 130 physical fragments combined into 98 logical batches and 840 operations (seq 3642–4481). Latest view contains 1,555 subchunk keys; 6 note-block subchunks and 43 Music BlockEntities were found.
+- **VERIFIED** — Extracted 26 pitch-row note blocks at y=0,z=-13 and 17 instrument samples at y=1. Exact coordinates, NBT notes and support block IDs are in `uploads/note_block_reference_world/NOTE_BLOCK_CATALOG.md`.
+- **ANOMALY** — Pitch row note values are not a perfect 0–24 sequence: 17 and 22 absent; 10 and 21 duplicated. Preserve actual values; ask user to confirm the physical display before correcting.
+- **VERIFIED** — Instrument support blocks include light_blue_wool, cherry_planks, dirt/air default, stone_bricks, yellow_concrete_powder, sea_lantern, soul_sand, pumpkin, emerald_block, iron_block, hay_block, glowstone, waxed_copper, clay, packed_ice, bone_block and gold_block.
+
+## 2026-12-28 — Uploaded redstone sample archive audit
 - **VERIFIED** — Inspected user-uploaded `红石样板.zip`; world name is `红石方块示范`.
 - **VERIFIED** — Parsed the Bedrock LevelDB SSTable (raw-deflate compression type 4), decoded subchunk palettes and accounted for LevelDB internal sequence numbers.
 - **VERIFIED** — Latest visible database has 1,445 subchunk records and 30 unique block identifiers.

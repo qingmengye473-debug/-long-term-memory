@@ -44,3 +44,12 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - Preserve the original 56.89-second song duration; do not slow it merely to simplify wiring.
 - Do not overwrite previously verified maps.
 - Do not announce completion until the full generated world has been tested in Bedrock 26.51 and expected music playback has been verified.
+
+## Four-lane music corridor design (selected; implementation pending)
+- **USER-SELECTED DESIGN** — Build four parallel note lanes, matching the maximum of four simultaneous note triggers in the validated schedule. These are parallel trigger channels; events should be dynamically assigned to available lanes per time step, not permanently bind a lane to one instrument.
+- **USER-SELECTED DESIGN** — At a time slot with a note, place a note block and its corresponding instrument support block directly below it. At an empty slot, use quartz block (minecraft:quartz_block) as the placeholder.
+- **USER-SELECTED DESIGN** — Add one continuous quartz-block foundation layer below the entire structure so the underside looks uniform.
+- **USER-SELECTED DESIGN** — Add a three-block-high quartz side wall along each side of the full music corridor.
+- **MATERIAL RULE** — Quartz blocks are placeholders/foundation/walls only; do not put quartz directly under an active note block, because the active note's assigned instrument support block must remain directly below it.
+- **PRESERVATION** — Do not overwrite the already verified repeater test world. Build the new pulse/corridor prototype as a separate output.
+- **IMPLEMENTATION STATUS** — Design recorded; no corridor or pulse test world has been generated or verified yet.

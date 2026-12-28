@@ -6,7 +6,7 @@
 - **VERIFIED** — Latest visible database has 1,445 subchunk records and 30 unique block identifiers.
 - **VERIFIED** — Unpowered repeater palette covers four cardinal_direction states × delay 0–3 (16 combinations); redstone_wire covers signal 0–15 (16 combinations).
 - **VERIFIED** — Observer palette has 9 observed facing/powered combinations; see BLOCK_DATA.md for the exact list and other block states.
-- **LIMITATION** — The uploaded archive contains no current `minecraft:noteblock` block and no current note-block BlockEntity record. It therefore does not contain the promised full note-pitch / instrument array. Ask for the correct note-block test world/archive before extracting its exact note values or support-block coordinates.
+- **CORRECTION / OPEN ISSUE** — User clarified and showed a screenshot that the note-block pitch/instrument array is in the SAME `红石方块示范` world (player position shown as `(5,14,-25)`). Screenshot visibly contains rows of note blocks placed above varied support blocks. Therefore the earlier parser result (no noteblocks in extracted subchunks) is incomplete or incorrect; it must not be treated as proof that the world has no note-block array. Revisit SST record versions, chunk/subchunk coverage, and block-entity extraction. Exact positions and pitch values remain unextracted.
 - **WEB RESEARCH** — Confirmed note-block instrument is selected by the block directly underneath; the current instrument list includes the classic 16 sounds plus copper-family trumpet variants in the 26.x line. See BLOCK_DATA.md for mapping and pitch-range notes.
 
 ## 2026-12-28 — Repeater circuit successfully tested in Bedrock 26.51

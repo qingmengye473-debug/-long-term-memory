@@ -25,16 +25,14 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 ## MIDI source and schedule
 - **VERIFIED** — Original MIDI has 328 note events, 324 distinct triggers after deduplication, 248 onset time steps, duration 56.8879 seconds.
 - **VERIFIED** — Timing grid is 0.1 seconds (2 game ticks per step); maximum simultaneous distinct pitches is 4.
-- **VERIFIED** — Track 0: 262 triggers, maximum 2 simultaneous notes. Track 1: 66 triggers, maximum 3 simultaneous notes; the previous schedule applied a +12 semitone shift to track 1. This shift is legacy behavior and must not be assumed musically correct.
-- **VERIFIED** — Timing grid and deduplication preparation exist, but instrument-aware note-block mapping is not yet integrated into the trigger schedule.
-
-## 2026-12-28 — MIDI script audit
-- User provided the current full contents of `midi_parser.py`, `prepare_midi_schedule.py`, `build_trigger_schedule.py`, and `note_block_mapping.py`.
-- **CONFIRMED GAP** — `midi_parser.py` records track, channel, pitch, velocity, start tick, end tick, start time and duration, but does not capture MIDI Program Change/instrument assignments.
-- **CONFIRMED GAP** — `prepare_midi_schedule.py` hardcodes +12 semitones for track 1 and calculates note-block value as `pitch - 54`, which assumes Harp's base pitch for every note.
-- **CONFIRMED GAP** — `build_trigger_schedule.py` repeats the same hardcoded `pitch - 54` calculation and does not carry instrument/support-block identity into each trigger.
-- **VERIFIED TEST** — The standalone mapping module was corrected to calculate actual MIDI note names with octave-aware MIDI numbering. User's test output correctly maps MIDI 46–66 to Guitar and 67–78 to Harp when Guitar is preferred. This validates the helper calculation only, not in-game timbre or complete playback.
-- **NEXT DESIGN** — Track/channel-level instrument assignment should inspect all pitches in each part, honor MIDI Program Change where practical, select one instrument whose 0–24 note range covers the entire part, and attach the support block ID and note-block value to every event. Avoid per-note instrument switching and do not blindly retain the old +12 track shift.
+- **VERIFIED** — Original MIDI contains 2 tracks and both use channel 0, Program Change 0 (zero-based General MIDI: Acoustic Grand Piano).
+- **VERIFIED** — Track 0 has 262 notes, pitch range 58–78 (A#3–F#5), span 20 semitones.
+- **VERIFIED** — Track 1 has 66 notes, pitch range 46–66 (A#2–F#4), span 20 semitones.
+- **INSTRUMENT ASSIGNMENT DESIGN** — Track 0 can use one fixed Harp-range note-block timbre (base MIDI 54, note values 4–24) supported by dirt/default Harp. Track 1 can use one fixed Guitar timbre (base MIDI 42, note values 4–24) supported by light_blue_wool. Both cover their complete original pitch ranges without transposition or per-note timbre switching.
+- **IMPORTANT** — The prior +12 semitone shift for track 1 is legacy behavior and should be removed in the new instrument-aware schedule. Preserve original MIDI pitches.
+- **VERIFIED** — A separate `midi_parser_instruments.py` was added and successfully run. It outputs `output/midi_events_instruments.json`, recording Program Change per channel and attaching the active program to note events. It found 328 notes, 2 tracks, pitch range 46–78 and duration 56.8879 seconds.
+- **VERIFIED HELPER TEST** — Corrected `note_block_mapping.py` calculates MIDI note names with octave-aware numbering. User's test showed MIDI 46–66 mapped to Guitar and 67–78 to Harp when Guitar is preferred. This is a helper test, not in-game timbre validation.
+- **NOT YET IMPLEMENTED** — Instrument-aware mapped events and trigger schedule with support block IDs. Existing `prepare_midi_schedule.py` and `build_trigger_schedule.py` still use old Harp-only `pitch - 54` assumptions.
 
 ## Working rules
 - Pure redstone only for the final music map: no command-block/script playback.

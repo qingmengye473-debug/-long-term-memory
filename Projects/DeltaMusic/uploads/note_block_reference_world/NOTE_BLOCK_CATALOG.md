@@ -86,6 +86,27 @@ The archive therefore contains 16 classic instruments plus the copper-family tru
 - Bass drum, snare, hi-hat are untuned percussion.
 - Copper family added in the 26.x release line; oxidation stages change timbre, and weathered/oxidized variants shift lower. The sample in this archive is `minecraft:waxed_copper`, not an oxidized variant.
 
+
+## Canonical pitch lookup for MIDI conversion (web-verified)
+
+The user's physical display row has a few mis-set/duplicated samples, but this does not block MIDI conversion: use the canonical Bedrock note-block pitch mapping below, independently of the imperfect display row. The note value is 0–24, one semitone per step:
+
+| note | Pitch | note | Pitch | note | Pitch |
+|---:|---|---:|---|---:|---|
+| 0 | F♯3 | 9 | D♯4 | 18 | C5 |
+| 1 | G3 | 10 | E4 | 19 | C♯5 |
+| 2 | G♯3 | 11 | F4 | 20 | D5 |
+| 3 | A3 | 12 | F♯4 | 21 | D♯5 |
+| 4 | A♯3 | 13 | G4 | 22 | E5 |
+| 5 | B3 | 14 | G♯4 | 23 | F5 |
+| 6 | C4 | 15 | A4 | 24 | F♯5 |
+| 7 | C♯4 | 16 | A♯4 | | |
+| 8 | D4 | 17 | B4 | | |
+
+This mapping is supported by Minecraft Wiki's 25-pitch table: default range F♯3–F♯5, semitone increments, 24 semitones total. Source: https://minecraft.wiki/w/Note_Block
+
+**Important distinction:** the above is the canonical note-value lookup for the converter; it does not alter the archive-extracted physical row data. The physical display row still has duplicated note=10 and note=21 values and lacks note=17 and note=22. User says this is likely a counting/placement mistake and authorizes filling missing values from the canonical reference. Do not claim the in-world blocks themselves have been edited or corrected.
+
 ## Evidence / confidence
 
 - Coordinates, `note` values, supporting block IDs and palette states above are directly extracted from the uploaded Bedrock LevelDB and BlockEntity NBT; treat these as **archive-extracted**.

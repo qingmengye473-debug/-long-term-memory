@@ -46,3 +46,20 @@
 ## 2026-12-28 — Memory repository initialized
 - **VERIFIED** — Created this external memory structure from the project facts available in the current conversation context.
 - **LIMITATION** — This is not a complete reconstruction of all earlier experiments. Retrieve the original project conversations/files before treating this log as a complete history.
+
+## 2026-12-28 — Instrument-aware trigger schedule generated successfully
+- **VERIFIED BY USER** — Ran build_trigger_schedule_instruments.py and generated output/redstone_trigger_schedule_instruments.json.
+- **VERIFIED** — 328 MIDI source events produced 328 redstone triggers; 0 duplicate triggers were merged.
+- **VERIFIED** — 248 distinct time steps; maximum simultaneous note-block triggers = 4.
+- **VERIFIED** — Simultaneous trigger distribution: 1 trigger at 192 steps, 2 at 40 steps, 3 at 8 steps, and 4 at 8 steps.
+- **VERIFIED** — Instrument counts: Harp 262, Guitar 66.
+- **SCOPE LIMIT** — This validates trigger schedule generation and concurrency statistics only. It does not verify pulse circuitry or in-game playback.
+
+## 2026-12-28 — Four-lane quartz music corridor design selected
+- **USER DECISION** — Use four parallel trigger lanes because the schedule's maximum concurrency is four. Assign events dynamically to lanes per time step; lane identity is not permanently tied to Harp or Guitar.
+- **USER DECISION** — For a time slot containing a note, place the note block with its correct instrument support block directly underneath. Empty slots use minecraft:quartz_block placeholders.
+- **USER DECISION** — Add a continuous quartz-block foundation layer below the whole structure for a uniform underside.
+- **USER DECISION** — Build a three-block-high quartz wall along both sides of the full corridor.
+- **CONSTRAINT** — Quartz placeholder/foundation/wall blocks must not replace the instrument support block directly beneath an active note block.
+- **NEXT** — Implement this as a separate prototype, preserving the already verified repeater test world; then test short pulses, four-way chords, and retriggering in Bedrock 26.51.
+- **NOT YET BUILT OR VERIFIED** — No new corridor/prototype world has been generated yet.

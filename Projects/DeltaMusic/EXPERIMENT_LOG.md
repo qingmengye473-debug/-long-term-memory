@@ -1,5 +1,15 @@
 # DeltaMusic Experiment Log
 
+## 2026-12-28 — MIDI track range analysis and instrument assignment
+- **VERIFIED** — User ran `midi_parser_instruments.py` successfully. Output: 2 tracks, 328 notes, global pitch range 46–78, duration 56.8879 seconds.
+- **VERIFIED** — Both tracks use MIDI channel 0 and Program Change 0 (zero-based General MIDI: Acoustic Grand Piano).
+- **VERIFIED** — Track 0 has 262 notes, pitch range 58–78 (A#3–F#5), span 20 semitones.
+- **VERIFIED** — Track 1 has 66 notes, pitch range 46–66 (A#2–F#4), span 20 semitones.
+- **ASSIGNMENT SELECTED** — Use one fixed Harp-range timbre for track 0 (base MIDI 54; note values 4–24; dirt/default Harp support) and one fixed Guitar timbre for track 1 (base MIDI 42; note values 4–24; light_blue_wool support). These ranges cover all original pitches without transposition.
+- **IMPORTANT** — Do not carry forward the legacy +12 semitone transposition of track 1. Preserve original MIDI pitch values.
+- **NEXT** — Implement a new instrument-aware schedule script that reads `midi_events_instruments.json`, assigns the fixed per-track instruments, calculates note-block note values and support block IDs, and keeps the existing 0.1-second timing grid unchanged. Then update trigger grouping to include instrument identity.
+- **NOT VERIFIED IN GAME** — The proposed Harp/Guitar track assignment is based on note-block pitch ranges and extracted support-block samples. Actual timbre playback and generated-map behavior still require in-game verification.
+
 ## 2026-12-28 — MIDI parser and mapping pipeline audit
 - User supplied the complete current source of `midi_parser.py`, `prepare_midi_schedule.py`, `build_trigger_schedule.py`, and `note_block_mapping.py`.
 - **CONFIRMED** — MIDI parser captures note timing, pitch, velocity, track and channel, but does not capture Program Change messages. Thus original MIDI instrument intent is currently lost.

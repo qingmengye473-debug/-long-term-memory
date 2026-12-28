@@ -9,10 +9,11 @@
 - [x] Inspect source MIDI track/channel instrument data: both tracks use channel 0, Program 0 (Acoustic Grand Piano).
 - [x] Inspect each MIDI track's full pitch range: track 0 = 58–78; track 1 = 46–66.
 - [x] Determine fixed range-covering note-block timbres: track 0 = Harp (base 54; dirt/default support), track 1 = Guitar (base 42; light_blue_wool support). Both use note values 4–24 and preserve original pitches.
-- [ ] Implement instrument-aware schedule generation using the above fixed per-track assignments; remove legacy +12 semitone shift from track 1.
+- [x] Implement and run `prepare_midi_schedule_instruments.py`; all 328 events map successfully, preserving original pitches and removing the legacy +12 shift.
 - [ ] Add instrument definitions with verified support block IDs, base MIDI pitches, and note-value range 0–24.
 - [ ] Update `build_trigger_schedule.py` to group triggers by time and physical note-block identity, not by the old Harp-only `pitch - 54` assumption.
-- [ ] Validate mapping coverage for every MIDI event and report any out-of-range notes before world generation.
+- [x] Validate mapping coverage for every MIDI event: 328/328 mapped, no out-of-range notes. Timing summary: 248 steps; max error 0.0445 s; mean absolute error 0.0247 s.
+- [ ] Verify Harp/Guitar support-block timbres in-game; current support IDs are schedule choices, not yet full-playback verification.
 - [ ] Design and in-game test a short-pulse generator.
 - [ ] Design and test multi-note chord triggering with independent parallel branches.
 - [ ] Design the MIDI time scheduler while preserving the original 56.8879-second duration.

@@ -42,6 +42,10 @@ Source: user upload `红石样板.zip`, world name `红石方块示范`, Bedrock
 
 ## Note-block instrument reference (Bedrock; web-researched 2026-12-28)
 
+**Archive extraction correction:** The user's uploaded `红石样板.zip` does contain the note-block pitch and instrument arrays. The previous false negative came from inspecting only `000005.ldb` and not merging newer writes in `000006.log`. Exact coordinates, pitches, support block IDs, and sample positions are in [`uploads/note_block_reference_world/NOTE_BLOCK_CATALOG.md`](uploads/note_block_reference_world/NOTE_BLOCK_CATALOG.md). The pitch row has 26 blocks and observed duplicate/missing values (10 and 21 duplicated; 17 and 22 absent), so preserve the extracted values rather than normalizing.
+
+
+
 The block directly underneath a note block selects its instrument. These mappings are general game reference, not observations from the uploaded archive.
 
 | Supporting block under note block | Instrument |

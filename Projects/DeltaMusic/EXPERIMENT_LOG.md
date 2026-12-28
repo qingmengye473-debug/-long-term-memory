@@ -1,5 +1,14 @@
 # DeltaMusic Experiment Log
 
+## 2026-12-28 — Instrument-aware event mapping script passed
+- **VERIFIED** — User successfully ran `prepare_midi_schedule_instruments.py` and generated `output/mapped_events_instruments.json`.
+- **VERIFIED** — All 328 source note events mapped without errors. Track 0: 262 Harp events, MIDI pitches 58–78, note-block values 4–24, support block `minecraft:dirt`. Track 1: 66 Guitar events, MIDI pitches 46–66, note-block values 4–24, support block `minecraft:light_blue_wool`.
+- **VERIFIED** — No pitch transposition was applied; the old track-1 +12 semitone behavior is removed in this new schedule.
+- **VERIFIED** — 248 redstone time steps; 0.1-second grid, 2 game ticks per step; maximum absolute timing error 0.0445 seconds, mean absolute error 0.0247 seconds; source duration retained at 56.8879 seconds.
+- **SCOPE LIMIT** — This validates event-to-note mapping and timing quantization only. It does not verify actual instrument timbre in-game, pulse generation, trigger grouping, or full song playback.
+- **NEXT** — Update the trigger schedule builder to read the mapped instrument/support/note fields and group by time and physical note-block identity. Preserve simultaneous notes and do not merge same-pitch events across different instruments.
+
+
 ## 2026-12-28 — MIDI track range analysis and instrument assignment
 - **VERIFIED** — User ran `midi_parser_instruments.py` successfully. Output: 2 tracks, 328 notes, global pitch range 46–78, duration 56.8879 seconds.
 - **VERIFIED** — Both tracks use MIDI channel 0 and Program Change 0 (zero-based General MIDI: Acoustic Grand Piano).

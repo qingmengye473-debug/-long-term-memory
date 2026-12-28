@@ -32,7 +32,10 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **IMPORTANT** — The prior +12 semitone shift for track 1 is legacy behavior and should be removed in the new instrument-aware schedule. Preserve original MIDI pitches.
 - **VERIFIED** — A separate `midi_parser_instruments.py` was added and successfully run. It outputs `output/midi_events_instruments.json`, recording Program Change per channel and attaching the active program to note events. It found 328 notes, 2 tracks, pitch range 46–78 and duration 56.8879 seconds.
 - **VERIFIED HELPER TEST** — Corrected `note_block_mapping.py` calculates MIDI note names with octave-aware numbering. User's test showed MIDI 46–66 mapped to Guitar and 67–78 to Harp when Guitar is preferred. This is a helper test, not in-game timbre validation.
-- **NOT YET IMPLEMENTED** — Instrument-aware mapped events and trigger schedule with support block IDs. Existing `prepare_midi_schedule.py` and `build_trigger_schedule.py` still use old Harp-only `pitch - 54` assumptions.
+- **VERIFIED SCRIPT RUN** — New `prepare_midi_schedule_instruments.py` successfully read `midi_events_instruments.json` and wrote `output/mapped_events_instruments.json`: all 328 events mapped; track 0 Harp = 262 events, MIDI 58–78, note values 4–24, support `minecraft:dirt`; track 1 Guitar = 66 events, MIDI 46–66, note values 4–24, support `minecraft:light_blue_wool`. No transposition was applied.
+- **VERIFIED TIMING SUMMARY** — 248 redstone steps at 0.1 seconds / 2 game ticks per step; maximum absolute quantization error 0.0445 seconds and mean absolute error 0.0247 seconds; original duration remains 56.8879 seconds.
+- **NOT YET IMPLEMENTED** — Trigger schedule must now consume `mapped_events_instruments.json` and group by time plus instrument/support-block/note identity. The legacy `build_trigger_schedule.py` still uses the old Harp-only `pitch - 54` assumption.
+- **NOT YET VERIFIED IN GAME** — The mapped JSON is validated, but the Harp/Guitar support-block timbres and complete playback have not yet been tested in Bedrock.
 
 ## Working rules
 - Pure redstone only for the final music map: no command-block/script playback.

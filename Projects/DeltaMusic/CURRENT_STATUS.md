@@ -264,3 +264,16 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **VERIFIED BY USER** — Capacity audit across original Subchunks found zero Palette-count capacity violations and no records flagged as obviously over-wide by the audit.
 - **DESIGN RULE, NOT YET IMPLEMENTED** — For a new Palette count N, candidate width is 0 when N=1, otherwise ceil(log2(N)); preserve the existing width when it still fits, and grow only when required. This rule still needs synthetic mutation/Bedrock compatibility validation.
 - **NEXT** — Start an independent in-memory synthetic Palette insertion/remapping test covering counts around width boundaries. Do not modify the no-op encoder path, original map/database, verified candidate map, or prior test worlds until synthetic tests pass.
+ 
+
+## 2026-12-29 — Palette mutation proof-of-concept validation
+- **VERIFIED** — Exact Palette identity is `(name, states, version)`; real original-sample scan found 137 unique definitions. `snow_layer` height=0/1 remain distinct; `quartz_block` retains `pillar_axis=y`.
+- **VERIFIED** — Original 1,555-layer bit-width distribution: bits 0:622, 1:337, 2:588, 3:3, 4:2, 5:1, 6:2. No Palette capacity violations.
+- **VERIFIED** — In-memory pack/unpack for 4096 indices passed random and boundary-pattern tests for widths 1–6.
+- **VERIFIED** — Synthetic Palette insertion, exact deduplication, remapping, target-only replacement, width selection, and pack/unpack across Palette counts 1–65 passed.
+- **VERIFIED** — Real `nbtlib.File` deep-copy and little-endian serialize/parse passed. A real 85-byte Palette entry reserialized byte-identically; a new `minecraft:quartz_block` entry (`pillar_axis=y`, version 18168865) serialized to 76 bytes and reparsed correctly.
+- **VERIFIED — REAL SUBCHUNK IN-MEMORY EDIT** — A real 1-bit/2-entry layer was extended to 2-bit/3 entries using an existing real `snow_layer` definition. Index 0 changed; other 4095 indices, old raw NBT entries, and other storage layers were preserved; encode/decode verification passed.
+- **VERIFIED — MULTI-WIDTH GROWTH** — 2→3 bits (3→5 entries), 3→4 (7→9), 4→5 (15→17), and 5→6 (28→33) passed with multiple changed positions including boundaries; unchanged indices and old raw NBT entries were preserved.
+- **VERIFIED — PALETTE REORDER** — Full reverse-order Palette permutation plus 4096-index remapping and repacking passed; block identity at every index remained semantically unchanged and raw NBT entries were preserved.
+- **IMPORTANT LIMITATION** — `scripts/subchunk_encoder.py` is still the original no-op encoder: `encode_layer` concatenates preserved raw bytes and does not repack modified indices. Mutation logic has only been demonstrated in separate in-memory test code; it has NOT yet been integrated into the production encoder.
+- **NEXT** — Inspect current complete `subchunk_encoder.py` and related tests, then implement mutation support in a separate module or explicitly preserved new path. Keep no-op encoding unchanged. Run all 1,555 original Subchunks through no-op regression and edited fixtures through decode/encode/decode verification. Do not touch original LevelDB or world files.

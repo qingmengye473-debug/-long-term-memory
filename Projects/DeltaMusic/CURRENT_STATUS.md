@@ -237,3 +237,11 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **INSPECTED — `build_redstone_repeater_test.py`** — A dedicated prototype only: legacy input `output/world_records.jsonl`, one hardcoded Subchunk key, one layer, fixed 4-bit palette, local Y=0 coordinates, existing Palette lookup only, plus two appended Music NBT compounds. It is not suitable unchanged for the original map or corridor.
 - **VERIFIED COORDINATE RELATION** — General packed index formula is `i = lx*256 + lz*16 + ly`; the old builder's `i=x*256+z*16` is the local-Y=0 special case. World coordinates use chunk X/Z and signed Subchunk Y.
 - **NEXT** — Implement a new independent general Subchunk encoder/editor. First test no-op byte identity, then block replacement, Palette insertion, bit-width growth, 4096-index roundtrip, and multiple storage layers on isolated synthetic data. Preserve original Palette NBT bytes where possible. Do not modify the original DB, overwrite the verified candidate, or overwrite prior test worlds.
+
+## 2026-12-29 — General Subchunk encoder no-op roundtrip passed
+- **VERIFIED** — New independent encoder module: `scripts/subchunk_encoder.py`.
+- **VERIFIED** — Test harness: `scripts/test_subchunk_encoder_roundtrip.py`, reading `output/template_scan_world_records.jsonl`.
+- **VERIFIED BY USER** — Full test: 1,555 Subchunk records tested, 0 failures, exact byte-for-byte equality for every decoded/re-encoded value; `RESULT: PASS`.
+- **CORRECTION** — Subchunk tag byte 0x2f is the penultimate byte of the 10-byte key (e.g. key suffix `2f00`), not the final byte. An initial incorrect filter yielded 0 tests; corrected filter produced the verified 1,555/1,555 result.
+- **SCOPE LIMIT** — This only validates no-op decode/encode. Palette insertion, block-index editing/remapping, bit-width growth, synthetic edit correctness, and multi-layer mutation tests are not yet validated.
+- **NEXT** — Build isolated synthetic tests for palette insertion/remapping and packed-index bit-width growth, including bits=0 and width boundaries. Do not edit world records until those pass; preserve original DB and all verified worlds.

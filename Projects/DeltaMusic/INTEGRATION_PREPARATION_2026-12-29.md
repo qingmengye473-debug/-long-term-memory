@@ -65,3 +65,20 @@ The immediate pending read-only inspection is the actual content/structure of `o
 - Read actual files before making code changes; do not infer unseen formats.
 - Do not repeat already passed 64-Chunk or baseline candidate Bedrock tests.
 - Do not report background progress. Report only verified results.
+
+
+## 2026-12-29 — Special-component inventory distribution
+User supplied the full count/state summary for all 158 records in `output/template_components_v2.jsonl`:
+- noteblock 43
+- redstone_wire 26, with `redstone_signal` values covering 0–15 (signal 0 appears 11 times; each value 1–15 appears once)
+- unpowered_repeater 16, exactly four cardinal directions × `repeater_delay` 0–3
+- piston 12 and sticky_piston 12, each covering six facing directions twice
+- redstone_block 6; observer 6 (six facing directions, powered_bit=0)
+- dropper 6 and dispenser 6 (six facing directions, triggered_bit=0)
+- piston_arm_collision 6; sticky_piston_arm_collision 6
+- tripwire_hook 4; redstone_torch 3; unlit_redstone_torch 2; unpowered_comparator 2; daylight_detector 1; daylight_detector_inverted 1.
+Total = 158.
+
+Interpretation limit: this inventory proves component types and stored states, but does not prove connectivity or operating sequence. Spatial reconstruction is still required before reusing any structure. The 43 noteblocks agree numerically with the 43 original Music block entities already parsed. The redstone dust samples provide a complete 0–15 signal-state set, and the repeater samples provide all four delays in all four cardinal directions; these are useful reference data, not yet verified circuit modules.
+
+Next required read-only step: inspect all 158 records grouped by Y/Z and sorted X (with coordinates and states) to reconstruct spatial adjacency. Do not build from counts alone.

@@ -43,3 +43,8 @@ After confirming the working-copy record inventory, calculate the available X-ax
 - Use `subchunk_encoder.decode_subchunk` for decoding and `subchunk_editor.encode_subchunk` for modified Subchunk encoding.
 - Build and audit all records in memory before any LevelDB write.
 - Report only verified results; give the user one concise Termux command at a time.
+
+
+## User clarification — use space generously; no compression target (2026-12-29)
+
+The user corrected a mistaken implication in the prior planning note: the 64-Chunk extension is already complete and Bedrock 1.26.51 verified. Layout sizing is for exact module boundaries and coordinates only, **not** to conserve space. Do not squeeze modules, reduce inter-module gaps, shorten the MIDI timeline, or omit tests to fit the current region. Use generous clear spacing and full circuit footprints. If the working copy needs more room, extend that independent copy further along X; do not compress the design. Keep all eight modules in the same one-map straight X-axis corridor. The existing 64-Chunk extension must not be re-run as if pending.

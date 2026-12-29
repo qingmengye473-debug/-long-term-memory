@@ -40,3 +40,7 @@
 
 - [x] Inspect `decode_blocks_v3.py` and record its coordinate-decoding behavior and limitations.
 - [ ] Inspect `inspect_template_note_details.py` and `build_redstone_repeater_test.py` source before coding.
+
+- [x] Inspect `inspect_template_note_details.py` and record its coordinate-join behavior and writer limitations.
+- [ ] Inspect `build_redstone_repeater_test.py` source before coding.
+- [ ] Design explicit multi-layer Subchunk handling and synchronized Music Block Entity creation/update/removal in the new editor.

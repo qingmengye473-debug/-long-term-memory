@@ -269,3 +269,10 @@
 - [ ] Independently decode the integrated Subchunks and verify every intended coordinate plus all untouched coordinates; verify every Block Entity record and preserve all original unrelated entities.
 - [ ] Audit integrated record keys/counts and compare all untouched records byte-for-byte before attempting any LevelDB write.
 - [ ] Only after the combined record-set tests pass, write a fresh isolated LevelDB staging database and verify every key/value after reopen; never overwrite the original DB, verified candidate map, or existing test worlds.
+
+
+## 2026-12-29 — Integration interface inspection
+- [x] Inventory declared functions and line counts for the editor and two existing test scripts.
+- [ ] Read the exact source of the editor mutation/encoding functions, mixed-block fixture loader and test body, and Music NBT helper/generation logic.
+- [ ] Refactor reusable pure helpers into import-safe modules or a new integration harness without triggering test code on import.
+- [ ] Build and validate a fresh in-memory integration test; no LevelDB write until every check passes.

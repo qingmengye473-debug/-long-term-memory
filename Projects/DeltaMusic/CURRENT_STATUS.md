@@ -200,3 +200,10 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **VERIFIED** — Repeater-test record set has corresponding 10-byte Subchunk groups with 233 records per listed suffix and 2 Block Entity records ending 0x31, plus additional metadata/actor-prefix records. It is a separate test world, not a complete clone of the original sample.
 - **RULE** — Palette inventory extraction must filter true Subchunk records using the confirmed Bedrock key/tag structure and preserve each source separately; never merge all records indiscriminately.
 - **NEXT** — Build a read-only, provenance-aware Palette inventory merger; then test generalized Subchunk editing only on synthetic isolated fixtures.
+
+
+## 2026-12-29 — Confirmed Bedrock record tag census
+- **VERIFIED** — JSONL records expose `tag` as well as `key`, `seq`, and `value`; the previous key-family census is now grounded by actual tags.
+- Original sample: Subchunk records are tag 47 (0x2f), 10-byte keys, 311 records for each of suffixes 0x00, 0xfc, 0xfd, 0xfe, 0xff = 1555 total. Block Entity records are tag 49 (0x31), 9-byte keys = 7 records.
+- Repeater test: Subchunk records are tag 47, 10-byte keys, 233 per listed suffix = 1165 total. Block Entity records are tag 49, 9-byte keys = 2 records.
+- Other records have distinct tags and must not enter Subchunk Palette parsing. Use tag==47 plus 10-byte key as the initial Subchunk filter, then validate key structure and decode payload.

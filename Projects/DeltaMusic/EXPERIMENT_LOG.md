@@ -354,3 +354,14 @@
 
 ## 2026-12-29 — Palette encoder source review
 The user pasted the current `scripts/subchunk_encoder.py` source. It has `decode_layer`, `decode_subchunk`, `encode_layer`, `encode_subchunk`, and coordinate conversion helpers. `decode_layer` stores decoded 4096 indices, parsed NBT Palette objects, and exact raw header/packed/count/entry bytes. `encode_layer` currently reconstructs only by concatenating those original raw byte segments. Therefore the 1,555/1,555 byte-identical test validates no-op roundtrip only; mutation, Palette insertion/remapping, and bit-width growth remain unimplemented. Next work must preserve the no-op path and add isolated mutation helpers with exact block identity `(name, states, version)`, then test packing boundaries, bits=0, all indices, and multiple layers before any map writes.
+
+
+## 2026-12-29 — Palette NBT identity and packed-index tests
+- User ran a read-only probe of the actual first parsed Palette object from the encoder. It is an nbtlib.File with root keys exactly name, states, version; types are String, Compound, Int. Example snow_layer entry: states covered_bit=Byte(0), height=Int(0), version 18168865; raw entry size 85 bytes.
+- User ran a full original-sample Palette identity census using (str(name), json.dumps(states.unpack(), sort_keys=True), int(version)): 137 unique exact definitions. The two snow_layer height states are separate; quartz_block state is pillar_axis=y.
+- User measured bit widths over all 1,555 Subchunks: 0:622, 1:337, 2:588, 3:3, 4:2, 5:1, 6:2. Palette size pairs: (0,1):622, (1,2):337, (2,3):584, (2,4):4, (3,5):1, (3,7):2, (4,13):1, (4,15):1, (5,28):1, (6,48):1, (6,63):1.
+- User tested standalone pack/unpack for 4096 indices at every width 1–6; all random roundtrips passed. A second test passed all-zero, all-maximum, alternating, and boundary-only patterns at each width.
+- User's capacity audit across the original sample reported zero Palette-count capacity violations and no records in its could-use-narrower-width category.
+- Interpretation: existing evidence supports a candidate minimum width of 0 for one Palette entry, otherwise ceil(log2(entry_count)); retain the current width when sufficient and expand only when needed. This is a design candidate, not yet a validated Bedrock mutation rule.
+- No source files, Subchunk records, databases, or world artifacts were modified in these tests.
+- Next isolated experiment: implement/test exact Palette lookup/insertion, old-index remapping, and width growth using synthetic in-memory data only. Preserve the current byte-identical no-op encoder path.

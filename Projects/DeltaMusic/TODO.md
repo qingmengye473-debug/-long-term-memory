@@ -164,3 +164,12 @@
 - [x] Confirm Subchunk record family: tag 47 (0x2f), 10-byte keys.
 - [x] Confirm Block Entity family: tag 49 (0x31), 9-byte keys.
 - [ ] Implement read-only Subchunk Palette extraction using tag 47 + 10-byte key, with payload validation and source provenance.
+
+
+## 2026-12-29 — Music NBT clone validation
+- [x] Re-scan all seven original-sample Block Entity records and parse all 83 concatenated NBT compounds.
+- [x] Confirm entity ID distribution: Music 43, DaylightDetector 2, Comparator 2, PistonArm 24, Dropper 6, Dispenser 6.
+- [x] Confirm Music entity schema: fields BlockEntityVersion, id, note, x, y, z; entity type is `id == "Music"`, not a top-level Music field.
+- [ ] Extract one Music compound's exact raw byte span and clone it without re-encoding.
+- [ ] Patch only note/x/y/z in the clone; reparse and verify field types, values, and preservation of all untouched bytes.
+- [ ] Generalize safe multi-chunk Block Entity updates only after the isolated raw-clone test passes; preserve all 40 unrelated entities and prevent duplicate Music entities.

@@ -28,11 +28,12 @@
 - [ ] Verify foundation, placeholders, and walls do not interfere with note-block timbres.
 - [ ] Build the full pure-redstone MIDI map while preserving 56.8879 seconds, then verify complete playback in Bedrock 26.51.
 
-
 ## Script review and comprehensive test-map planning (2026-12-29)
 - [x] Confirm original sample DB file inventory: 000005.ldb (67 KB), 000006.log (1.1 MB), CURRENT (16 B), MANIFEST-000004 (93 B).
 - [x] Capture the complete current scripts directory inventory for implementation review.
-- [ ] Inspect `test_subchunk_roundtrip.py`, `decode_blocks_v3.py`, `inspect_template_note_details.py`, and `build_redstone_repeater_test.py` source before coding.
+- [x] Inspect `test_subchunk_roundtrip.py` source and record its limitations.
+- [ ] Inspect `decode_blocks_v3.py`, `inspect_template_note_details.py`, and `build_redstone_repeater_test.py` source before coding.
+- [ ] Adapt/create a read-only byte-for-byte Subchunk round-trip validator that uses `output/template_scan_world_records.jsonl` (not legacy `output/world_records.jsonl`).
 - [ ] Design a safe multi-Subchunk/multi-chunk block-state editor that preserves unrelated palette entries, block entities, and all non-target records.
 - [ ] Build one separate straight-line comprehensive test map (prefer X-axis) containing 18 support-block timbre tests, pitches 0–24, short-pulse, continuous-retrigger, four-lane concurrency, lane isolation, quartz structure, and complete MIDI playback.
 - [ ] Keep the original sample DB and existing verified repeater-test map unchanged; do not report completion until the new map passes structural checks and in-game verification.

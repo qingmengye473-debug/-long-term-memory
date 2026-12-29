@@ -24,3 +24,17 @@ Read `SUBCHUNK_KEY_CORRECTION_2026-12-29.md` before parsing or editing Subchunk 
 The final byte is Subchunk Y, **not** a record type. The Value byte 2 stores the same signed Subchunk Y and must match Key byte 9. For target Y=0, require `len(key)==10`, `key[8]==0x2f`, and `key[9]==0`. The eight target chunks (X=8..11, Z=-1..0) all passed KeyY=0 / ValueY=0 verification. Do not reuse the earlier mistaken interpretation of suffixes 0xFC..0xFF as four record types.
 
 The user requests concise, step-by-step Termux instructions and no repeated progress updates before a verifiable result. Do not guess unseen file structures or claim background work between chats.
+
+
+## 2026-12-29 — JSONL tag field semantics confirmed
+
+**VERIFIED BY USER OUTPUT** — Inspected representative rows in `output/template_scan_world_records.jsonl`. Every row has fields `key`, `seq`, `tag`, `value`. Examples:
+- 9-byte key ending in `2b`: `key[8]=0x2b`, `key[-1]=0x2b`, `tag=43`.
+- 10-byte Subchunk key ending in `2f00`, `2ffc`, `2ffd`, or `2ffe`: `key[8]=0x2f`, `tag=47`; the last byte varies because it is signed Subchunk Y.
+- 9-byte Block Entity key ending in `31`: `key[8]=0x31`, `tag=49`.
+
+**VERIFIED BY SOURCE REVIEW** — `scripts/merge_template_scan_records.py` sets `tag = b[8] if len(b) >= 9 else -1`. Thus JSONL `tag` is the record-type marker at Key byte 8, not the final Key byte. The merge script's tag assignment and its Subchunk-Y sample extraction from `b[9:10]` are consistent with the confirmed key format.
+
+**CONFIRMED SCRIPT REVIEW** — `validate_template_baseline.py` contains a comparison `key[-1] != tag`; this is invalid for 10-byte Subchunk keys because `key[-1]` is signed Subchunk Y while `tag` is marker `0x2f`. The complete script has not yet been re-read in this session, and no script has been modified. Next action: inspect `sed -n '1,220p' scripts/validate_template_baseline.py`, then determine the smallest safe correction from the actual full code and its tag-field purpose.
+
+**RULE** — For Subchunk keys, validate `len(key)==10`, `key[8]==0x2f`, and decode signed Subchunk Y from `key[9]`; cross-check it against Value byte 2. For 9-byte Block Entity keys, validate `len(key)==9` and `key[8]==0x31`. Do not compare `key[-1]` to JSONL `tag` for Subchunk records, and do not change correct `key[8]` classification logic in other scripts without inspecting their exact purpose and input schema.

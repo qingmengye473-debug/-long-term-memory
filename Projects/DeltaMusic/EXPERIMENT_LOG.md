@@ -206,3 +206,43 @@
 - Final sequence 3,296 matches MANIFEST LastSequence.
 - **Interpretation:** The rebuilt SST is internally consistent and reconciles exactly to the merged source records. This is not yet proof of Minecraft Bedrock native LevelDB compatibility or .mcworld import.
 - **NEXT:** Inspect original world-root metadata and packaging; construct an isolated copy and test it in Bedrock 26.51. Keep original sample DB read-only.
+
+
+## 2026-12-29 — Comprehensive corridor area scan and schedule-schema correction
+
+### Process constraint explicitly reiterated by user
+- User asked that the findings and working rule be remembered, specifically: stop guessing. In DeltaMusic work, inspect actual file/script contents and actual command output before assuming JSON structure, field names, arguments, coordinate layouts, or storage details.
+- If uncertain, use a read-only inspection command first. Never turn an assumption into a verified statement. Preserve the distinction between confirmed results and proposed layout.
+
+### Schedule JSON inspection
+- A first ad-hoc script incorrectly guessed that the event array was named `events`; it returned an empty list and raised `min() arg is an empty sequence`. This was a script mistake, not a schedule-generation failure.
+- User inspected the actual JSON. Top-level type is dict; exact keys:
+  - `timing_resolution`: 0.1
+  - `game_ticks_per_step`: 2
+  - `duration_seconds`: 56.8879
+  - `source_event_count`: 328
+  - `trigger_count`: 328
+  - `merged_event_count`: 0
+  - `triggers`: list of 328 trigger objects
+- First trigger observed: `step=0`, `game_tick=0`, `instrument="guitar"`, `support_block="minecraft:light_blue_wool"`, `note_block_value=4`, `pitch=46`, `tracks=[1]`, `source_events=1`, and a `sources` list containing the source track/start/duration/velocity.
+- Correct access path for later analysis is `data["triggers"]`. The exact trigger fields include `step`, `game_tick`, `instrument`, `support_block`, `note_block_value`, `pitch`, `tracks`, `source_events`, and `sources`.
+- Next schedule-length check must compute min/max from `data["triggers"]`; do not guess another list key.
+
+### Superflat eastern area scan
+- Existing Subchunk inventory summary: 311 chunks, chunk X -9..11, chunk Z -10..8; Subchunk Y distribution -4:311, -3:311, -2:311, -1:311, 0:311. Palette bit-width counts across layers: 0:622, 1:337, 2:588, 3:3, 4:2, 5:1, 6:2. Total storage layers: 1,555.
+- Component-coordinate scan over X chunk 8..11 returned no special-component entries in `template_components_v2.jsonl`. This is only absence of indexed special components, not proof of empty terrain.
+- An attempted query against `template_scan_palette_blocks.jsonl` returned no east-side coordinates because that file contains palette entries/counts, not world-coordinate records. Do not use it as a coordinate map.
+- The actual decoder `scripts/decode_template_subchunk_blocks.py` was inspected. It filters terrain blocks (`air`, `stone`, `dirt`, `grass_block`, `bedrock`, `snow_layer`) from its special-block output, explaining why that output cannot independently show complete terrain.
+- A read-only probe reused the decoder's actual `parse_layer` implementation and decoded all palette indices for the selected eastern rectangle:
+  - X=128..191, Z=-4..4, Y=0..5.
+  - All 8 relevant Chunk/Subchunk-Y=0 combinations were present; no missing target coordinates.
+  - At Y=0 across 576 positions: 561 `minecraft:snow_layer`, 15 `minecraft:air`.
+  - At each Y=1..5: 576 `minecraft:air`.
+  - Highest non-air block Y range reported as -1..0 in the broader east-side scan.
+  - Block distribution in the east-side chunk subset was dominated by stone, air, dirt, bedrock, grass_block, and snow_layer, consistent with the user's superflat world.
+- Proposed corridor coordinates (X=128..191, centered near Z=0) were only an initial planning idea. Do not treat them as final or build yet: 64 blocks may be insufficient for the complete MIDI sequence. First derive the exact step range from the actual `triggers` array, then plan all eight modules and any required new chunks.
+
+### Preservation and next action
+- No world records or databases were modified during these inspections.
+- Keep original sample DB, verified candidate world, and prior test worlds untouched.
+- Next: read the schedule using the verified `triggers` field and calculate exact minimum/maximum step, distinct step count, and simultaneous event counts. Then plan the full straight corridor length before implementing a generalized editor.

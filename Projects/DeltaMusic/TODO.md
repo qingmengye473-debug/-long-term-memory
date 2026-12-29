@@ -96,3 +96,14 @@
 - [ ] Implement isolated LevelDB writer test for all 3,296 merged live records.
 - [ ] Close and reopen the new DB; compare every key and value exactly, not only record count.
 - [ ] Validate strict input framing/EOF, DB iterator status, and staging-output isolation; never overwrite an existing DB or any original/test world.
+
+## 2026-12-29 — Independent LevelDB rebuild and SST integrity
+- [x] Export all 3,296 merged live records to a framed binary input stream; confirm unique keys and bytewise key ordering.
+- [x] Write all 3,296 records into a new isolated LevelDB database; close/reopen and compare every Key and Value byte-for-byte (3,296/3,296).
+- [x] Validate the new MANIFEST: both log-record CRCs, Comparator, sequence/file metadata, and exact SST file size.
+- [x] Validate SST Footer Magic and Metaindex/Index block-handle bounds.
+- [x] Validate masked CRC32C for Metaindex, Index, and all 254 indexed DataBlocks (256 blocks total); all compression types are 0.
+- [ ] Parse Index restart array and separator keys; verify complete, unique, one-to-one coverage of all 254 DataBlocks and monotonic key bounds.
+- [ ] Parse every DataBlock entry/restart array; reconcile total record count, key ordering, and first/last keys with all 3,296 source records.
+- [ ] Test the rebuilt DB with Minecraft Bedrock 26.51's native reader through a separately packaged test world; do not infer compatibility from generic LevelDB checks.
+- [ ] Package a separate `.mcworld` based on the exact original sample map and verify import/open in game. Keep the original sample DB read-only and preserve the existing repeater test world.

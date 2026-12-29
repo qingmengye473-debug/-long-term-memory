@@ -7,7 +7,8 @@
 - [x] Verify 43 note blocks, 16 unpowered repeaters, and global redstone-component counts with zero decode errors.
 - [x] Verify all 43 support-block positions directly below the note blocks.
 - [x] Determine sample world chunk bounds: 311 chunks, X -9..11, Z -10..8, Subchunk Y -4..0.
-- [ ] Inspect the 7 Block Entity records to determine whether note-block pitch data is stored there and associate any data with world coordinates.
+- [x] Parse all 7 Block Entity records; extract 83 concatenated NBT entities, including all 43 Music entities; verify all 43 Music coordinates match the 43 note blocks.
+- [ ] Inspect note-block block-state palette entries and support-block state IDs; correlate block states with saved Music note values.
 - [ ] Analyze the complete original sample-map component layout and choose a music corridor location that preserves every existing structure.
 - [x] Establish note-block pitch table 0–24.
 - [x] Parse MIDI Program Change and inspect track ranges.

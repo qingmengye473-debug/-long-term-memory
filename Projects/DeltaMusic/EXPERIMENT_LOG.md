@@ -43,3 +43,13 @@
 - **CONSTRAINT** — Quartz placeholders/foundation/walls must not replace the instrument support block directly beneath active note blocks.
 - **PRESERVATION** — Keep the original user-provided sample map and the verified repeater test world unchanged; create a separate prototype output based on the original sample map.
 - **NOT YET BUILT OR VERIFIED** — No corridor prototype or pulse circuit has been generated or tested yet.
+
+## 2026-12-29 — Full note-block, support-block, and Music NBT join
+- User ran `scripts/inspect_template_note_details.py` successfully against the merged read-only scan records.
+- Result: 43 note-block coordinates, 43 note-block palette entries, 43 support blocks directly below, and 43 Music NBT note values all found; no missing matches.
+- Every note-block palette entry is `minecraft:noteblock` with empty states. The pitch is stored in the Music Block Entity NBT `note` field.
+- Captured full support palette name and states. Distribution: 26 dirt; one each of clay, packed ice, bone block, gold block, air, stone bricks, yellow concrete powder, sea lantern, soul sand, pumpkin, emerald block, iron block, hay block, glowstone, waxed copper, light blue wool, and cherry planks.
+- Non-empty support states: bone block has `deprecated=0, pillar_axis=y`; pumpkin has `minecraft:cardinal_direction=north`; hay block has `deprecated=0, pillar_axis=y`. Other supports have empty states.
+- Output: `output/template_note_details.jsonl`.
+- **CONCLUSION** — The note block's palette state does not encode pitch in this sample. Preserve Music NBT pitch and all support-block states independently when editing the world.
+- **NEXT** — Establish each support block's actual note-block instrument in Bedrock 26.51; do not assume the mapping from names alone.

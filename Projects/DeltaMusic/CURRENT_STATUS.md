@@ -286,3 +286,10 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **VERIFIED BY USER** — Final in-memory merged count: 91 entities (51 Music + 40 unrelated); 8 target chunks; original records preserved; `RESULT: PASS`.
 - **SCOPE LIMIT** — This test validates NBT cloning, patching, grouping, and in-memory record merge only. It does not yet combine edited Subchunks with Block Entity records in a full copied world, write a LevelDB database, package a map, or test the generated entities in Bedrock.
 - **NEXT** — Inspect the actual current editor/test scripts and define an isolated integration harness that applies the verified Y=0 quartz foundation and Y=1/Y=2 mixed music blocks to a copied record set, then merges the 8 Music records. Validate intended and untouched block coordinates, all Block Entity records, and record counts before any LevelDB write. Never modify the original DB or overwrite the verified candidate map.
+
+
+## 2026-12-29 — Integration interface inventory
+- **VERIFIED BY USER OUTPUT** — `scripts/subchunk_editor.py` is 196 lines and exposes: `_tag_identity`, `identity`, `serialize_entry`, `find_or_insert`, `set_block`, `reorder_palette`, `choose_bits`, `pack_indices`, `encode_layer`, and `encode_subchunk`.
+- **VERIFIED BY USER OUTPUT** — `scripts/test_mixed_music_blocks.py` is 130 lines and exposes only the top-level function `load_block`; its test logic is not exposed as a reusable function.
+- **VERIFIED BY USER OUTPUT** — `scripts/test_music_entity_batch.py` is 176 lines and exposes `nbt_string`, `skip`, `entity_end`, `patch_entity`, and `parse_entity`; the batch-generation logic remains top-level.
+- **NEXT** — Read the exact relevant source sections before designing the integration harness. Do not import either test script directly because its top-level test logic may execute. Keep the next stage in-memory and isolated.

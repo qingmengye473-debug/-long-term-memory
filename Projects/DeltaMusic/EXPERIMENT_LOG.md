@@ -394,3 +394,12 @@ The user pasted the current `scripts/subchunk_encoder.py` source. It has `decode
 - Read-only inspection showed all 8 generated keys are unique tag-0x31 keys for Chunk X=8..11, Z=-1..0. Each generated entity is 73 bytes and begins with root tag byte 0x0a.
 - No original DB, candidate world, or prior test world was written or modified.
 - **Next experiment:** inspect the current `subchunk_editor.py`, `test_mixed_music_blocks.py`, and `test_music_entity_batch.py` source/interfaces, then design a fresh in-memory integration test that combines Subchunk block edits and Music Block Entity additions against a copied record dictionary. Do not write LevelDB until the combined record set passes independent structural and preservation checks.
+
+
+## 2026-12-29 — Integration script interface inventory
+- User inspected function declarations and line counts:
+  - `subchunk_editor.py` (196 lines): `_tag_identity`, `identity`, `serialize_entry`, `find_or_insert`, `set_block`, `reorder_palette`, `choose_bits`, `pack_indices`, `encode_layer`, `encode_subchunk`.
+  - `test_mixed_music_blocks.py` (130 lines): only declared function is `load_block`; test body is top-level.
+  - `test_music_entity_batch.py` (176 lines): declared functions are `nbt_string`, `skip`, `entity_end`, `patch_entity`, `parse_entity`; generation/test body is top-level.
+- Integration design must use the reusable editor module and extract or refactor pure helper functions only after reading actual source. Avoid importing test scripts directly until top-level execution behavior is handled.
+- No files or databases were modified during this inventory.

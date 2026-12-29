@@ -134,3 +134,9 @@
 ### Mandatory working rule from user
 - Do not guess. Inspect the real file/script/output first; use actual field names and observed formats. If uncertain, run a read-only probe and ask/clarify rather than inventing structure or coordinates.
 - Keep verified facts separate from proposals and unverified assumptions. Do not claim a proposed site/layout has been built or validated.
+
+
+## 待办补充：支撑方块定义
+- [x] 从原始样板43个音符盒位置提取下方支撑方块名称和states，43/43通过。
+- [ ] 基于真实名称和states构建通用Palette定义；不将air算作有效音色。
+- [ ] 逐一在Bedrock 26.51实机试听确认支撑方块音色。

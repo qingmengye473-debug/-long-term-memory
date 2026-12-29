@@ -63,3 +63,8 @@
 
 - [x] Capture and interpret old template and scratch compatibility Manifest output; confirm scratch DB has one L0 SST #5 (942,355 bytes).
 - [ ] Inspect original sample Manifest at `work/template_original/uyaqKonPSFc=/db/MANIFEST-000004` read-only and establish actual SST/log file inventory.
+
+- [x] Inspect original sample Manifest and verify CURRENT, Manifest, SST, and LOG file sizes/references; confirm LastSequence 3641 and SST #5 size 68,404 bytes.
+- [x] Confirm original LOG sequence continuity (3642–4481), 130 physical records with valid CRCs, and 3,296 merged live records.
+- [ ] Inspect exact JSONL schema of `output/template_scan_world_records.jsonl`; document key/value encoding and Subchunk storage-layer representation.
+- [ ] Implement a read-only baseline validator for all 3,296 records before creating the generalized Subchunk editor.

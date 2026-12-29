@@ -7,11 +7,13 @@ When resuming this project:
 3. Read `DATABASE_WRITER_2026-12-29.md` for the latest verified LevelDB writer milestone and exact comparison hashes.
 4. Retrieve the latest project files/scripts and the most recent user-run output before editing.
 5. Re-verify palette/block-state assumptions against actual world data. Never infer missing state values from neighboring palette indices.
-6. Next implementation task: build an isolated in-memory record-set integration/auditor from `output/template_scan_world_records.jsonl`. Preserve all non-target records byte-for-byte; edit only the confirmed corridor Subchunks and corresponding Block Entity chunks; create a Music entity for every placed note block; audit keys, tags, chunk ownership, and before/after hashes.
-7. Only after in-memory integration and audits pass, export a fresh binary record set and use `scripts/world_writer_generic` with a new, nonexistent output path.
-8. Keep the original sample DB read-only, and never overwrite the verified candidate map or any prior test world.
-9. Test generated output in Bedrock 26.51. Distinguish successful file generation from in-game compatibility and full MIDI playback.
-10. Update relevant memory documents with commands, exact outputs, and confidence labels.
+6. **Current next task — music-test source audit:** inspect the actual source of `inspect_template_note_support.py`, `inspect_template_note_details.py`, `probe_note_indices.py`, `patch_note_test.py`, `verify_note_test.py`, and `prepare_note_test.py`. Do not execute legacy builders. Then design one new independent comprehensive Bedrock 26.51 test map containing every music/redstone test module in one straight X-axis corridor; do not split tests across maps.
+7. Required modules in that one map: 17 actual timbres + intentional air comparison; pitches 0–24; short pulse; repeated retrigger; four-lane concurrency; lane isolation; quartz placeholders/foundation/three-block-high walls; full MIDI playback.
+8. Do not reuse `prepare_note_test.py`, `build_redstone_test.py`, or `build_redstone_repeater_test.py` unchanged: they are legacy flows tied to old map/record assumptions. The four editor/roundtrip scripts reviewed on 2026-12-29 prove only low-level palette editing/serialization, not music behavior or comprehensive map generation.
+9. Build and audit all modules in memory first, preserving every non-target record byte-for-byte. Only after all checks pass, write to a new nonexistent staging path with the generic writer, package to a new filename, and test in Bedrock.
+10. Keep the original sample DB read-only, and never overwrite the verified candidate map or any prior test world.
+11. Test generated output in Bedrock 26.51. Distinguish successful file generation from in-game compatibility and full MIDI playback.
+12. Update relevant memory documents with commands, exact outputs, and confidence labels.
 
 ## Latest correction — Subchunk key format (2026-12-29)
 

@@ -255,3 +255,17 @@
 - [ ] Run 1,555/1,555 original Subchunk no-op byte-identity regression after integration.
 - [ ] Run edited Subchunk encode/decode verification, comparing every intended and untouched coordinate and exact raw NBT preservation.
 - [ ] Only after encoder regression passes, adapt a copied record set; original sample DB, verified candidate map, and prior test worlds remain read-only/untouched.
+
+
+## 2026-12-29 — Music Block Entity batch generation passed
+- [x] Inspect the actual generated-record structure and confirm each `generated[key]` value is a list of complete NBT byte strings.
+- [x] Correct the validation loop to parse each generated entity separately; retain concatenation only when forming the LevelDB value.
+- [x] Verify all 8 generated Music NBT compounds are 73 bytes, have Compound root tag 0x0a, and contain the intended x/y/z/note values.
+- [x] Verify all 8 destination Chunk keys (X=8..11, Z=-1..0) are unique and have no pre-existing Block Entity record.
+- [x] Verify original 7 Block Entity records remain byte-for-byte unchanged: 83 original entities (43 Music + 40 unrelated).
+- [x] Verify in-memory merged result: 91 entities total (51 Music + 40 unrelated), 8 newly generated Music entities; `RESULT: PASS`.
+- [ ] Inspect the current source and interfaces of `subchunk_editor.py`, `test_mixed_music_blocks.py`, and `test_music_entity_batch.py` before integration; do not infer their APIs.
+- [ ] Build a fresh in-memory integration harness using a copied record dictionary: apply the verified quartz foundation and mixed support/note-block edits, then merge the 8 Music NBT records.
+- [ ] Independently decode the integrated Subchunks and verify every intended coordinate plus all untouched coordinates; verify every Block Entity record and preserve all original unrelated entities.
+- [ ] Audit integrated record keys/counts and compare all untouched records byte-for-byte before attempting any LevelDB write.
+- [ ] Only after the combined record-set tests pass, write a fresh isolated LevelDB staging database and verify every key/value after reopen; never overwrite the original DB, verified candidate map, or existing test worlds.

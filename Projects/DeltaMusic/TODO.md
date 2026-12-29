@@ -44,3 +44,7 @@
 - [x] Inspect `inspect_template_note_details.py` and record its coordinate-join behavior and writer limitations.
 - [ ] Inspect `build_redstone_repeater_test.py` source before coding.
 - [ ] Design explicit multi-layer Subchunk handling and synchronized Music Block Entity creation/update/removal in the new editor.
+
+- [x] Inspect `build_redstone_repeater_test.py`; document its single-Subchunk assumptions and unsafe NBT-template assumption.
+- [ ] Inspect `world_writer_redstone_repeater_test.cpp` implementation and verify its input/output isolation and DB validation behavior.
+- [ ] Design generalized multi-chunk/multi-Subchunk, multi-layer palette editing and safe Music Block Entity serialization before implementing the integrated test corridor.

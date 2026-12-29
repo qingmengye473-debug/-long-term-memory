@@ -293,3 +293,16 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **VERIFIED BY USER OUTPUT** — `scripts/test_mixed_music_blocks.py` is 130 lines and exposes only the top-level function `load_block`; its test logic is not exposed as a reusable function.
 - **VERIFIED BY USER OUTPUT** — `scripts/test_music_entity_batch.py` is 176 lines and exposes `nbt_string`, `skip`, `entity_end`, `patch_entity`, and `parse_entity`; the batch-generation logic remains top-level.
 - **NEXT** — Read the exact relevant source sections before designing the integration harness. Do not import either test script directly because its top-level test logic may execute. Keep the next stage in-memory and isolated.
+
+
+## 2026-12-29 — 64-Chunk batch record generation passed
+
+- **VERIFIED BY USER OUTPUT** — New script: `scripts/build_64_chunk_records.py`; output: `work/template_64_chunk_records.bin`.
+- **VERIFIED** — Original merged JSONL and `work/template_leveldb_records.bin` cross-check exactly: 3,296 records.
+- **VERIFIED** — Template Chunk (11,0) contains exactly 10 records: metadata tags `0x2b`, `0x2c`, `0x35`, `0x3f`, `0x40` (9-byte keys), plus five Subchunks `0x2f` at signed Y=-4,-3,-2,-1,0 (10-byte keys).
+- **VERIFIED** — New target range is Chunk X=12..43 and Z=-1/0: 64 previously absent Chunk columns, 640 new records (10 per Chunk).
+- **VERIFIED** — Each new Chunk reuses the four validated lower Subchunks Y=-4..-1 and metadata values from template Chunk (11,0). Y=0 is encoded as a flat snow surface: 256 snow_layer height=0 blocks at local Y=0 and 3,840 air blocks at Y=1..15.
+- **VERIFIED** — New surface encode/decode audit passed; original 3,296 records are preserved byte-for-byte; final records are unique and strictly sorted.
+- **VERIFIED BY USER OUTPUT** — Final total 3,936 records; output file size 1,518,627 bytes; `RESULT: PASS`.
+- **SCOPE LIMIT** — This is only a verified sorted binary record set. The new LevelDB database, copied world package, and Bedrock 1.26.51 loading of all 64 new Chunks have NOT yet been tested.
+- **NEXT** — Use `scripts/world_writer_generic work/template_64_chunk_records.bin work/template_64_chunk_db` (only after confirming the destination does not exist); validate its full Key/Value reopen comparison. Then clone `work/template_bedrock_candidate` into a fresh `work/template_64_chunk_test`, replace only that clone's DB, audit and package to `work/output/DeltaMusic_64_Chunk_Test.mcworld`. Never modify the original sample DB, verified candidate, single-chunk test, or prior packages.

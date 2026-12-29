@@ -63,3 +63,9 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - In the tested Bedrock 26.51 palette, repeater state east physically outputs west.
 - Preserve the original 56.8879-second duration.
 - Do not claim full playback success until tested in Bedrock 26.51.
+
+- **VERIFIED — COMPLETE NOTE-BLOCK DETAIL JOIN (2026-12-29)** — User ran `scripts/inspect_template_note_details.py`; all 43 note blocks, all 43 support positions, and all 43 Music NBT note values joined successfully (43/43 for each; no missing coordinates).
+- **VERIFIED** — All 43 note-block palette entries are `minecraft:noteblock` with empty `states: {}`. Pitch is stored separately in the corresponding Music Block Entity NBT `note` field, not in the note-block palette states.
+- **VERIFIED** — All 43 support block palette entries and states were captured. 26 supports are dirt; the other 17 are one each of clay, packed ice, bone block, gold block, air, stone bricks, yellow concrete powder, sea lantern, soul sand, pumpkin, emerald block, iron block, hay block, glowstone, waxed copper, light blue wool, and cherry planks.
+- **VERIFIED** — Non-empty support states observed: bone block `deprecated=0, pillar_axis=y`; pumpkin `minecraft:cardinal_direction=north`; hay block `deprecated=0, pillar_axis=y`. All other listed supports, including dirt and light blue wool, have empty states. Preserve these exact states when cloning.
+- **NEXT** — Determine actual Bedrock 26.51 instrument/timbre for the support blocks by reliable in-game tests or direct evidence. Do not infer instrument solely from block names. The sample's 43 support positions are a useful test palette; note-block states themselves carry no pitch information.

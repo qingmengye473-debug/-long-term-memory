@@ -246,3 +246,11 @@
 - No world records or databases were modified during these inspections.
 - Keep original sample DB, verified candidate world, and prior test worlds untouched.
 - Next: read the schedule using the verified `triggers` field and calculate exact minimum/maximum step, distinct step count, and simultaneous event counts. Then plan the full straight corridor length before implementing a generalized editor.
+
+
+## 2026-12-29：43个音符盒支撑方块状态提取
+- 使用已验证Subchunk解码函数，按43个音符盒坐标定位其下方方块。
+- 目标支撑位置43，成功读取43，缺失0，PASS。
+- 统计：air 1、dirt 26；bone_block、cherry_planks、clay、emerald_block、glowstone、gold_block、hay_block、iron_block、light_blue_wool、packed_ice、pumpkin、sea_lantern、soul_sand、stone_bricks、waxed_copper、yellow_concrete_powder各1。
+- 状态：bone_block/hay_block均为`deprecated=0,pillar_axis=y`；pumpkin为`minecraft:cardinal_direction=north`；其他列出的方块均为`{}`。
+- 注意：air支撑位置不属于有效旋律音色；唯一支撑方块名称共18种，含air。

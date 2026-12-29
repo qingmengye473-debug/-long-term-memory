@@ -276,3 +276,17 @@
 - [ ] Read the exact source of the editor mutation/encoding functions, mixed-block fixture loader and test body, and Music NBT helper/generation logic.
 - [ ] Refactor reusable pure helpers into import-safe modules or a new integration harness without triggering test code on import.
 - [ ] Build and validate a fresh in-memory integration test; no LevelDB write until every check passes.
+
+
+## 2026-12-29 — 64-Chunk batch record generation
+
+- [x] Inspect actual 9-byte metadata key and 10-byte Subchunk key formats for template Chunk (11,0).
+- [x] Confirm metadata tags 0x2b, 0x2c, 0x35, 0x3f, 0x40 and Subchunk Y=-4..0.
+- [x] Build 64 new Chunk columns at X=12..43, Z=-1/0 in a separate binary record set.
+- [x] Reuse the four validated lower Subchunks and metadata values; encode flat Y=0 snow surface.
+- [x] Verify 256 snow-layer blocks and 3,840 air blocks in each generated surface Subchunk.
+- [x] Verify original 3,296 records remain byte-for-byte unchanged.
+- [x] Verify 640 added records, 3,936 total records, unique keys, strict ordering, and binary readback; user reported RESULT PASS.
+- [ ] Write `work/template_64_chunk_db` with `scripts/world_writer_generic` and verify all 3,936 records after reopen.
+- [ ] Clone the verified candidate into a fresh 64-Chunk test world, replace only the clone DB, audit and package.
+- [ ] Import into Bedrock 1.26.51 and test representative new chunks across the full range before proceeding to the long music corridor.

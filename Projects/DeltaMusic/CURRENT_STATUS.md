@@ -245,3 +245,12 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **CORRECTION** — Subchunk tag byte 0x2f is the penultimate byte of the 10-byte key (e.g. key suffix `2f00`), not the final byte. An initial incorrect filter yielded 0 tests; corrected filter produced the verified 1,555/1,555 result.
 - **SCOPE LIMIT** — This only validates no-op decode/encode. Palette insertion, block-index editing/remapping, bit-width growth, synthetic edit correctness, and multi-layer mutation tests are not yet validated.
 - **NEXT** — Build isolated synthetic tests for palette insertion/remapping and packed-index bit-width growth, including bits=0 and width boundaries. Do not edit world records until those pass; preserve original DB and all verified worlds.
+
+
+## 2026-12-29 — Palette encoder source review
+- [x] Inspect actual `scripts/subchunk_encoder.py` after the 1,555/1,555 no-op roundtrip pass.
+- [x] Confirm current decoder retains raw header, packed bytes, count bytes, raw Palette NBT entries, decoded indices, parsed Palette objects, and Subchunk prefix/layer structure.
+- [x] Confirm current encoder is intentionally no-op only: `encode_layer` concatenates the preserved raw byte segments; no Palette insertion, index mutation, or bit-width growth is implemented yet.
+- [ ] Before mutation support, validate the encoder's exact Palette NBT identity representation and ensure raw NBT preservation for newly added entries.
+- [ ] Implement mutation in a separate layer function: exact `(name, states, version)` lookup/insertion, index remapping, and packed-width recalculation; do not alter no-op behavior.
+- [ ] Add isolated synthetic tests for palette sizes around packing-width boundaries, bits=0, all 4096 indices, and multi-layer Subchunks. Do not write to any world DB until these pass.

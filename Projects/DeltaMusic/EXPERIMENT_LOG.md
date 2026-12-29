@@ -1,4 +1,12 @@
 
+## 2026-12-29 — Single-Subchunk editor prototype reviewed
+- User pasted `scripts/build_redstone_repeater_test.py`.
+- It reads legacy `output/world_records.jsonl`, edits one hardcoded Subchunk key and one hardcoded Block Entity key, assumes one storage layer and 4-bit palette indices, and places blocks only at fixed X/Z positions in chunk (0,0), Y=0.
+- It reuses existing palette entries, rewrites the 4096 packed palette indices, and appends two patched NBT compounds to the Block Entity record.
+- Reusable concept: edit palette indices and serialize the Subchunk while preserving unrelated bytes; clone a Music NBT compound and patch x/y/z/note.
+- Critical limitations: wrong source dataset for current sample; no multi-chunk or multi-Subchunk support; no multi-layer support; fixed 4-bit palette width; no palette insertion/remapping; fixed coordinate mapping; assumes exactly one matching palette entry per block state; assumes one Block Entity record; blindly treats the first compound as a Music template without checking `id == Music`; does not check/deduplicate existing Music entities at destination coordinates.
+- New editor must use `output/template_scan_world_records.jsonl`, select a verified `id=Music` template, preserve all existing Block Entities, and safely update/append/remove Music entities as needed. Original sample DB remains read-only.
+
 ## 2026-12-29 — Note block/support/Music NBT join script reviewed
 - User pasted `scripts/inspect_template_note_details.py`.
 - The script uses `template_components_v2.jsonl` to collect note-block world coordinates, then reads the current merged `template_scan_world_records.jsonl` to extract palette block names/states at each note coordinate and one block below.

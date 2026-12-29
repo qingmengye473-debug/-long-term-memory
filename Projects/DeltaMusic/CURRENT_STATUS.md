@@ -306,3 +306,9 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **VERIFIED BY USER OUTPUT** — Final total 3,936 records; output file size 1,518,627 bytes; `RESULT: PASS`.
 - **SCOPE LIMIT** — This is only a verified sorted binary record set. The new LevelDB database, copied world package, and Bedrock 1.26.51 loading of all 64 new Chunks have NOT yet been tested.
 - **NEXT** — Use `scripts/world_writer_generic work/template_64_chunk_records.bin work/template_64_chunk_db` (only after confirming the destination does not exist); validate its full Key/Value reopen comparison. Then clone `work/template_bedrock_candidate` into a fresh `work/template_64_chunk_test`, replace only that clone's DB, audit and package to `work/output/DeltaMusic_64_Chunk_Test.mcworld`. Never modify the original sample DB, verified candidate, single-chunk test, or prior packages.
+
+
+
+## 2026-12-29 — Latest session: source/data inspection checkpoint
+
+See `INTEGRATION_PREPARATION_2026-12-29.md` for the full record. User supplied actual source/output confirming: (1) `subchunk_encoder.encode_subchunk` is raw no-op reassembly, while edits must use `subchunk_editor.encode_subchunk`; (2) Music entity test preserves 7 original records and adds 8 Music entities only for the original 8 chunks, so it is not a full-corridor builder; (3) mixed-block test covers only four positions in one real Subchunk; (4) MIDI schedule has 328 triggers, 0 merges, and uses root field `triggers`; (5) palette inventory contains 143 definitions / 49 names, and the 20 inspected target blocks each have one exact state/version match. No files or maps were modified in the user's Termux session during these inspections. Comprehensive test map and redstone pulse/retrigger/concurrency/isolation behavior remain unbuilt/unverified. Next action: inspect the 158-record `output/template_components_v2.jsonl` output (still pending user execution).

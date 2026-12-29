@@ -137,3 +137,13 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - Together with the earlier complete note-detail join, all 43 note blocks, all 43 Music NBT coordinates/pitches, and all 43 support positions are accounted for. The 26 dirt positions are explicitly confirmed.
 - **NEXT — CURRENT ACTIVE TASK** — Implement a no-op byte-for-byte Subchunk round-trip validator for all 1,555 Subchunk values in `output/template_scan_world_records.jsonl`: decode each v9 storage layer, preserve exact palette NBT bytes and packed-index semantics, re-encode without changes, and compare output bytes with the original value. Target: 1,555/1,555 exact matches, zero errors.
 - **PRESERVATION** — The original sample DB remains read-only. Work only on merged JSONL scan records and isolated scratch/output paths. Do not overwrite the original sample, `DeltaMusic_Redstone_Repeater_Test.mcworld`, or any validated artifact.
+
+
+## 2026-12-29 — Block Entity byte-for-byte round-trip passed
+- **VERIFIED** — User ran `scripts/test_block_entity_roundtrip.py` against `output/template_scan_world_records.jsonl`.
+- The seven tag-0x31 records have 9-byte keys (not 10-byte keys); the test filter was corrected accordingly.
+- **PASS** — 7/7 Block Entity records parsed; 83 concatenated little-endian NBT entities found, including 43 `Music` entities.
+- **PASS** — All 8,953 value bytes were reserialized and compared byte-for-byte; failures = 0.
+- Combined with the earlier Subchunk result, all 1,555 Subchunk values and all 7 Block Entity values now pass exact no-op round-trip validation.
+- **VERIFIED** — Full merged-record audit: 3,296 records, 3,296 unique keys, zero anomalies; content SHA-256: `ccab08583b78529bccc36abe15e3dc7e8b1a012658e205035f8e58f41b6a9250`.
+- **NEXT** — Begin an isolated LevelDB writer/reopen test using the 3,296 merged records. Verify exact key/value equality after reopening, strict input EOF/framing, and safe staging/output isolation. Do not touch the original sample DB or overwrite existing test worlds.

@@ -68,3 +68,13 @@
 - [x] Confirm original LOG sequence continuity (3642–4481), 130 physical records with valid CRCs, and 3,296 merged live records.
 - [ ] Inspect exact JSONL schema of `output/template_scan_world_records.jsonl`; document key/value encoding and Subchunk storage-layer representation.
 - [ ] Implement a read-only baseline validator for all 3,296 records before creating the generalized Subchunk editor.
+
+
+## 2026-12-29 — Subchunk v9 and palette decoding
+- [x] Confirm v9 Subchunk field order on original sample: version, storage-layer count, signed Subchunk-Y byte, then storage-layer header.
+- [x] Run corrected read-only header/bounds inspector across all 1,555 Subchunks; zero errors.
+- [ ] Implement little-endian Bedrock NBT palette-entry parsing with exact byte-boundary validation.
+- [ ] Verify parsed palette entry count and end offset for every Subchunk storage layer.
+- [ ] Implement and pass a no-op byte-for-byte Subchunk round-trip against output/template_scan_world_records.jsonl before any editing.
+- **Verified counts:** Y=-4: 311 records, bits 1/count 2; Y=-3 and -2: 311 each, bits 0/count 10; Y=-1: 308 records count 3 and 3 records count 4 at bits 2; Y=0: 26 records bits 1/count 2, 276 bits 2/count 3, remainder bits 2–6/count 4–63.
+- **Preservation:** The original sample DB remains read-only. No generalized editor or integrated test map has been built.

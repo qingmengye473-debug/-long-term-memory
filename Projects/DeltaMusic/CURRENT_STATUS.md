@@ -40,8 +40,11 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **VERIFIED** — All 43 note blocks were found and all 43 support-block positions directly below them were decoded successfully by `scripts/inspect_template_note_support.py`.
 - **VERIFIED** — Support blocks: 26 `minecraft:dirt`; one each of `minecraft:clay`, `minecraft:air`, `minecraft:packed_ice`, `minecraft:stone_bricks`, `minecraft:bone_block`, `minecraft:yellow_concrete_powder`, `minecraft:gold_block`, `minecraft:sea_lantern`, `minecraft:soul_sand`, `minecraft:pumpkin`, `minecraft:emerald_block`, `minecraft:iron_block`, `minecraft:light_blue_wool`, `minecraft:cherry_planks`, `minecraft:hay_block`, `minecraft:glowstone`, and `minecraft:waxed_copper`.
 - **VERIFIED** — Note block rows: 26 at Y=0, Z=-13, X=0..50 step 2; 4 at Y=1, Z=-19, X=0..6 step 2; 11 at Y=1, Z=-17, X=0..20 step 2; 2 at Y=1, Z=-15, X=0..2 step 2.
-- **NEXT** — Inspect the 7 Block Entity records to determine whether they contain note-block pitch data and map those records to world coordinates. Do not assume note values are stored there until verified.
-- **NEXT** — Analyze the original sample map's full component layout and choose a corridor location that preserves all existing structures.
+- **VERIFIED — BLOCK ENTITY EXTRACTION** — `scripts/inspect_template_block_entities.py` parsed all 7 tag-0x31 Block Entity records as concatenated little-endian NBT compounds: 83 total entities, including 43 `Music` entities. All 43 Music coordinates match the 43 note-block coordinates exactly.
+- **VERIFIED** — The 26-note row at Y=0, Z=-13 has saved note values 0–24 across its note blocks (including repeated 21); the other 17 note blocks in rows Z=-19, -17, and -15 all have note value 0.
+- **VERIFIED** — The remaining 40 Block Entities are non-Music entities (DaylightDetector, Comparator, PistonArm, Dropper, Dispenser, etc.); preserve them when cloning/editing the map.
+- **NEXT** — Inspect note-block block-state palette entries and the support-block state IDs, then correlate them with the Music NBT pitch values. Do not infer instrument/timbre solely from block names.
+- **NEXT** — Analyze the complete original sample-map component layout and choose a music corridor location that preserves every existing structure.
 - **IMPORTANT** — Do not use the earlier invalid component scan that searched raw merged records for `name`; the valid coordinate-level result is `template_components_v2.jsonl`.
 
 ## Four-lane quartz music corridor design (selected; implementation pending)

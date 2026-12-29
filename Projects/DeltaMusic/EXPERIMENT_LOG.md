@@ -149,3 +149,13 @@
 - **CURRENT RESULT** — Component positions 158/158, note-block coordinates 43/43, and dirt support positions 26/26 have all passed. The complete note-detail join already verified all 43 note values and support entries.
 - **NEXT** — Start the no-op byte-for-byte Subchunk round-trip test across all 1,555 Subchunks. Preserve raw palette-entry bytes (or prove canonical re-encoding is byte-identical), packed words, layer headers, and all trailing boundaries. Do not mutate any world data. Only after exact round-trip success should a generalized editor be designed.
 - Original sample LevelDB remains strictly read-only; all tests use `output/template_scan_world_records.jsonl` and isolated scripts/results.
+
+
+## 2026-12-29 — Block Entity NBT exact round-trip
+- Test script: `scripts/test_block_entity_roundtrip.py`.
+- Source: `output/template_scan_world_records.jsonl`; original database was not opened or modified.
+- Initial test selected zero records because it incorrectly required 10-byte keys. Inspection showed all seven tag-0x31 Block Entity keys are 9 bytes, ending in byte `0x31`; the filter was corrected to length 9.
+- Final user-run result: 7 records, 83 NBT entities, 43 Music entities, 8,953 value bytes, 0 failures.
+- Each concatenated little-endian NBT compound was parsed and reserialized; the complete reconstructed value matched the original bytes exactly for every record.
+- **PASS** — Block Entity round-trip 7/7. Together with Subchunk round-trip 1,555/1,555, the two major structured record families pass no-op byte identity checks.
+- Next experiment: write all 3,296 merged live key/value records into a brand-new isolated LevelDB, close/reopen it, and compare every key and value exactly. Preserve strict isolation and never point a LevelDB writer at the original sample DB.

@@ -1,4 +1,13 @@
 
+## 2026-12-29 — Note block/support/Music NBT join script reviewed
+- User pasted `scripts/inspect_template_note_details.py`.
+- The script uses `template_components_v2.jsonl` to collect note-block world coordinates, then reads the current merged `template_scan_world_records.jsonl` to extract palette block names/states at each note coordinate and one block below.
+- It separately parses all tag-0x31 values as concatenated little-endian NBT compounds, indexes `id=Music` entities by x/y/z, and joins each note block with its Music `note` value and support block.
+- This provides the data model needed for editing: note block palette state, support block palette state, and Music NBT pitch are separate pieces and must be kept synchronized by coordinate.
+- **IMPORTANT EDITOR REQUIREMENT** — When creating a note block, create a matching Music Block Entity with correct x/y/z and `note`. When moving/removing a note block, update/remove its Music entity too. Preserve unrelated Block Entities (40 non-Music entities were found in the original sample).
+- **REVIEW ITEM** — The script loops across all storage layers but stores results by coordinate without retaining layer identity; assess Bedrock multi-layer storage semantics before reusing this logic in a writer. Add palette-index bounds checks in the new implementation.
+- **SCOPE LIMIT** — Inspection/join only; it does not write Subchunks or Block Entity records.
+
 ## 2026-12-29 — Block coordinate decoder reviewed
 - User pasted `scripts/decode_blocks_v3.py`.
 - It parses LevelDB tag-0x2f Subchunk records, extracts signed Subchunk Y and chunk X/Z from the key, decodes packed palette indices for each storage layer, parses little-endian NBT palette entries, and exports selected redstone/note-block positions as world coordinates.

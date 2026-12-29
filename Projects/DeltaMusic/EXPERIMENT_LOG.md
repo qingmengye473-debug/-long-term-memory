@@ -1,4 +1,12 @@
 
+## 2026-12-29 — SST conversion script reviewed
+- User pasted `scripts/convert_sst_redstone_repeater_test.py`.
+- It handles one hardcoded `000005.ldb`: reads Footer handles, verifies block masked CRC32C, decompresses DataBlocks of types 0/4, rebuilds DataBlocks as type 4, reconstructs Index entries with new offsets, copies Metaindex contents unchanged into an uncompressed block, writes a new Footer, and pads the output to the original file length.
+- Reusable concepts: CRC32C/masked CRC implementation, block decoding, rebuilding Index handles after relocation, isolated output path.
+- Critical risk: unchanged Metaindex may contain filter/other block handles pointing at old offsets. Parse and rebuild those references or prove the metadata is absent/unsupported and target-reader compatible.
+- Validation gap: it checks source blocks but does not reopen the output and validate Footer, Index, all block CRCs/decompression, or logical contents. Padding before Footer requires compatibility testing. It supports one SST only and does not update/reconcile a multi-SST Manifest. Treat as a narrow compatibility conversion, not a general SST converter.
+- The pasted display appears to concatenate the Index block assignment and `index_off` assignment; verify actual file line breaks/syntax before reuse.
+
 ## 2026-12-29 — LevelDB writer reviewed
 - User pasted `scripts/world_writer_redstone_repeater_test.cpp`.
 - Input format: repeated little-endian uint32 key length, uint32 value length, then raw key and value bytes.

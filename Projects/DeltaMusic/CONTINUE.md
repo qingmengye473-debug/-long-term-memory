@@ -38,3 +38,33 @@ The user requests concise, step-by-step Termux instructions and no repeated prog
 **CONFIRMED SCRIPT REVIEW** — `validate_template_baseline.py` contains a comparison `key[-1] != tag`; this is invalid for 10-byte Subchunk keys because `key[-1]` is signed Subchunk Y while `tag` is marker `0x2f`. The complete script has not yet been re-read in this session, and no script has been modified. Next action: inspect `sed -n '1,220p' scripts/validate_template_baseline.py`, then determine the smallest safe correction from the actual full code and its tag-field purpose.
 
 **RULE** — For Subchunk keys, validate `len(key)==10`, `key[8]==0x2f`, and decode signed Subchunk Y from `key[9]`; cross-check it against Value byte 2. For 9-byte Block Entity keys, validate `len(key)==9` and `key[8]==0x31`. Do not compare `key[-1]` to JSONL `tag` for Subchunk records, and do not change correct `key[8]` classification logic in other scripts without inspecting their exact purpose and input schema.
+
+
+## 2026-12-29 — Latest continuation point: 64-Chunk records generated
+
+The user ran `scripts/build_64_chunk_records.py` and reported:
+```
+原始记录交叉核对：PASS
+模板Chunk十条记录：PASS
+新地表编码与回读：PASS
+原始记录: 3296
+新增Chunk: 64
+新增记录: 640
+新地表雪层: 256
+新地表空气: 3840
+地下四层复用：PASS
+原始记录逐字节保留：PASS
+记录排序与唯一性：PASS
+最终记录: 3936
+输出大小: 1518627
+RESULT: PASS
+```
+
+- Record binary: `work/template_64_chunk_records.bin` (1,518,627 bytes).
+- Builder: `scripts/build_64_chunk_records.py`.
+- Added chunks: X=12..43, Z=-1/0; 64 chunks, 10 records each.
+- Original 3,296 records remain byte-for-byte unchanged.
+- New Y=0 surface: 256 snow_layer height=0 blocks at local Y=0, 3,840 air blocks above; lower four subchunks and five metadata values reused from validated template Chunk (11,0).
+- This is **not yet** a LevelDB or Bedrock validation.
+
+**Immediate next step:** confirm `work/template_64_chunk_db` does not exist, then run the generic writer against the record binary and verify all 3,936 Key/Value pairs after database reopen. Next clone the verified baseline candidate into a new test directory and package only after full audit. Do not overwrite any existing candidate or test artifact.

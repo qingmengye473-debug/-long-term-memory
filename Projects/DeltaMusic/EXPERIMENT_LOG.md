@@ -1,4 +1,10 @@
 
+## 2026-12-29 — Manifest output captured
+- User ran the legacy Manifest inspector.
+- Old `work/template/db/MANIFEST-000004`: 93 bytes; two FULL records, both CRC-valid; BytewiseComparator; LogNumber 6; PrevLogNumber 0; NextFileNumber 7; LastSequence 2798; one L0 SST #5, size 42,366 bytes.
+- Scratch `work/compat_redstone_repeater_test/db/MANIFEST-000004`: 93 bytes; two FULL records, both CRC-valid; BytewiseComparator; LogNumber 6; PrevLogNumber 0; NextFileNumber 7; LastSequence 2517; one L0 SST #5, size 942,355 bytes.
+- The scratch DB's one-SST layout matches the assumptions of `convert_sst_redstone_repeater_test.py`. Do not generalize this to the original sample database; inspect its Manifest independently.
+
 ## 2026-12-29 — Manifest inspection script reviewed
 - User pasted `inspect_manifest_redstone_repeater_test.py`.
 - It validates Manifest log-record masked CRC32C and parses VersionEdit tags: Comparator, LogNumber, NextFileNumber, LastSequence, PrevLogNumber, CompactPointer, DeletedFile, and NewFile (level, file number, size, smallest/largest keys).

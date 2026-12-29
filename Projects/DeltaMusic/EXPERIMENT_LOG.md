@@ -137,3 +137,15 @@
 - User sampled palette bytes: Y=0 key 00000000000000002f00, bits=5, count=28, 2,387 bytes remain; prefix 00 00 00 0a 00 00 08 04 00 6e 61 6d 65.... Y=-3 key 00000000000000002ffd, bits=0, count=10, 51 bytes remain; prefix 00 00 08 04 00 6e 61 6d 65 0f 00 6d 69 6e 65 63 72 61 66 74 3a 73 74 6f 6e 65....
 - Sampling caveat: the user's loop printed Y=0 first and then Y=-3 before breaking, so these are individual examples, not exhaustive palette coverage. That snippet read count as one byte; general code must use VarInt.
 - **NEXT** — Parse each palette entry using the correct Bedrock little-endian NBT structure, validate exact entry boundaries and palette counts across every storage layer, then perform a no-op byte-for-byte Subchunk round-trip on the merged scan data. Original DB remains read-only; no edits or map build have started.
+
+
+## 2026-12-29 — Full block decode, component match, and support-position verification
+- User ran `scripts/decode_template_subchunk_blocks.py` against the merged original-sample records. All 1,555 Subchunks decoded successfully, 0 errors, total positions 6,369,280.
+- Actual block totals: stone 4,697,344; air 1,195,132; dirt 238,914; bedrock 79,616; grass_block 79,549; snow_layer 78,515; note blocks 43; redstone wire 26; unpowered repeaters 16; pistons 12; sticky pistons 12; quartz blocks 8; remaining components as shown by the user's terminal output.
+- Exact coordinate/name/state/layer comparison: all 158 records from `template_components_v2.jsonl` were found in the full decoded records; 0 missing.
+- Note-block coordinate comparison: all 43 Music NBT note-detail coordinates matched a decoded `minecraft:noteblock`; 0 mismatches.
+- Initial support comparison incorrectly used the special-block export, which filters out terrain blocks including dirt. The 26 dirt supports were consequently absent from that filtered file; this was not evidence of missing blocks.
+- A follow-up verifier was built by reusing the exact NBT and palette parsing functions from the already successful full decoder. It read the merged JSONL only and checked the 26 expected dirt positions. User result: target 26, read 26, name mismatches 0, parse errors 0, PASS.
+- **CURRENT RESULT** — Component positions 158/158, note-block coordinates 43/43, and dirt support positions 26/26 have all passed. The complete note-detail join already verified all 43 note values and support entries.
+- **NEXT** — Start the no-op byte-for-byte Subchunk round-trip test across all 1,555 Subchunks. Preserve raw palette-entry bytes (or prove canonical re-encoding is byte-identical), packed words, layer headers, and all trailing boundaries. Do not mutate any world data. Only after exact round-trip success should a generalized editor be designed.
+- Original sample LevelDB remains strictly read-only; all tests use `output/template_scan_world_records.jsonl` and isolated scripts/results.

@@ -288,3 +288,11 @@
 - Merge the two sources into a deduplicated inventory keyed by exact block name + exact states, while retaining all source labels and validation levels.
 - Do not synthesize missing block states or assume that a state observed in one direction implies equivalent states in other directions.
 - Next: implement a read-only inventory merger and unit-test the generalized Subchunk editor against synthetic isolated records; do not touch original sample DB or existing verified outputs.
+
+
+## 2026-12-29 — Record-key census and source separation
+- User ran a key census over both JSONL record sets. Both use fields `key`, `seq`, `tag`, `value`; key/value are hex-encoded.
+- Original sample: 10-byte keys ending 0x00, 0xfc, 0xfd, 0xfe, 0xff occur in 311-record groups; 9-byte keys ending 0x31 occur 7 times (Block Entity records); other 9/11/12/13/18/28-byte key families are world metadata or other record types.
+- Separate repeater test: corresponding 10-byte Subchunk groups contain 233 records each; 9-byte keys ending 0x31 occur twice; extra actor-prefix and scheduler metadata records are present.
+- The first JSONL row in each file was a 9-byte key ending 0x2b, not a Subchunk. Do not infer record type from the first row or key length alone.
+- The two datasets have different Subchunk counts and are not interchangeable world snapshots. Palette extraction must parse only actual Subchunk records and attach provenance labels.

@@ -8,7 +8,8 @@
 - [x] Verify all 43 support-block positions directly below the note blocks.
 - [x] Determine sample world chunk bounds: 311 chunks, X -9..11, Z -10..8, Subchunk Y -4..0.
 - [x] Parse all 7 Block Entity records; extract 83 concatenated NBT entities, including all 43 Music entities; verify all 43 Music coordinates match the 43 note blocks.
-- [ ] Inspect note-block block-state palette entries and support-block state IDs; correlate block states with saved Music note values.
+- [x] Inspect note-block block-state palette entries and support-block states; confirm all 43 note blocks have empty states and pitch is stored in Music NBT.
+- [ ] Determine actual Bedrock 26.51 instrument/timbre for each relevant support block using in-game tests or reliable evidence.
 - [ ] Analyze the complete original sample-map component layout and choose a music corridor location that preserves every existing structure.
 - [x] Establish note-block pitch table 0–24.
 - [x] Parse MIDI Program Change and inspect track ranges.

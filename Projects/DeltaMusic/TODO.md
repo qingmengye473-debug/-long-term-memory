@@ -87,3 +87,12 @@
 - [x] Independently verify all 26 dirt support positions against complete Subchunk palette data; 26/26, zero mismatches and zero parse errors.
 - [x] Confirm the earlier 26 dirt “mismatches” were caused by the special-block export filtering terrain blocks; do not use that filtered export to validate dirt supports.
 - [ ] **CURRENT NEXT STEP:** Implement a read-only no-op byte-for-byte round-trip validator for all 1,555 Subchunk values in `output/template_scan_world_records.jsonl`; require 1,555/1,555 exact byte matches and zero parse errors before any editing.
+
+
+## 2026-12-29 — No-op serialization validation complete; LevelDB writer test next
+- [x] Audit merged records: 3,296 records, 3,296 unique keys, zero anomalies; SHA-256 `ccab08583b78529bccc36abe15e3dc7e8b1a012658e205035f8e58f41b6a9250`.
+- [x] Verify all 1,555 Subchunk values with byte-for-byte parse/re-encode round-trip; failures 0.
+- [x] Verify all 7 tag-0x31 Block Entity values with byte-for-byte little-endian NBT round-trip; 83 entities total, including 43 Music entities; 8,953 bytes; failures 0.
+- [ ] Implement isolated LevelDB writer test for all 3,296 merged live records.
+- [ ] Close and reopen the new DB; compare every key and value exactly, not only record count.
+- [ ] Validate strict input framing/EOF, DB iterator status, and staging-output isolation; never overwrite an existing DB or any original/test world.

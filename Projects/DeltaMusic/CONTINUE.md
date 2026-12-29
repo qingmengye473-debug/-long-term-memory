@@ -76,3 +76,8 @@ RESULT: PASS
 ## 2026-12-29 — Integration preparation checkpoint
 
 Read `INTEGRATION_PREPARATION_2026-12-29.md` for the exact source/data findings from the latest session. In brief: the no-op encoder and mutation-capable editor have been distinguished; Music entity helper scope and limitations are documented; trigger schedule uses top-level `triggers` (328 events); palette inventory has 143 definitions / 49 names, with 20 target definitions uniquely matched at version 18168865. The next pending read-only action is inspection of `output/template_components_v2.jsonl`; no redstone circuit behavior or comprehensive test map has yet been verified.
+
+
+## Latest continuation override — comprehensive test map copy verified (2026-12-29)
+
+Read `COMPREHENSIVE_TEST_MAP_CHECKPOINT_2026-12-29.md` first. The user has now created `work/music_comprehensive_test` as a byte-for-byte directory copy of `work/template_64_chunk_test`; `diff -qr` returned no differences and `COPY PASS`. Do not recreate or overwrite it. The original-template JSONL count (1,555 Subchunks / 311 chunks) is not the expanded copy's inventory; the expanded baseline has the previously verified 72-chunk corridor region. The mandatory circuit rule is that each note block is driven from a repeater's output side. The next action is a read-only inventory of `work/music_comprehensive_test/db` to establish its actual chunk/Subchunk bounds, then dimension all eight modules before editing. No comprehensive test blocks or new circuits have been built yet.

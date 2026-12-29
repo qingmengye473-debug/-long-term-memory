@@ -140,3 +140,12 @@
 - [x] 从原始样板43个音符盒位置提取下方支撑方块名称和states，43/43通过。
 - [ ] 基于真实名称和states构建通用Palette定义；不将air算作有效音色。
 - [ ] 逐一在Bedrock 26.51实机试听确认支撑方块音色。
+
+## 2026-12-29 — Palette inventory and editor preparation
+- [x] Scan original sample Palette entries for the required redstone/structure block names and exact states.
+- [x] Identify missing original-sample definitions: lever and powered repeater.
+- [x] Extract lever and powered-repeater definitions from the separate in-game-verified repeater test world.
+- [ ] Create a deduplicated exact block-name + states inventory with provenance labels (template_original / repeater_test) and validation level.
+- [ ] Mark absent state combinations as missing/unverified; never infer or synthesize variants from neighboring directions/delays.
+- [ ] Unit-test Palette lookup/insertion and packed-index remapping in isolated synthetic Subchunk fixtures before editing any world records.
+- [ ] Extend tests to bits=0 and variable bit widths, palette growth across bit-width boundaries, multi-layer Subchunks, multiple chunks, and preservation of unrelated palette entries/Block Entities.

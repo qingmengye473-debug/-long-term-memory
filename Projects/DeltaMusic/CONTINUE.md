@@ -81,3 +81,8 @@ Read `INTEGRATION_PREPARATION_2026-12-29.md` for the exact source/data findings 
 ## Latest continuation override — comprehensive test map copy verified (2026-12-29)
 
 Read `COMPREHENSIVE_TEST_MAP_CHECKPOINT_2026-12-29.md` first. The user has now created `work/music_comprehensive_test` as a byte-for-byte directory copy of `work/template_64_chunk_test`; `diff -qr` returned no differences and `COPY PASS`. Do not recreate or overwrite it. The original-template JSONL count (1,555 Subchunks / 311 chunks) is not the expanded copy's inventory; the expanded baseline has the previously verified 72-chunk corridor region. The mandatory circuit rule is that each note block is driven from a repeater's output side. The next action is a read-only inventory of `work/music_comprehensive_test/db` to establish its actual chunk/Subchunk bounds, then dimension all eight modules before editing. No comprehensive test blocks or new circuits have been built yet.
+
+
+## Latest correction — do not optimize for space (2026-12-29)
+
+The 64-Chunk extension is already complete and Bedrock 1.26.51 verified. The independent copy `work/music_comprehensive_test` already exists and passed byte-for-byte `diff -qr` verification. Layout calculations are only to establish exact module footprints and coordinates, not to save space. Use generous spacing; do not compress modules, shorten MIDI timing, or omit tests. If the independent working copy needs more room, extend it further along X. Keep all modules in one straight corridor in one map. Mandatory: every note block is driven by a repeater output. Next action remains read-only inspection of the actual working-copy DB, then spacious layout planning. Do not repeat the already-passed 64-Chunk extension or import tests.

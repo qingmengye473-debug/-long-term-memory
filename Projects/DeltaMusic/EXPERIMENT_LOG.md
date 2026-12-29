@@ -350,3 +350,7 @@
 - **User-reported result:** tested 1,555 Subchunks; failures 0; `RESULT: PASS`. This establishes exact byte identity for the current no-op decode/re-encode path only.
 - No map database or verified world artifact was edited by this test.
 - Next: inspect the actual encoder source and design synthetic, isolated mutation tests for Palette insertion, index remapping, packed-width expansion, bits=0, boundary sizes, and multiple layers. Do not assume mutation support exists merely because no-op roundtrip passes.
+
+
+## 2026-12-29 — Palette encoder source review
+The user pasted the current `scripts/subchunk_encoder.py` source. It has `decode_layer`, `decode_subchunk`, `encode_layer`, `encode_subchunk`, and coordinate conversion helpers. `decode_layer` stores decoded 4096 indices, parsed NBT Palette objects, and exact raw header/packed/count/entry bytes. `encode_layer` currently reconstructs only by concatenating those original raw byte segments. Therefore the 1,555/1,555 byte-identical test validates no-op roundtrip only; mutation, Palette insertion/remapping, and bit-width growth remain unimplemented. Next work must preserve the no-op path and add isolated mutation helpers with exact block identity `(name, states, version)`, then test packing boundaries, bits=0, all indices, and multiple layers before any map writes.

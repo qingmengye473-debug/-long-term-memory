@@ -214,3 +214,12 @@
 - [ ] Test all 4096 indices, multi-layer Subchunks, and preservation of untouched raw Palette NBT bytes.
 - [ ] Decode edited synthetic Subchunks and verify every changed and unchanged coordinate.
 - [ ] Only after isolated mutation tests pass, edit a copied record set and continue toward the independent comprehensive test map. Keep original DB, verified candidate, and prior test worlds unchanged.
+
+
+## 2026-12-29 — Palette encoder source review
+- [x] Inspect the actual `subchunk_encoder.py` source after no-op roundtrip passed.
+- [x] Record that the decoder preserves original raw Palette NBT entries and packed data, while the encoder currently only concatenates original bytes.
+- [ ] Add exact `(name, states, version)` Palette identity lookup/insertion.
+- [ ] Add packed-index remapping and automatic bit-width growth without changing the no-op path.
+- [ ] Test bits=0, palette-size boundaries, all 4096 indices, multiple layers, and raw NBT preservation using isolated synthetic fixtures.
+- [ ] Decode edited fixtures and verify all intended and untouched coordinates before touching copied world records.

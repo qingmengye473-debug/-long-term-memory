@@ -56,3 +56,7 @@
 - [x] Inspect `convert_sst_redstone_repeater_test.py`; document Metaindex stale-handle risk, output-validation gap, and single-SST limitation.
 - [ ] Inspect the remaining packaging/manifest/world metadata scripts (or list relevant files) to understand the complete importable-world pipeline.
 - [ ] Verify converted SST against target Bedrock reader, inspect Metaindex, validate output blocks and Footer, and implement manifest handling before integrated build.
+
+- [x] Inspect `inspect_manifest_redstone_repeater_test.py`; record VersionEdit fields, missing MIDDLE/LAST support, and wrong legacy template path.
+- [ ] Obtain actual Manifest inspection output for the compatibility scratch DB and separately inspect original sample Manifest using a read-only parser with complete fragment handling.
+- [ ] Confirm world-root metadata and ZIP packaging procedure; no dedicated packaging script was visible in the scripts inventory.

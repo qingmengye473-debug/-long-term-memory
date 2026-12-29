@@ -290,3 +290,21 @@
 - [ ] Write `work/template_64_chunk_db` with `scripts/world_writer_generic` and verify all 3,936 records after reopen.
 - [ ] Clone the verified candidate into a fresh 64-Chunk test world, replace only the clone DB, audit and package.
 - [ ] Import into Bedrock 1.26.51 and test representative new chunks across the full range before proceeding to the long music corridor.
+
+
+
+## 2026-12-29 — Integration source/data inspection checkpoint
+- [x] Read actual `subchunk_encoder.py` and distinguish its raw no-op encode path from mutation-capable editor encoding.
+- [x] Read actual `subchunk_editor.py` mutation and packed-index encoding implementation.
+- [x] Read complete Music entity batch helper/generation code; document that it covers only the original 8 chunks and must not be reused as a full-corridor builder without adaptation.
+- [x] Read the mixed music block fixture; document its four-position / one-Subchunk scope.
+- [x] Inspect MIDI trigger schedule root schema and sample triggers: 328 triggers, 0 merges, top-level field `triggers`.
+- [x] Inspect palette inventory schema: 143 definitions, 49 unique block names; exact-match 20 target block definitions by name + states + version 18168865.
+- [x] Inventory scripts and flag legacy redstone build scripts as non-authoritative for the new integrated map.
+- [ ] Inspect the actual 158-record `output/template_components_v2.jsonl` and identify real reusable redstone structures.
+- [ ] Design/build the independent comprehensive X-axis test corridor with all 8 required modules, including intentional air comparison slot.
+- [ ] Complete in-memory integration of Subchunk edits + Music Block Entity records and full preservation/coordinate/key audits before any LevelDB write.
+- [ ] Write only to a fresh staging DB after all audits; reopen and compare every Key/Value; package under a new filename.
+- [ ] Import comprehensive test map into Bedrock 1.26.51 and verify pulse, retrigger, concurrency, isolation, and complete MIDI playback.
+- [ ] Only after comprehensive test passes, build the formal four-lane music corridor.
+

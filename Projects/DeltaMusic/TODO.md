@@ -52,3 +52,7 @@
 - [x] Inspect `world_writer_redstone_repeater_test.cpp`; document its DB creation, reopen/count verification, and hardening requirements.
 - [ ] Inspect `convert_sst_redstone_repeater_test.py` and remaining packaging steps before designing the end-to-end builder.
 - [ ] Harden future DB writer: unique staging output, strict input framing/EOF, exact key/value verification or digest, safe failure cleanup, no overwrite of existing outputs.
+
+- [x] Inspect `convert_sst_redstone_repeater_test.py`; document Metaindex stale-handle risk, output-validation gap, and single-SST limitation.
+- [ ] Inspect the remaining packaging/manifest/world metadata scripts (or list relevant files) to understand the complete importable-world pipeline.
+- [ ] Verify converted SST against target Bedrock reader, inspect Metaindex, validate output blocks and Footer, and implement manifest handling before integrated build.

@@ -90,3 +90,17 @@ User supplied coordinate distribution for the 158 special-component records:
 - By Y: -1:1, 0:111, 1:21, 2:2, 3:19, 4:2, 5:2.
 - By Z: -19:4, -17:11, -15:2, -13:26, -12:1, -11:2, -9:1, -8:1, -7:12, -5:12, -4:2, -3:29, -2:2, -1:13, 1:3, 2:15, 4:22.
 Spatial interpretation remains provisional: Z=-13 count 26 agrees with the 26-pitch noteblock display row; Z=-17/-19/-15 total 17 agrees with the 17 instrument sample positions. Z=-7 and -5 each have 12 components and warrant coordinate-level inspection; do not infer their exact function from counts. Next inspect component records grouped by Z, with exact coordinates, names, and states.
+
+
+## 2026-12-29 — Full coordinate-level component listing reviewed
+User supplied the complete coordinate/name/state listing for all 158 component records. Spatial clusters now have direct coordinate evidence:
+- Note-block pitch row: Z=-13, Y=0, X=0,2,...,50 (26 blocks).
+- Instrument sample rows: Z=-19 (X=0,2,4,6), Z=-17 (X=0..20 step2), Z=-15 (X=0,2), all Y=1; total 17 blocks.
+- Repeater display rows: Z=-7,-5,-3,-1, X=0,2,4,6 at Y=0. Each row has cardinal_direction south,north,west,east respectively, with repeater_delay 0..3. This is a state demonstration matrix, not evidence of a connected timing circuit.
+- Piston/dropper/dispenser state display rows also occupy Z=-7,-5,-3,-1, mostly Y=0, with multiple facing_direction samples. Piston orientation demonstration at X=25 and sticky piston at X=31 spans Z=-5..-1 and Y=1..5, including arm collision records and redstone blocks; requires full block-neighborhood inspection to infer its exact demonstration mechanism.
+- Comparator samples at (8,0,-3) and (8,0,-1), east-facing, differing only in output_subtract_bit 0/1.
+- Redstone signal strength row: Z=4,Y=0,X=2..17 has signal 15 down to 0; X=18..20 remain 0. A torch at (0,0,4), redstone block at (1,0,4), and an unlit torch at (1,1,4) are also present.
+- Torch/wire/detector/observer area: Z=1 and Z=2, with wire at Z=1/2, wall torch at (1,0,2), detector at (10,0,2), inverted detector at (12,0,2), observers X=14,16,18,20,22,24 at Z=2 covering six directions, and torches at (0,1,2)/(0,3,2).
+- Tripwire hooks around X=22..23 and Z=-12..-8/-7 are present; inspect their neighboring ordinary blocks before classifying the demonstration.
+
+This coordinate listing confirms the template contains several separate teaching/display samples (pitch, instrument, repeater delay/orientation, piston orientation, signal strength, observers/detectors), not one continuous circuit. Exact connectivity still requires neighborhood reconstruction including ordinary blocks, not just the special-component JSONL. No circuit behavior has been claimed as verified.

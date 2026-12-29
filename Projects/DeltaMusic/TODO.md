@@ -48,3 +48,7 @@
 - [x] Inspect `build_redstone_repeater_test.py`; document its single-Subchunk assumptions and unsafe NBT-template assumption.
 - [ ] Inspect `world_writer_redstone_repeater_test.cpp` implementation and verify its input/output isolation and DB validation behavior.
 - [ ] Design generalized multi-chunk/multi-Subchunk, multi-layer palette editing and safe Music Block Entity serialization before implementing the integrated test corridor.
+
+- [x] Inspect `world_writer_redstone_repeater_test.cpp`; document its DB creation, reopen/count verification, and hardening requirements.
+- [ ] Inspect `convert_sst_redstone_repeater_test.py` and remaining packaging steps before designing the end-to-end builder.
+- [ ] Harden future DB writer: unique staging output, strict input framing/EOF, exact key/value verification or digest, safe failure cleanup, no overwrite of existing outputs.

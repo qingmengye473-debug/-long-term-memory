@@ -296,3 +296,11 @@
 - Separate repeater test: corresponding 10-byte Subchunk groups contain 233 records each; 9-byte keys ending 0x31 occur twice; extra actor-prefix and scheduler metadata records are present.
 - The first JSONL row in each file was a 9-byte key ending 0x2b, not a Subchunk. Do not infer record type from the first row or key length alone.
 - The two datasets have different Subchunk counts and are not interchangeable world snapshots. Palette extraction must parse only actual Subchunk records and attach provenance labels.
+
+
+## 2026-12-29 — Actual tag field confirms Subchunk filtering
+- User ran a full (tag, key length, final key byte) census on both record JSONL files.
+- Original sample: tag 47 / 10-byte keys: 311 records each for suffix 0x00, 0xfc, 0xfd, 0xfe, 0xff (1555 total). tag 49 / 9-byte keys: 7 Block Entity records.
+- Repeater test: tag 47 / 10-byte keys: 233 records per same suffix groups (1165 total). tag 49 / 9-byte keys: 2 Block Entity records.
+- Other world record tags are separate and excluded from Palette inventory. Confirmed initial filter: tag == 47 and key length == 10, followed by payload/key validation.
+- The test dataset remains a separate partial test world; do not merge its world records into the original sample.

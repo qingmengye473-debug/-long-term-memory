@@ -53,3 +53,11 @@
 - Output: `output/template_note_details.jsonl`.
 - **CONCLUSION** — The note block's palette state does not encode pitch in this sample. Preserve Music NBT pitch and all support-block states independently when editing the world.
 - **NEXT** — Establish each support block's actual note-block instrument in Bedrock 26.51; do not assume the mapping from names alone.
+
+
+## 2026-12-29 — Original database inventory and next script review
+- User supplied the full `~/DeltaMusic/scripts/` listing for review. Candidate implementation/reference scripts include `test_subchunk_roundtrip.py`, `decode_blocks_v3.py`, `find_template_components_v2.py`, `inspect_template_note_details.py`, and `build_redstone_repeater_test.py`.
+- The original sample DB inventory was explicitly confirmed: `000005.ldb` 67 KB, `000006.log` 1.1 MB, `CURRENT` 16 bytes, `MANIFEST-000004` 93 bytes. Original DB remains read-only.
+- Existing repeater builder is a one-Subchunk patcher using the obsolete `output/world_records.jsonl` source; do not reuse it unchanged for the integrated map.
+- **NEXT:** inspect the round-trip/decoder/builder source code, then design a new multi-Subchunk builder and isolated output pipeline. No comprehensive test map exists yet.
+- User wants all outstanding tests consolidated in one independent map, arranged in a visually straight corridor along X: support-block timbres (18 types), pitch 0–24, short pulse, retrigger, four-way concurrency, lane isolation, quartz structure, and full MIDI playback.

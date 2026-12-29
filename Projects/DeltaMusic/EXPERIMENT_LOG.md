@@ -191,3 +191,18 @@
 - **PASS** — Logical DB write/reopen/key-value equality, MANIFEST CRC and metadata, SST Footer Magic/handle bounds, and all SST block checksums.
 - **NOT YET PROVEN** — Correct semantic ordering/content of every Index separator and restart array; parsing all internal DataBlock entries and reconciling their count/order/bounds to the 3,296 source records; acceptance by Minecraft Bedrock's native LevelDB reader; successful `.mcworld` packaging/import.
 - All operations used the separate rebuilt DB. Original sample DB remains read-only.
+
+
+## 2026-12-29 — SST Index, DataBlock entries, and source reconciliation
+
+- **Verifier:** scripts/verify_template_sst_entries.py.
+- **SST:** work/template_leveldb_roundtrip/db/000005.ldb.
+- **Source:** output/template_scan_world_records.jsonl.
+- Initial run flagged the Metaindex as malformed because the verifier rejected the valid empty LevelDB Block representation (8 bytes: restart offset 0 and restart count 1). The verifier was corrected to accept this canonical empty-block form; no database bytes were changed.
+- A subsequent comparison initially failed because SST keys are LevelDB Internal Keys, not user keys. Diagnostic showed the first SST key was 17 bytes: the 9-byte source key followed by an 8-byte trailer; removing the trailer yielded an exact user-key match and the Value already matched.
+- The verifier was updated to decode the 8-byte trailer and validate sequence/type rather than treating Internal Keys as raw user keys.
+- **Final user-run result:** Index entries 254; DataBlocks 254; Metaindex entries 0 (valid empty block); SST records 3,296; source records 3,296.
+- **PASS:** Restart arrays, entry boundaries, physical DataBlock continuity, Index separator relations, Internal Key format, Value Type=1 for all records, strictly increasing sequence 1–3,296, and byte-for-byte user Key/Value equality for all 3,296 records.
+- Final sequence 3,296 matches MANIFEST LastSequence.
+- **Interpretation:** The rebuilt SST is internally consistent and reconciles exactly to the merged source records. This is not yet proof of Minecraft Bedrock native LevelDB compatibility or .mcworld import.
+- **NEXT:** Inspect original world-root metadata and packaging; construct an isolated copy and test it in Bedrock 26.51. Keep original sample DB read-only.

@@ -120,3 +120,10 @@
 - Non-empty support states: bone block has `deprecated=0, pillar_axis=y`; pumpkin has `minecraft:cardinal_direction=north`; hay block has `deprecated=0, pillar_axis=y`. Other supports have empty states.
 - **CONCLUSION** — The note block's palette state does not encode pitch in this sample. Preserve Music NBT pitch and all support-block states independently when editing the world.
 - **NEXT** — Establish each support block's actual note-block instrument in Bedrock 26.51; do not assume the mapping from names alone.
+
+## 2026-12-29 — Original sample Manifest and DB inventory verified
+- User read original `work/template_original/uyaqKonPSFc=/db/MANIFEST-000004` directly as bytes (93 bytes). Decoded VersionEdit: BytewiseComparator; LogNumber=6; PrevLogNumber=0; NextFileNumber=7; LastSequence=3641; one Level-0 SST #5, size 68,404 bytes.
+- User verified exact file inventory: CURRENT 16 bytes -> MANIFEST-000004; Manifest 93 bytes; 000005.ldb 68,404 bytes; 000006.log 1,074,920 bytes.
+- Original LOG parser results: 130 physical records, all CRC-valid; 98 logical WriteBatches; 737 puts; 103 deletes; sequence 3642–4481. Merging original SST and LOG produced 3,296 live records. Source DB remains untouched/read-only.
+- The original sample uses one SST plus one LOG, but its production rebuild must be based on the 3,296 merged live records, not the old scratch DB or the stale scan copy.
+- Next: inspect JSONL record schema and implement read-only baseline validation before any generalized Subchunk mutation.

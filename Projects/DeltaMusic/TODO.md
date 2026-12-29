@@ -173,3 +173,17 @@
 - [ ] Extract one Music compound's exact raw byte span and clone it without re-encoding.
 - [ ] Patch only note/x/y/z in the clone; reparse and verify field types, values, and preservation of all untouched bytes.
 - [ ] Generalize safe multi-chunk Block Entity updates only after the isolated raw-clone test passes; preserve all 40 unrelated entities and prevent duplicate Music entities.
+
+## 2026-12-29 — NBT and Subchunk editor next steps
+- [x] Scan all 7 original Block Entity records and confirm 83 entities and exact ID distribution: Music 43, DaylightDetector 2, Comparator 2, PistonArm 24, Dropper 6, Dispenser 6.
+- [x] Verify raw 73-byte Music NBT cloning; patch x/y/z/note; confirm only target payload bytes change and all other bytes remain identical.
+- [x] Verify Block Entity chunk ownership for all 83 entities; zero coordinate mismatches.
+- [x] Verify all 8 target corridor chunks (X=8..11, Z=-1..0) lack existing Block Entity records; simulate unique new tag-0x31 keys without DB writes.
+- [x] Inspect target Y=0 Subchunk palettes and exact snow-layer states/indices for all 8 chunks.
+- [x] Verify corridor ground: Y=-1 is 576 grass blocks; Y=0 is 490 snow_layer height=0, 71 snow_layer height=1, 15 air.
+- [ ] Implement a standalone synthetic Subchunk encoder; preserve exact palette block states and NBT, support palette insertion/remapping and correct bit-width growth, and retain all storage layers.
+- [ ] Test encoder for bits=0, palette sizes at bit-width boundaries, palette_type=0, and explicit rejection of unsupported runtime palette_type=1.
+- [ ] Verify no-op encode/decode byte identity, then synthetic edit/decode correctness, without touching any world database.
+- [ ] Generalize Block Entity record creation and LevelDB writer only after Subchunk encoder tests pass; preserve original 83 entities and all unrelated world records.
+- [ ] Build corridor only in a fresh isolated copy after structural validators pass; preserve original sample DB, verified candidate map, and existing test worlds.
+

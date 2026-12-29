@@ -207,3 +207,12 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - Original sample: Subchunk records are tag 47 (0x2f), 10-byte keys, 311 records for each of suffixes 0x00, 0xfc, 0xfd, 0xfe, 0xff = 1555 total. Block Entity records are tag 49 (0x31), 9-byte keys = 7 records.
 - Repeater test: Subchunk records are tag 47, 10-byte keys, 233 per listed suffix = 1165 total. Block Entity records are tag 49, 9-byte keys = 2 records.
 - Other records have distinct tags and must not enter Subchunk Palette parsing. Use tag==47 plus 10-byte key as the initial Subchunk filter, then validate key structure and decode payload.
+
+
+## 2026-12-29 — Music Block Entity identity and NBT clone preparation
+- **VERIFIED** — Re-parsed all 7 original-sample tag-0x31 Block Entity records from `output/template_scan_world_records.jsonl` using the already validated little-endian NBT root parser; 83 concatenated entities were parsed successfully.
+- **VERIFIED ENTITY-ID DISTRIBUTION** — `Music`: 43; `DaylightDetector`: 2; `Comparator`: 2; `PistonArm`: 24; `Dropper`: 6; `Dispenser`: 6.
+- **VERIFIED MUSIC NBT SCHEMA** — Music entities have top-level fields `BlockEntityVersion`, `id`, `note`, `x`, `y`, `z`; `id` is the string `"Music"`. Example decoded entity: `{'BlockEntityVersion': 0, 'id': 'Music', 'note': 0, 'x': 10, 'y': 1, 'z': -17}`.
+- **CORRECTION** — A prior probe checked `obj.get("Music")` and returned None because Music is the value of the `id` field, not a top-level field. This was a query mistake; it does not contradict the 43 confirmed Music entities or their coordinate match with the 43 note blocks.
+- **NEXT — NOT YET TESTED** — Extract the raw byte span of one actual `id == "Music"` compound from the merged records, clone it, patch only `note/x/y/z`, then parse the clone and verify field types/values and byte preservation of all untouched fields. Do this in memory or an isolated output only; do not open or modify the original sample DB.
+- **NEXT** — After the raw-clone test passes, generalize Block Entity serialization across all affected chunks, preserving all unrelated entities and avoiding duplicate Music entities at target coordinates.

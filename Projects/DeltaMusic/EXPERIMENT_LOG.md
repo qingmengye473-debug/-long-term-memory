@@ -1,20 +1,23 @@
 # DeltaMusic Experiment Log
 
-## 2026-12-29 — Sample world LevelDB and palette inspection
+## 2026-12-29 — Original supplied sample map identity and coordinate-level component scan
+- **USER CONFIRMATION — MAP IDENTITY:** The `红石样板.zip` currently under analysis is the exact same map/world the user provided earlier. It is not a substitute sample or a newly generated test world. Future integration must use this original supplied map as the base, preserve its structures, and save the result as a separate world.
 - Original uploaded archive copied to `input/template_original.zip`; ZIP integrity passed. Original world extracted to `work/template_original/uyaqKonPSFc=/`.
-- Original database is preserved read-only. A separate scan copy was used for parsing; no LevelDB writer was run against the original database.
+- Original database remains read-only. All parsing uses a separate scan copy and Python byte readers; do not open or write the original DB with LevelDB tools.
 - Manual SSTable parse: 12 data blocks, 3641 records, no errors; important tags include 0x2f Subchunk and 0x31 Block Entity.
 - Manual WAL parse: 130 physical records, CRC valid for all 130; 98 logical WriteBatches, 737 Put operations, 103 Deletes; sequence range 3642–4481; no structural anomalies.
 - Merged SST + WAL: 3296 live keys, including 1555 Subchunk records and 7 Block Entity records.
 - Extracted palette output `output/template_scan_palette_blocks.jsonl`: 1555 Subchunks parsed, 47 distinct block names counted by palette-entry occurrence, zero errors.
 - World bounds: 311 chunks; chunk X -9..11, chunk Z -10..8; Subchunk Y -4..0. World-coordinate bounding box is X -144..191, Z -160..143, but chunks may be sparse inside it.
-- Global non-air block scan previously counted 43 actual note blocks, 26 redstone wires, 16 unpowered repeaters, and 12 pistons. These are actual block counts, not palette-entry counts.
-- Local coordinate export for X -4..10, Y -4..4, Z -5..12 contains 1349 block positions. The visible original redstone test arrangement is mainly at Y=0 around X=0..10 and Z=-5..4; terrain surface is around Y=-1 with snow layer at Y=0.
-- **Decoder finding:** `template_scan_world_records.jsonl` stores raw merged LevelDB records (`key`, `seq`, `tag`, hex `value`), not decoded block names. Searching it for `name` returned zero and must be discarded as an invalid scan.
-- **Decoder finding:** `template_scan_palette_blocks.jsonl` stores `key`, `subchunk_y`, and palette storages with `bits` and `blocks` entries (`name`, `states`). The palette list alone does not map actual block states to coordinates because the packed 4096 palette indices were skipped and not saved.
-- Inspected `scripts/extract_template_scan_palettes.py`: it reads version/storage count, starts at byte offset 3, reads each storage header, skips packed words for nonzero bit widths, then parses palette NBT. It currently writes only palette entries and does not decode or export packed indices.
-- **NEXT EXPERIMENT:** Modify a separate decoder script to retain packed words and unpack palette indices for each of 4096 local block positions per storage; map indices to palette entries and world coordinates. Output to a new file, leaving original DB and existing scan outputs untouched.
-- **NOT YET DONE:** Exact coordinates for all 43 note blocks and redstone components have not yet been recovered from packed palette indices.
+- **VERIFIED COORDINATE DECODER:** Inspected `scripts/inspect_template_scan_layout.py`; local coordinates are reconstructed as X = i // 256, Y = i % 16, Z = (i // 16) % 16. This agrees with the known local redstone test coordinates.
+- **VERIFIED GLOBAL COMPONENT SCAN:** New script `scripts/find_template_components_v2.py` decoded packed palette indices and wrote `output/template_components_v2.jsonl`. It found 158 targeted component blocks with zero parse errors.
+- Actual component counts include 43 note blocks, 26 redstone wires, 16 unpowered repeaters, 12 pistons, 12 sticky pistons, 6 redstone blocks, 6 observers, 6 droppers, 6 dispensers, and other components.
+- All 16 unpowered repeater coordinates were recovered. The 12 previously known coordinates match exactly; four additional repeaters are at (0,0,-7), (2,0,-7), (4,0,-7), and (6,0,-7).
+- **VERIFIED SUPPORT SCAN:** `scripts/inspect_template_note_support.py` found all 43 support positions directly beneath the 43 note blocks.
+- Support distribution: 26 `minecraft:dirt`; one each of `minecraft:clay`, `minecraft:air`, `minecraft:packed_ice`, `minecraft:stone_bricks`, `minecraft:bone_block`, `minecraft:yellow_concrete_powder`, `minecraft:gold_block`, `minecraft:sea_lantern`, `minecraft:soul_sand`, `minecraft:pumpkin`, `minecraft:emerald_block`, `minecraft:iron_block`, `minecraft:light_blue_wool`, `minecraft:cherry_planks`, `minecraft:hay_block`, `minecraft:glowstone`, and `minecraft:waxed_copper`.
+- Note block rows: 26 at Y=0, Z=-13, X=0..50 step 2; 4 at Y=1, Z=-19, X=0..6 step 2; 11 at Y=1, Z=-17, X=0..20 step 2; 2 at Y=1, Z=-15, X=0..2 step 2.
+- **NEXT:** Inspect the 7 Block Entity records to determine whether note-block pitch data is stored there and map records to coordinates. Do not assume their content before decoding.
+- **PRESERVATION:** Keep original supplied map untouched. Any integrated music map must be a separate output based on this exact map. Do not confuse it with the separate repeater test world.
 
 ## 2026-12-28 — Instrument-aware trigger schedule generated successfully
 - **VERIFIED BY USER** — Ran `build_trigger_schedule_instruments.py` and generated `output/redstone_trigger_schedule_instruments.json`.
@@ -30,6 +33,5 @@
 - **USER DECISION** — Add one continuous quartz-block foundation layer under the complete structure for a uniform underside.
 - **USER DECISION** — Add three-block-high quartz walls along both sides of the full corridor.
 - **CONSTRAINT** — Quartz placeholders/foundation/walls must not replace the instrument support block directly beneath active note blocks.
-- **PRESERVATION** — Keep the verified repeater test world unchanged; create a separate prototype output.
-- **NEXT** — Inspect existing world-writer interfaces and prototype scripts, then implement a separate four-lane corridor/pulse prototype.
+- **PRESERVATION** — Keep the original user-provided sample map and the verified repeater test world unchanged; create a separate prototype output based on the original sample map.
 - **NOT YET BUILT OR VERIFIED** — No corridor prototype or pulse circuit has been generated or tested yet.

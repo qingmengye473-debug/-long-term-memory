@@ -119,3 +119,18 @@
 - [ ] Inspect original sample world-root metadata and determine the exact packaging/import procedure.
 - [ ] Build a separate world copy with the verified rebuilt DB; preserve original sample DB and existing repeater-test world unchanged.
 - [ ] Test native Bedrock 26.51 open/import; do not claim compatibility until confirmed in game.
+
+
+## 2026-12-29 — Verified schedule schema, superflat site scan, and process rule
+- [x] Inspect the actual top-level schema of `output/redstone_trigger_schedule_instruments.json`; confirm the event array is `triggers` (328 entries), not `events`.
+- [x] Record actual schedule metadata: 0.1-second resolution, 2 game ticks per step, 56.8879-second duration, 328 source events/triggers, 0 merged events.
+- [x] Summarize original sample Subchunk inventory: 311 chunks, X -9..11, Z -10..8, Subchunk Y -4..0; 1,555 layers and observed bit widths 0..6.
+- [x] Check eastern candidate area for indexed special redstone components; none were listed in X chunks 8..11.
+- [x] Decode actual terrain palette indices for X=128..191, Z=-4..4, Y=0..5 using the inspected decoder; confirm all target positions exist, Y=0 has 561 snow layers + 15 air, Y=1..5 are air.
+- [ ] Derive exact complete-MIDI step range and track/collision layout from `data["triggers"]`; do not assume the 64-block proposal is long enough.
+- [ ] Approve exact full corridor coordinates and calculate any new chunks/Subchunks required before editing.
+- [ ] Implement a generalized multi-chunk/multi-Subchunk editor only after inspecting and testing its exact input/output behavior.
+
+### Mandatory working rule from user
+- Do not guess. Inspect the real file/script/output first; use actual field names and observed formats. If uncertain, run a read-only probe and ask/clarify rather than inventing structure or coordinates.
+- Keep verified facts separate from proposals and unverified assumptions. Do not claim a proposed site/layout has been built or validated.

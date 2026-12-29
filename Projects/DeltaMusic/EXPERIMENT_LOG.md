@@ -254,3 +254,37 @@
 - 统计：air 1、dirt 26；bone_block、cherry_planks、clay、emerald_block、glowstone、gold_block、hay_block、iron_block、light_blue_wool、packed_ice、pumpkin、sea_lantern、soul_sand、stone_bricks、waxed_copper、yellow_concrete_powder各1。
 - 状态：bone_block/hay_block均为`deprecated=0,pillar_axis=y`；pumpkin为`minecraft:cardinal_direction=north`；其他列出的方块均为`{}`。
 - 注意：air支撑位置不属于有效旋律音色；唯一支撑方块名称共18种，含air。
+
+## 2026-12-29 — Original and repeater-test Palette definition inventory
+
+### Original sample palette scan (read-only)
+- User ran a read-only scan over output/template_scan_world_records.jsonl, reusing the actual Subchunk parser, and listed target block names plus exact states.
+- Reusable original-sample definitions observed:
+  - minecraft:bone_block: deprecated=0, pillar_axis=y.
+  - minecraft:dirt: empty states.
+  - minecraft:hay_block: deprecated=0, pillar_axis=y.
+  - minecraft:light_blue_wool: empty states.
+  - minecraft:noteblock: empty states.
+  - minecraft:observer: facing directions down/east/north/south/up/west with observed powered_bit variants; not every direction × powered_bit combination is present.
+  - minecraft:piston and minecraft:sticky_piston: facing_direction=0..5.
+  - minecraft:pumpkin: minecraft:cardinal_direction=north.
+  - minecraft:quartz_block: pillar_axis=y.
+  - minecraft:redstone_block: empty states.
+  - minecraft:redstone_torch: torch_facing_direction=top and west.
+  - minecraft:redstone_wire: redstone_signal=0..15.
+  - minecraft:unlit_redstone_torch: torch_facing_direction=top.
+  - minecraft:unpowered_comparator: cardinal_direction east with output_lit_bit=0 and output_subtract_bit=0/1.
+  - minecraft:unpowered_repeater: delays 0..3 for cardinal directions east, north, south, and west.
+- Target definitions missing from the original sample palette scan were minecraft:lever and minecraft:powered_repeater.
+
+### Separate previously in-game-verified repeater test palette
+- User extracted the actual Palette entries from output/world_records_redstone_repeater_test.jsonl.
+- Observed minecraft:lever: lever_direction=up_east_west, open_bit=0 and open_bit=1.
+- Observed minecraft:powered_repeater: cardinal_direction south with repeater_delay 0, 1, and 2; cardinal_direction east with delay 0.
+- Also observed minecraft:noteblock with empty states; minecraft:redstone_wire with signal 0, 14, and 15; and minecraft:unpowered_repeater east delay 0.
+- Provenance matters: these entries came from the separate repeater test world, not the original sample map. The test world was confirmed by the user to import and operate in Bedrock 26.51 (lever powers repeaters and both note blocks sound). However, extracted Palette presence is not proof that every state combination was separately tested. In particular, do not generalize the powered-repeater variants to all directions or delays.
+
+### Engineering decision
+- Merge the two sources into a deduplicated inventory keyed by exact block name + exact states, while retaining all source labels and validation levels.
+- Do not synthesize missing block states or assume that a state observed in one direction implies equivalent states in other directions.
+- Next: implement a read-only inventory merger and unit-test the generalized Subchunk editor against synthetic isolated records; do not touch original sample DB or existing verified outputs.

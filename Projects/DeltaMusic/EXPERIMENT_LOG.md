@@ -341,3 +341,12 @@
 - Read `build_redstone_repeater_test.py`: it hardcodes legacy input `output/world_records.jsonl`, Subchunk key `00000000000000002f00`, Block Entity key `000000000000000031`, a single layer, fixed 4-bit indices (mask 15), local Y=0 placement, and only existing palette lookup. It repacks indices and appends two patched Music compounds. Do not reuse as-is for the original map.
 - Coordinate mapping cross-check: decoder uses `lx=i//256`, `ly=i%16`, `lz=(i//16)%16`; equivalent combined formula is `i=lx*256+lz*16+ly`. Builder's `i=x*256+z*16` is the ly=0 case only.
 - Next: implement a separate general encoder/editor and test in isolation: no-op byte identity, block edits, Palette insertion, bit-width boundary growth, 4096 index packing/unpacking, bits=0, and multi-layer preservation. No world DB or verified artifact has been modified.
+
+## 2026-12-29 — New Subchunk encoder no-op roundtrip
+- Created `scripts/subchunk_encoder.py` and `scripts/test_subchunk_encoder_roundtrip.py` as a separate implementation; existing validated scripts were not changed.
+- Both files passed `python -m py_compile` with no output.
+- Initial test returned 0 records because the filter incorrectly checked `key[-1] == 0x2f`. Inspection of actual JSONL records showed keys such as `00000000000000002f00`; the 0x2f tag byte is at `key[-2]`.
+- Corrected the filter to `key[-2] == 0x2f` and reran against `output/template_scan_world_records.jsonl`.
+- **User-reported result:** tested 1,555 Subchunks; failures 0; `RESULT: PASS`. This establishes exact byte identity for the current no-op decode/re-encode path only.
+- No map database or verified world artifact was edited by this test.
+- Next: inspect the actual encoder source and design synthetic, isolated mutation tests for Palette insertion, index remapping, packed-width expansion, bits=0, boundary sizes, and multiple layers. Do not assume mutation support exists merely because no-op roundtrip passes.

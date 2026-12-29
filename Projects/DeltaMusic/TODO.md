@@ -149,3 +149,11 @@
 - [ ] Mark absent state combinations as missing/unverified; never infer or synthesize variants from neighboring directions/delays.
 - [ ] Unit-test Palette lookup/insertion and packed-index remapping in isolated synthetic Subchunk fixtures before editing any world records.
 - [ ] Extend tests to bits=0 and variable bit widths, palette growth across bit-width boundaries, multi-layer Subchunks, multiple chunks, and preservation of unrelated palette entries/Block Entities.
+
+
+## 2026-12-29 — Record census and Palette merger
+- [x] Confirm both JSONL schemas: key, seq, tag, value; key/value are hex strings.
+- [x] Census key-length and suffix groups in original sample and separate repeater-test records.
+- [ ] Implement read-only Subchunk-only Palette extraction with explicit source provenance; exclude Block Entity and unrelated metadata records.
+- [ ] Merge exact (block name, states) entries while retaining source and evidence level.
+- [ ] Add synthetic Subchunk tests before any world editing.

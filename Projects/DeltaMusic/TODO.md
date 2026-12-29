@@ -223,3 +223,17 @@
 - [ ] Add packed-index remapping and automatic bit-width growth without changing the no-op path.
 - [ ] Test bits=0, palette-size boundaries, all 4096 indices, multiple layers, and raw NBT preservation using isolated synthetic fixtures.
 - [ ] Decode edited fixtures and verify all intended and untouched coordinates before touching copied world records.
+
+
+## 2026-12-29 — Palette identity and bit-packing validation
+- [x] Probe actual Palette file structure: root fields name (String), states (Compound), version (Int); confirm raw entry byte span example is 85 bytes.
+- [x] Census exact (name, states, version) identities across original Subchunks: 137 unique definitions; distinguish snow_layer height states and preserve quartz_block pillar_axis=y.
+- [x] Measure original bit-width/Palette-size distribution across 1,555 layers, including real 3-, 5-, and 6-bit cases.
+- [x] Test 4096-index pack/unpack for widths 1–6 with random data.
+- [x] Test all-zero, all-maximum, alternating, and first/last-index boundary patterns for widths 1–6.
+- [x] Audit Palette count against bit-width capacity: zero violations.
+- [ ] Create independent in-memory synthetic Palette insertion/remapping tests around counts 1, 2, 3, 4, 5, 7, 8, 9 and additional width boundaries.
+- [ ] Verify remapping preserves every old block identity and changes only explicitly targeted indices.
+- [ ] Verify width remains unchanged when capacity suffices and expands only when necessary; test bits=0 to first insertion.
+- [ ] Decode edited synthetic layers and compare all 4096 indices and exact Palette identities.
+- [ ] Keep the existing no-op encoder behavior and all original/verified world artifacts unchanged until synthetic tests pass.

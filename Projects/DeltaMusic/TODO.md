@@ -237,3 +237,21 @@
 - [ ] Verify width remains unchanged when capacity suffices and expands only when necessary; test bits=0 to first insertion.
 - [ ] Decode edited synthetic layers and compare all 4096 indices and exact Palette identities.
 - [ ] Keep the existing no-op encoder behavior and all original/verified world artifacts unchanged until synthetic tests pass.
+
+## 2026-12-29 — Palette mutation tests completed; production integration next
+- [x] Probe real Palette NBT schema and confirm exact identity fields/types: name String, states Compound, version Int.
+- [x] Count exact `(name, states, version)` definitions in original Subchunks: 137; distinguish snow-layer state variants.
+- [x] Record actual original bit-width and Palette-size distributions; audit capacity violations (0).
+- [x] Test 4096-index random pack/unpack for bits 1–6.
+- [x] Test zero/max/alternating/first-last boundary patterns for bits 1–6.
+- [x] Test synthetic Palette insertion/deduplication, reverse remapping, target-only replacement, width boundaries through 65 entries, and width-preservation policy.
+- [x] Test real `nbtlib.File` deep-copy and little-endian serialization; existing raw entry reserialized byte-identically; construct and parse a new quartz-block Palette entry.
+- [x] Test in-memory edit of a real original-sample Subchunk: 1→2 bits, 2→3 Palette entries, one changed index, all other indices/raw NBT/other layers preserved.
+- [x] Test higher real-layer growth: 2→3, 3→4, 4→5, and 5→6 bits, with multiple changed indices and decode verification.
+- [x] Test full reverse Palette order and 4096-index remapping after explicitly repacking the packed data.
+- [ ] Inspect the complete current `scripts/subchunk_encoder.py` and relevant tests again before implementation.
+- [ ] Implement mutation-capable layer/subchunk encoding in a separate module or separate explicit function; retain the current no-op encoder path unchanged.
+- [ ] Add tests for `bits=0` transitions, exact palette counts, index bounds, malformed/unsupported palette types, and multiple storage layers.
+- [ ] Run 1,555/1,555 original Subchunk no-op byte-identity regression after integration.
+- [ ] Run edited Subchunk encode/decode verification, comparing every intended and untouched coordinate and exact raw NBT preservation.
+- [ ] Only after encoder regression passes, adapt a copied record set; original sample DB, verified candidate map, and prior test worlds remain read-only/untouched.

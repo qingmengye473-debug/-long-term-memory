@@ -37,3 +37,6 @@
 - [ ] Design a safe multi-Subchunk/multi-chunk block-state editor that preserves unrelated palette entries, block entities, and all non-target records.
 - [ ] Build one separate straight-line comprehensive test map (prefer X-axis) containing 18 support-block timbre tests, pitches 0–24, short-pulse, continuous-retrigger, four-lane concurrency, lane isolation, quartz structure, and complete MIDI playback.
 - [ ] Keep the original sample DB and existing verified repeater-test map unchanged; do not report completion until the new map passes structural checks and in-game verification.
+
+- [x] Inspect `decode_blocks_v3.py` and record its coordinate-decoding behavior and limitations.
+- [ ] Inspect `inspect_template_note_details.py` and `build_redstone_repeater_test.py` source before coding.

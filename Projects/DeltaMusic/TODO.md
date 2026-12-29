@@ -202,3 +202,15 @@
 - [ ] Test bits=0, palette bit-width boundaries, all 4096 indices, and multiple storage layers.
 - [ ] Validate edited Subchunks by decoding and comparing every intended and untouched coordinate.
 - [ ] Only after isolated encoder tests pass, adapt a copied record set and continue toward the separate comprehensive test map. Keep original sample DB, verified candidate world, and prior test worlds unchanged.
+
+## 2026-12-29 — Subchunk encoder no-op roundtrip complete
+- [x] Create independent `scripts/subchunk_encoder.py` and test harness `scripts/test_subchunk_encoder_roundtrip.py`.
+- [x] Pass Python syntax checks for both scripts.
+- [x] Correct Subchunk-key filter after inspecting actual schema: 10-byte tag-0x2f keys end in `2f00`; tag byte is `key[-2]`.
+- [x] Run full no-op decode/re-encode against `output/template_scan_world_records.jsonl`: 1,555 tested, 0 failures, exact byte identity, RESULT PASS.
+- [ ] Inspect actual `subchunk_encoder.py` source and confirm supported data model/edge-case handling before adding mutation functionality.
+- [ ] Add isolated synthetic tests for Palette insertion and exact identity `(name, states, version)`.
+- [ ] Implement packed-index remapping and automatic bit-width growth; test bits=0 and palette-size boundaries.
+- [ ] Test all 4096 indices, multi-layer Subchunks, and preservation of untouched raw Palette NBT bytes.
+- [ ] Decode edited synthetic Subchunks and verify every changed and unchanged coordinate.
+- [ ] Only after isolated mutation tests pass, edit a copied record set and continue toward the independent comprehensive test map. Keep original DB, verified candidate, and prior test worlds unchanged.

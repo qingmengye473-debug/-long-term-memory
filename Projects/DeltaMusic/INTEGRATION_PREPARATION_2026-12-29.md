@@ -82,3 +82,11 @@ Total = 158.
 Interpretation limit: this inventory proves component types and stored states, but does not prove connectivity or operating sequence. Spatial reconstruction is still required before reusing any structure. The 43 noteblocks agree numerically with the 43 original Music block entities already parsed. The redstone dust samples provide a complete 0–15 signal-state set, and the repeater samples provide all four delays in all four cardinal directions; these are useful reference data, not yet verified circuit modules.
 
 Next required read-only step: inspect all 158 records grouped by Y/Z and sorted X (with coordinates and states) to reconstruct spatial adjacency. Do not build from counts alone.
+
+
+## 2026-12-29 — Component spatial bounds
+User supplied coordinate distribution for the 158 special-component records:
+- Bounds: X 0..50, Y -1..5, Z -19..4.
+- By Y: -1:1, 0:111, 1:21, 2:2, 3:19, 4:2, 5:2.
+- By Z: -19:4, -17:11, -15:2, -13:26, -12:1, -11:2, -9:1, -8:1, -7:12, -5:12, -4:2, -3:29, -2:2, -1:13, 1:3, 2:15, 4:22.
+Spatial interpretation remains provisional: Z=-13 count 26 agrees with the 26-pitch noteblock display row; Z=-17/-19/-15 total 17 agrees with the 17 instrument sample positions. Z=-7 and -5 each have 12 components and warrant coordinate-level inspection; do not infer their exact function from counts. Next inspect component records grouped by Z, with exact coordinates, names, and states.

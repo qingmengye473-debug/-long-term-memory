@@ -157,3 +157,14 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **SCOPE LIMIT — IMPORTANT** — These checks establish exact logical record round-trip through the independent LevelDB writer and physical SST block checksum/bounds integrity. They do not yet prove that Minecraft Bedrock's native reader accepts this rebuilt DB, that every Index key separator/entry is semantically correct, or that a packaged `.mcworld` imports successfully.
 - **PRESERVATION** — The rebuilt DB is isolated under `work/template_leveldb_roundtrip/db/`. The exact user-provided original sample DB remains strictly read-only and untouched. The earlier verified repeater-test world remains separate.
 - **NEXT** — Validate Index entry/restart-array structure and its complete one-to-one coverage of all 254 data blocks; parse each DataBlock's internal entries and reconcile total records/order/bounds with the 3,296 source key/value records. Then proceed to a separate `.mcworld` package and Bedrock 26.51 import test.
+
+
+## 2026-12-29 — SST internal entry and index verification complete
+- **VERIFIED** — Dedicated read-only verifier: scripts/verify_template_sst_entries.py; input SST work/template_leveldb_roundtrip/db/000005.ldb; source records output/template_scan_world_records.jsonl.
+- **VERIFIED** — Parsed 254 Index entries, each pointing to one unique DataBlock; all 254 DataBlocks were parsed successfully. Metaindex is a valid empty Block (zero entries).
+- **VERIFIED** — Physical DataBlocks are contiguous from file offset 0 through the Metaindex boundary, with no gaps or overlaps.
+- **VERIFIED** — Restart arrays and entry boundaries passed validation; Index separator keys satisfy the checked relation to each DataBlock's maximum key and the next block's first key.
+- **VERIFIED** — All 3,296 SST entries were parsed as LevelDB Internal Keys: original user key plus the 8-byte sequence/type trailer. Every Value Type is 1; sequence numbers strictly increase from 1 through 3,296.
+- **VERIFIED** — All 3,296 user keys and values match the source JSONL byte-for-byte; final sequence 3,296 agrees with MANIFEST LastSequence.
+- **CURRENT LIMITATION** — These checks establish internal consistency of the rebuilt generic LevelDB SST, not native Minecraft Bedrock acceptance or successful .mcworld import.
+- **NEXT** — Inspect original sample world-root metadata and packaging requirements. Build only in a separate copy using the verified rebuilt DB; preserve the exact original sample archive and DB read-only.

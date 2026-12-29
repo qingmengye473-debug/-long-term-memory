@@ -60,3 +60,6 @@
 - [x] Inspect `inspect_manifest_redstone_repeater_test.py`; record VersionEdit fields, missing MIDDLE/LAST support, and wrong legacy template path.
 - [ ] Obtain actual Manifest inspection output for the compatibility scratch DB and separately inspect original sample Manifest using a read-only parser with complete fragment handling.
 - [ ] Confirm world-root metadata and ZIP packaging procedure; no dedicated packaging script was visible in the scripts inventory.
+
+- [x] Capture and interpret old template and scratch compatibility Manifest output; confirm scratch DB has one L0 SST #5 (942,355 bytes).
+- [ ] Inspect original sample Manifest at `work/template_original/uyaqKonPSFc=/db/MANIFEST-000004` read-only and establish actual SST/log file inventory.

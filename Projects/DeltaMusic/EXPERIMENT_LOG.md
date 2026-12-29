@@ -1,4 +1,12 @@
 
+## 2026-12-29 — LevelDB writer reviewed
+- User pasted `scripts/world_writer_redstone_repeater_test.cpp`.
+- Input format: repeated little-endian uint32 key length, uint32 value length, then raw key and value bytes.
+- It creates a LevelDB database at a hardcoded isolated test path using `create_if_missing=true`, `error_if_exists=true`, and `kNoCompression`; writes each record with `Put`; closes and reopens; iterates keys; and checks iterator status and total record count.
+- Positive patterns: refuses to overwrite an existing DB, bounds key/value lengths, checks short reads and Put errors, and performs a reopen/readability check.
+- Limitations: count-only verification does not prove exact key/value preservation; no strict EOF/trailing-byte or partial-header check; failures can leave a partial output directory that blocks reruns; paths are hardcoded; error cleanup is not fully RAII-safe.
+- New writer should use a unique staging directory, validate exact key/value content (or a deterministic sorted digest) after reopen, reject malformed/trailing input, and only promote the staged DB after all checks pass. Never blindly delete an existing destination or touch the original sample DB.
+
 ## 2026-12-29 — Single-Subchunk editor prototype reviewed
 - User pasted `scripts/build_redstone_repeater_test.py`.
 - It reads legacy `output/world_records.jsonl`, edits one hardcoded Subchunk key and one hardcoded Block Entity key, assumes one storage layer and 4-bit palette indices, and places blocks only at fixed X/Z positions in chunk (0,0), Y=0.

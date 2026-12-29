@@ -104,3 +104,35 @@ User supplied the complete coordinate/name/state listing for all 158 component r
 - Tripwire hooks around X=22..23 and Z=-12..-8/-7 are present; inspect their neighboring ordinary blocks before classifying the demonstration.
 
 This coordinate listing confirms the template contains several separate teaching/display samples (pitch, instrument, repeater delay/orientation, piston orientation, signal strength, observers/detectors), not one continuous circuit. Exact connectivity still requires neighborhood reconstruction including ordinary blocks, not just the special-component JSONL. No circuit behavior has been claimed as verified.
+
+
+## 2026-12-29 — Consolidated music-test map requirement and script audit
+
+**USER REQUIREMENT — ONE MAP ONLY:** All remaining redstone/music validations must be built into one independent comprehensive Bedrock 26.51 test world, not split across multiple maps. Arrange modules in one straight X-axis test corridor, with consistent orientation and elevation, clear spacing, and labels. The user explicitly wants one importable world containing every test module.
+
+Required modules, in order:
+1. 17 actual instrument timbres plus the intentional air comparison position.
+2. All note-block pitch values 0–24.
+3. Short-pulse triggering.
+4. Repeated retriggering under continuous/rapid operation.
+5. Four-lane simultaneous concurrency.
+6. Isolation between adjacent lanes (no crosstalk).
+7. Quartz structure: placeholders, continuous foundation, and three-block-high side walls.
+8. Full MIDI playback.
+
+**INSPECTED — four foundational scripts (user supplied complete source):**
+- `scripts/test_palette_mutation_synthetic.py`: synthetic-only checks for exact palette identity, old-index remapping after palette reorder, deduplicated palette insertion, target-only replacement, 4096-index packing/unpacking, and palette bit-width capacity boundaries. It ends with `RESULT: PASS`; this is a serialization/editor test, not an in-game instrument or redstone test.
+- `scripts/test_subchunk_editor_real.py`: selects a real Subchunk layer lacking the exact quartz definition, changes one index to quartz through `subchunk_editor`, encodes/decodes, and verifies the other 4095 block identities remain unchanged. Single-position editor proof, not a map builder.
+- `scripts/test_subchunk_editor_regression.py`: selects real layers covering bit widths 0–6, inserts or reuses quartz, verifies all 4096 block identities, then reverses the full palette and verifies semantic identity again. Regression coverage for palette mutation, not music behavior.
+- `scripts/test_subchunk_editor_roundtrip.py`: decodes and re-encodes all 1555 original Subchunk records and requires byte-identical output; reports 1555 tested and zero failures. No-op serialization regression only.
+
+These four tests establish useful low-level block-editing/serialization foundations. They do **not** establish timbre correctness, pitch correctness, redstone pulse/retrigger behavior, four-lane operation, isolation, or full MIDI playback. They do not build the combined test world.
+
+**SCRIPT INVENTORY — music/redstone-related filenames reported by the user:**
+`build_redstone_repeater_test.py`, `build_redstone_test.py`, `build_trigger_schedule.py`, `build_trigger_schedule_instruments.py`, `compare_sst_records_note_test.py`, `compare_sst_records_redstone_repeater_test.py`, `compare_sst_records_redstone_test.py`, `convert_sst_note_test.py`, `convert_sst_redstone_repeater_test.py`, `convert_sst_redstone_test.py`, `inspect_manifest_note_test.py`, `inspect_manifest_redstone.py`, `inspect_manifest_redstone_repeater_test.py`, `inspect_template_note_details.py`, `inspect_template_note_support.py`, `inspect_test_area.py`, `midi_parser_instruments.py`, `note_block_mapping.py`, `patch_note_test.py`, `prepare_midi_schedule_instruments.py`, `prepare_note_test.py`, `prepare_redstone_repeater_test.py`, `prepare_redstone_test.py`, `probe_note_indices.py`, `test_block_entity_roundtrip.py`, `test_cross_chunk_batch.py`, `test_mixed_music_blocks.py`, `test_music_entity_batch.py`, `verify_note_test.py`, `verify_redstone_test.py`, `verify_sst_blocks_note_test.py`, `verify_sst_blocks_redstone_repeater_test.py`, `verify_sst_blocks_redstone_test.py`, plus dedicated legacy writer sources/binaries.
+
+**SAFETY / REUSE LIMIT:** The old `prepare_note_test.py`, `build_redstone_test.py`, and `build_redstone_repeater_test.py` are legacy flows tied to old map/record assumptions and must not be run or reused unchanged as the current comprehensive-map builder. The four editor tests above are safe evidence of low-level capability, but not build entry points. Existing `test_mixed_music_blocks.py` and `test_music_entity_batch.py` have already been source-reviewed and are small top-level test harnesses; do not import their test bodies directly.
+
+**NEXT READ-ONLY INSPECTION:** Inspect the actual source of `inspect_template_note_support.py`, `inspect_template_note_details.py`, `probe_note_indices.py`, `patch_note_test.py`, `verify_note_test.py`, and `prepare_note_test.py` to determine whether any pitch/timbre extraction or NBT patching helpers can be safely reused. Do not execute legacy builders. After that, design one new comprehensive-map builder and one complete audit path; all modules must land in the same independent map. No comprehensive map has been generated yet, and none of the remaining in-game music tests has been completed.
+
+The user's preferred workflow remains short, one-command-at-a-time Termux instructions. Preserve the original sample DB read-only and never overwrite the verified candidate or prior test worlds. Focus on redstone music; piston-display analysis is explicitly paused.

@@ -254,3 +254,13 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - [ ] Before mutation support, validate the encoder's exact Palette NBT identity representation and ensure raw NBT preservation for newly added entries.
 - [ ] Implement mutation in a separate layer function: exact `(name, states, version)` lookup/insertion, index remapping, and packed-width recalculation; do not alter no-op behavior.
 - [ ] Add isolated synthetic tests for palette sizes around packing-width boundaries, bits=0, all 4096 indices, and multi-layer Subchunks. Do not write to any world DB until these pass.
+
+
+## 2026-12-29 — Palette identity and packed-width validation
+- **VERIFIED BY USER** — Actual nbtlib.File Palette entry root fields are name (String), states (Compound), and version (Int). Example: minecraft:snow_layer, states {covered_bit: Byte(0), height: Int(0)}, version 18168865; raw NBT entry length 85 bytes.
+- **VERIFIED** — Exact identity (name, states, version) distinguishes the two snow_layer height states and retains quartz_block state pillar_axis=y. A scan of the 1,555 original Subchunks found 137 unique exact definitions.
+- **VERIFIED BY USER** — Original storage-layer bit-width distribution: bits 0:622, 1:337, 2:588, 3:3, 4:2, 5:1, 6:2. Palette-size distribution: (0,1):622; (1,2):337; (2,3):584; (2,4):4; (3,5):1; (3,7):2; (4,13):1; (4,15):1; (5,28):1; (6,48):1; (6,63):1.
+- **VERIFIED BY USER** — Independent in-memory packed-index tests for bit widths 1–6 passed random 4096-index roundtrips and boundary patterns (all-zero, all-maximum, alternating, and first/last positions).
+- **VERIFIED BY USER** — Capacity audit across original Subchunks found zero Palette-count capacity violations and no records flagged as obviously over-wide by the audit.
+- **DESIGN RULE, NOT YET IMPLEMENTED** — For a new Palette count N, candidate width is 0 when N=1, otherwise ceil(log2(N)); preserve the existing width when it still fits, and grow only when required. This rule still needs synthetic mutation/Bedrock compatibility validation.
+- **NEXT** — Start an independent in-memory synthetic Palette insertion/remapping test covering counts around width boundaries. Do not modify the no-op encoder path, original map/database, verified candidate map, or prior test worlds until synthetic tests pass.

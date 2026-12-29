@@ -1,3 +1,10 @@
+
+## 2026-12-29 — Block coordinate decoder reviewed
+- User pasted `scripts/decode_blocks_v3.py`.
+- It parses LevelDB tag-0x2f Subchunk records, extracts signed Subchunk Y and chunk X/Z from the key, decodes packed palette indices for each storage layer, parses little-endian NBT palette entries, and exports selected redstone/note-block positions as world coordinates.
+- Its local coordinate mapping is `lx=i//256`, `ly=i%16`, `lz=(i//16)%16`; this matches the coordinate order already verified against the original sample map.
+- **LIMITATIONS:** It reads legacy `output/world_records.jsonl`; it only exports selected blocks and does not edit Subchunks, add/remap palette entries, repack modified indices, create chunks, or update Block Entity NBT. Use as a coordinate-decoding reference only; do not use unchanged as the integrated map builder.
+- **NEXT:** Inspect `inspect_template_note_details.py` and `build_redstone_repeater_test.py` before designing the new editor.
 # DeltaMusic Experiment Log
 
 ## 2026-12-29 — Subchunk byte-for-byte round-trip script reviewed

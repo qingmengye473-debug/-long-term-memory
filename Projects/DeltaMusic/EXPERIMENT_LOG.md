@@ -1,5 +1,20 @@
 # DeltaMusic Experiment Log
 
+## 2026-12-29 — Subchunk byte-for-byte round-trip script reviewed
+- User pasted the complete source of `scripts/test_subchunk_roundtrip.py`.
+- The script reads `output/world_records.jsonl`, filters LevelDB tag `0x2f`, begins Subchunk payload parsing at byte offset 3, unpacks each storage layer's packed palette indices, repacks the indices, and round-trips little-endian NBT palette entries using `nbtlib`.
+- It checks the reconstructed Subchunk payload against the original bytes and reports byte-for-byte mismatches/exceptions.
+- **IMPORTANT SOURCE LIMITATION** — Its input is the legacy `output/world_records.jsonl`, not the current merged original-sample record set `output/template_scan_world_records.jsonl`. A pass on the old file would not validate the current original sample map.
+- **SCOPE LIMITATION** — It tests serialization round-trip only. It does not implement world-coordinate lookup, palette insertion/remapping, block placement, cross-Subchunk edits, Block Entity relocation, or a complete map build.
+- **REUSE ASSESSMENT** — Useful as a reference for packed-index and little-endian NBT serialization checks, but do not use it unchanged as the comprehensive-map generator. If adapting it, operate on copied JSONL/output data and explicitly test against the current merged records. Never open or modify the original LevelDB database.
+- User also supplied the full scripts directory listing. Next code to inspect: `decode_blocks_v3.py`, `inspect_template_note_details.py`, and `build_redstone_repeater_test.py`.
+
+## 2026-12-29 — Original sample map database and script inventory
+- User confirmed the original DB directory contains `000005.ldb` (67 KB), `000006.log` (1.1 MB), `CURRENT` (16 B), and `MANIFEST-000004` (93 B).
+- User pasted the complete listing of `~/DeltaMusic/scripts/`; key candidates include Subchunk round-trip/decoder, template component and note-detail scanners, old one-Subchunk repeater builder, and separate LevelDB writer/SST converter artifacts.
+- Existing `build_redstone_repeater_test.py` is a legacy single-Subchunk patcher that reads `output/world_records.jsonl`; do not reuse it unchanged for the comprehensive map or point it at the original DB.
+- Planned next step is source inspection before designing a fresh multi-Subchunk/multi-chunk builder. No comprehensive test map has been built.
+
 ## 2026-12-29 — Complete Block Entity extraction from the original supplied sample map
 - User ran `scripts/inspect_template_block_entities.py` successfully against `output/template_scan_world_records.jsonl`.
 - The 7 tag-0x31 records contain 83 concatenated little-endian NBT entities in total.
@@ -50,14 +65,5 @@
 - Every note-block palette entry is `minecraft:noteblock` with empty states. The pitch is stored in the Music Block Entity NBT `note` field.
 - Captured full support palette name and states. Distribution: 26 dirt; one each of clay, packed ice, bone block, gold block, air, stone bricks, yellow concrete powder, sea lantern, soul sand, pumpkin, emerald block, iron block, hay block, glowstone, waxed copper, light blue wool, and cherry planks.
 - Non-empty support states: bone block has `deprecated=0, pillar_axis=y`; pumpkin has `minecraft:cardinal_direction=north`; hay block has `deprecated=0, pillar_axis=y`. Other supports have empty states.
-- Output: `output/template_note_details.jsonl`.
 - **CONCLUSION** — The note block's palette state does not encode pitch in this sample. Preserve Music NBT pitch and all support-block states independently when editing the world.
 - **NEXT** — Establish each support block's actual note-block instrument in Bedrock 26.51; do not assume the mapping from names alone.
-
-
-## 2026-12-29 — Original database inventory and next script review
-- User supplied the full `~/DeltaMusic/scripts/` listing for review. Candidate implementation/reference scripts include `test_subchunk_roundtrip.py`, `decode_blocks_v3.py`, `find_template_components_v2.py`, `inspect_template_note_details.py`, and `build_redstone_repeater_test.py`.
-- The original sample DB inventory was explicitly confirmed: `000005.ldb` 67 KB, `000006.log` 1.1 MB, `CURRENT` 16 bytes, `MANIFEST-000004` 93 bytes. Original DB remains read-only.
-- Existing repeater builder is a one-Subchunk patcher using the obsolete `output/world_records.jsonl` source; do not reuse it unchanged for the integrated map.
-- **NEXT:** inspect the round-trip/decoder/builder source code, then design a new multi-Subchunk builder and isolated output pipeline. No comprehensive test map exists yet.
-- User wants all outstanding tests consolidated in one independent map, arranged in a visually straight corridor along X: support-block timbres (18 types), pitch 0–24, short pulse, retrigger, four-way concurrency, lane isolation, quartz structure, and full MIDI playback.

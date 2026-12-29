@@ -365,3 +365,23 @@ The user pasted the current `scripts/subchunk_encoder.py` source. It has `decode
 - Interpretation: existing evidence supports a candidate minimum width of 0 for one Palette entry, otherwise ceil(log2(entry_count)); retain the current width when sufficient and expand only when needed. This is a design candidate, not yet a validated Bedrock mutation rule.
 - No source files, Subchunk records, databases, or world artifacts were modified in these tests.
 - Next isolated experiment: implement/test exact Palette lookup/insertion, old-index remapping, and width growth using synthetic in-memory data only. Preserve the current byte-identical no-op encoder path.
+
+## 2026-12-29 — Palette mutation and real Subchunk in-memory experiments
+
+### Exact Palette identity and source inventory
+- Probed the actual `nbtlib.File` root fields: `name` (String), `states` (Compound), `version` (Int); example raw NBT entry length 85 bytes.
+- Counted 137 unique exact `(name, states, version)` definitions across original sample Subchunks. `snow_layer` with height 0 and height 1 are distinct; `quartz_block` uses `pillar_axis=y`; version 18168865.
+- Original 1,555-layer bit-width distribution: 0:622, 1:337, 2:588, 3:3, 4:2, 5:1, 6:2. Palette size distribution: (0,1):622, (1,2):337, (2,3):584, (2,4):4, (3,5):1, (3,7):2, (4,13):1, (4,15):1, (5,28):1, (6,48):1, (6,63):1. Capacity violations: 0.
+- Candidate minimum width is 0 for one Palette entry, otherwise `(count-1).bit_length()`. Preserve the old width when it still has sufficient capacity; expand only when required. This is a tested policy proposal, not yet a game-compatibility guarantee for every width.
+
+### Packing and synthetic mutation tests
+- 4096-index pack/unpack passed for bits 1–6 using random values.
+- Boundary patterns (all zero, all maximum, alternating, first/last positions) passed for bits 1–6.
+- Synthetic tests passed: reverse Palette remapping; exact identity insertion/deduplication; target-only index replacement; Palette counts 1,2,3,4,5,7,8,9,15,16,17,31,32,33,63,64,65; preserve existing width when capacity suffices.
+- Real NBT deep-copy and little-endian serialize/parse passed. A real 85-byte entry reserialized with exact byte identity (0 differing bytes). Constructed `minecraft:quartz_block` (`states.pillar_axis=String("y")`, version Int(18168865)) serialized to 76 bytes and reparsed successfully.
+
+### Real Subchunk mutation experiments
+- A real original-sample layer with bits=1 and 2 Palette entries was copied in memory, extended to 3 entries, expanded to bits=2, and index 0 changed to the new entry. Other 4095 indices remained unchanged; old raw NBT entries and all other layers remained unchanged; encoded Subchunk decoded back correctly. Encoded value length: 1241 bytes.
+- Higher growth tests passed: 2→3 bits with 3→5 entries (1944 bytes); 3→4 bits with 7→9 entries (2704 bytes); 4→5 bits with 15→17 entries (3890 bytes); 5→6 bits with 28→33 entries (5964 bytes). Each test changed six positions (including first, last, and middle positions), preserved all other indices and old raw NBT entries, and decoded successfully.
+- Palette reverse-order test initially failed because the existing `encode_subchunk` is a no-op concatenator and does not repack changed `indices`. Diagnostic confirmed Palette order and raw NBT were correct but packed bytes remained unchanged. After explicitly repacking `raw_packed`, reverse order, 4096-index round-trip, block identity semantics, and raw NBT preservation all passed.
+- **Conclusion** — Mutation algorithms have passed isolated in-memory tests, but are not yet integrated into `scripts/subchunk_encoder.py`; the existing no-op encoder must remain unchanged until a separate mutation path is implemented and regression-tested.

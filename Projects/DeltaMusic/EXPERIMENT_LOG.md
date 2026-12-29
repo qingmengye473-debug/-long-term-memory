@@ -314,3 +314,18 @@
 - The 43 Music compounds expose fields `BlockEntityVersion`, `id`, `note`, `x`, `y`, `z`; sample: `{'BlockEntityVersion': 0, 'id': 'Music', 'note': 0, 'x': 10, 'y': 1, 'z': -17}`.
 - Interpretation: `Music` is the string value of `id`, not a top-level field. The failed `obj.get("Music")` check was a probe bug, not evidence that Music entities were absent.
 - Next experiment: identify the raw byte boundaries of a Music compound, clone its raw bytes, patch only the note and coordinates, and reparse the result to verify all untouched fields and encoding remain intact. Keep this test isolated and leave the original sample DB read-only.
+
+## 2026-12-29 — Music NBT raw-clone and target Block Entity chunk validation
+- Corrected read-only probe scanned all concatenated compounds in all seven tag-0x31 records. Distribution: 43 `id=Music`, 2 DaylightDetector, 2 Comparator, 24 PistonArm, 6 Dropper, 6 Dispenser (83 total). Music fields: BlockEntityVersion, id, note, x, y, z.
+- A raw Music compound was extracted by its exact NBT boundary (73 bytes). In-memory clone patched x=200, y=2, z=0, note=12. Reparse verified every field and type; 7 bytes changed, all inside x/y/z/note payload regions; zero non-target byte changes; output length stayed 73 bytes. **PASS**.
+- Chunk grouping check: seven Block Entity records correspond to chunks (0,-2), (0,-1), (0,0), (1,-2), (1,-1), (2,-1), (3,-1). Entity totals by chunk: 12, 24, 2, 3, 31, 9, 2; all entity x/z coordinates map back to the owning chunk; zero mismatches. Records store multiple concatenated NBT compounds per chunk.
+- Target corridor chunks X=8..11, Z=-1..0: all 8 have no existing tag-0x31 records. In-memory simulation created one cloned Music compound per target chunk, using key bytes `struct.pack("<iiB", cx, cz, 0x31)`. All keys unique, no collisions with source records, and all NBT coordinate/chunk checks passed. No files or DB were modified.
+
+## 2026-12-29 — Target Subchunk and terrain details for corridor encoder
+- Read-only parse of target Subchunk-Y=0 for all eight chunks: one layer each, palette_type=0. Seven chunks have bits=2/palette size 3; Chunk(10,-1) has bits=1/palette size 2. All indices are in range and payload end offsets match exactly.
+- Exact palette entries in the seven 3-entry chunks: snow_layer `{covered_bit:0,height:0}`, air `{}`, snow_layer `{covered_bit:0,height:1}`. The 2-entry chunk has the first two entries only. Snow-layer states are distinct palette definitions despite sharing the same name.
+- Index distributions were captured per chunk; no palette or Subchunk data has been modified.
+- Full corridor rectangle X=128..191, Z=-4..4: Y=-1 contains 576 grass_block positions. Y=0 contains 490 snow_layer height=0, 71 snow_layer height=1, and 15 air positions. This corrects the earlier provisional interpretation that grass_block might be at Y=0.
+- Proposed vertical layout (not yet built): Y=0 continuous quartz foundation, replacing only Y=0 snow/air; Y=1 support block or quartz placeholder; Y=2 note block; Y=3 clearance. Preserve all Y=-1 grass blocks.
+- Existing `parse_layer` returns 4096 indices, parsed palette entries, and end offset; it rejects runtime palette_type=1. Existing `test_subchunk_roundtrip.py` is a no-op repack test, not an editor; it reads legacy `output/world_records.jsonl`. Existing `world_writer_template_roundtrip.cpp` expects exactly 3296 records and is not ready for added keys.
+- **NEXT EXPERIMENT** — Implement an isolated synthetic Subchunk encoder and tests for exact NBT palette serialization, palette insertion/remapping, packed-index bit-width changes, bits=0, multiple layers, and preservation of unrelated entries. Do not edit original records or write a world until synthetic tests pass.

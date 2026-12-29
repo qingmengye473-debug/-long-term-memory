@@ -127,3 +127,13 @@
 - Original LOG parser results: 130 physical records, all CRC-valid; 98 logical WriteBatches; 737 puts; 103 deletes; sequence 3642–4481. Merging original SST and LOG produced 3,296 live records. Source DB remains untouched/read-only.
 - The original sample uses one SST plus one LOG, but its production rebuild must be based on the 3,296 merged live records, not the old scratch DB or the stale scan copy.
 - Next: inspect JSONL record schema and implement read-only baseline validation before any generalized Subchunk mutation.
+
+
+## 2026-12-29 — Subchunk v9 header and raw palette sample
+- User ran the v4 read-only Subchunk header inspector against the merged original-sample records. All 1,555 Subchunk records passed; parse/bounds errors = 0.
+- Corrected v9 field order for this dataset: version, storage-layer count, signed Subchunk-Y byte, then layer header, packed words, and VarInt palette count. Raw Y=-4 prefix: 09 01 fc 02.
+- Per-Y results: Y=-4: 311 records, bits=1, 128 words, palette count 2; Y=-3: 311, bits=0, zero words, palette count 10; Y=-2: 311, bits=0, zero words, palette count 10; Y=-1: 308 with bits=2/count 3 and 3 with bits=2/count 4; Y=0: 26 with bits=1/count 2, 276 with bits=2/count 3, and remaining records with bits 2–6/count 4–63.
+- Earlier v1/v2 probing incorrectly treated the v9 signed Subchunk-Y byte as the layer header; v3 still had an incomplete header assumption. v4 fixed the offset and passed all records. v4 only validates headers/bounds; it does not decode palette NBT.
+- User sampled palette bytes: Y=0 key 00000000000000002f00, bits=5, count=28, 2,387 bytes remain; prefix 00 00 00 0a 00 00 08 04 00 6e 61 6d 65.... Y=-3 key 00000000000000002ffd, bits=0, count=10, 51 bytes remain; prefix 00 00 08 04 00 6e 61 6d 65 0f 00 6d 69 6e 65 63 72 61 66 74 3a 73 74 6f 6e 65....
+- Sampling caveat: the user's loop printed Y=0 first and then Y=-3 before breaking, so these are individual examples, not exhaustive palette coverage. That snippet read count as one byte; general code must use VarInt.
+- **NEXT** — Parse each palette entry using the correct Bedrock little-endian NBT structure, validate exact entry boundaries and palette counts across every storage layer, then perform a no-op byte-for-byte Subchunk round-trip on the merged scan data. Original DB remains read-only; no edits or map build have started.

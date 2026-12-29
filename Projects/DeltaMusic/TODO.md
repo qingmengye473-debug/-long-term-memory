@@ -187,3 +187,18 @@
 - [ ] Generalize Block Entity record creation and LevelDB writer only after Subchunk encoder tests pass; preserve original 83 entities and all unrelated world records.
 - [ ] Build corridor only in a fresh isolated copy after structural validators pass; preserve original sample DB, verified candidate map, and existing test worlds.
 
+
+
+## 2026-12-29 — Raw Palette inventory and encoder implementation
+- [x] Correct bits=0 handling in raw Palette inventory extraction; implicit Palette count is 1 and no count field is present.
+- [x] Extract raw Palette inventory from original and repeater-test Subchunks: 1,555 + 1,165 Subchunks/Layers; 143 unique definitions; preserve raw NBT hex and source provenance.
+- [x] Inspect actual inventory schema and confirm required quartz_block, noteblock, dirt, and light_blue_wool definitions; quartz_block state is `pillar_axis=y`; observed version 18168865.
+- [x] Inspect `decode_template_subchunk_blocks.py`, `test_subchunk_roundtrip.py`, and `build_redstone_repeater_test.py`; record their capabilities and limitations.
+- [x] Confirm coordinate index formula `i=lx*256+lz*16+ly`; old builder formula is only the local-Y=0 special case.
+- [ ] Implement a new independent Subchunk encoder/editor; do not alter existing validated scripts.
+- [ ] Preserve original raw Palette NBT bytes; use exact `(name, states, version)` identity and retain provenance.
+- [ ] Test no-op byte-for-byte roundtrip on isolated fixtures.
+- [ ] Test block replacement, Palette insertion/remapping, and automatic packed-index bit-width growth.
+- [ ] Test bits=0, palette bit-width boundaries, all 4096 indices, and multiple storage layers.
+- [ ] Validate edited Subchunks by decoding and comparing every intended and untouched coordinate.
+- [ ] Only after isolated encoder tests pass, adapt a copied record set and continue toward the separate comprehensive test map. Keep original sample DB, verified candidate world, and prior test worlds unchanged.

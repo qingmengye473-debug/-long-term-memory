@@ -159,3 +159,35 @@
 - Each concatenated little-endian NBT compound was parsed and reserialized; the complete reconstructed value matched the original bytes exactly for every record.
 - **PASS** — Block Entity round-trip 7/7. Together with Subchunk round-trip 1,555/1,555, the two major structured record families pass no-op byte identity checks.
 - Next experiment: write all 3,296 merged live key/value records into a brand-new isolated LevelDB, close/reopen it, and compare every key and value exactly. Preserve strict isolation and never point a LevelDB writer at the original sample DB.
+
+## 2026-12-29 — Isolated LevelDB writer, MANIFEST, and complete SST block CRC verification
+
+### Binary export and writer round-trip
+- Source: `output/template_scan_world_records.jsonl`; original sample DB was not opened or modified.
+- Export script: `scripts/export_template_leveldb_records.py`.
+- Binary stream: `work/template_leveldb_records.bin`; framing is little-endian uint32 key length + uint32 value length + key bytes + value bytes.
+- Export result: 3,296 records, 3,296 unique keys, 1,265,955 bytes.
+- Source records were confirmed sorted by LevelDB bytewise key order; adjacent inversions = 0.
+- Dedicated writer: `scripts/world_writer_template_roundtrip.cpp`; executable: `scripts/world_writer_template_roundtrip`.
+- New isolated DB: `work/template_leveldb_roundtrip/db/`. Writer creates parent directories, refuses to overwrite an existing DB, writes all records, closes and reopens it, and compares each key/value pair.
+- User-run result: “写入记录数: 3296；逐条比对成功: 3296；PASS：3296条Key和Value逐字节一致”.
+- SST file `000005.ldb`: 1,264,034 bytes. `CURRENT` points to `MANIFEST-000004`; active `000006.log` is empty after flush. SST tail contains the expected LevelDB Table Footer Magic `57fb808b247547db`.
+
+### MANIFEST validation
+- Dedicated copied inspector: `scripts/inspect_manifest_roundtrip.py`; it was created from the existing inspector and points only at the isolated round-trip DB.
+- User-run result: MANIFEST 93 bytes; two log records, both CRC=True.
+- Decoded values: `leveldb.BytewiseComparator`; LogNumber=6; PrevLogNumber=0; NextFileNumber=7; LastSequence=3296; NewFile level 0, file number 5, size 1,264,034 bytes.
+- The NewFile size equals the actual SST file size exactly.
+
+### SST Footer and block integrity
+- Footer inspection confirmed the 8-byte Magic `57fb808b247547db`.
+- Metaindex handle: offset 1,256,489, payload size 8, block end 1,256,502.
+- Index handle: offset 1,256,502, payload size 7,479, block end 1,263,986, exactly the Footer start.
+- A read-only Python verifier parsed the Footer handles, checked block boundaries and masked CRC32C, then parsed the Index block to obtain DataBlock handles.
+- User-run result: Metaindex CRC OK; Index CRC OK; 254 DataBlocks discovered; every DataBlock[0..253] CRC OK. Every block compression type was 0 (uncompressed). Final output: “PASS：Metaindex、Index 和全部数据块 CRC32C 校验通过”.
+- Total physical blocks checksum-verified: 256 (1 Metaindex + 1 Index + 254 DataBlocks).
+
+### Interpretation and remaining risks
+- **PASS** — Logical DB write/reopen/key-value equality, MANIFEST CRC and metadata, SST Footer Magic/handle bounds, and all SST block checksums.
+- **NOT YET PROVEN** — Correct semantic ordering/content of every Index separator and restart array; parsing all internal DataBlock entries and reconciling their count/order/bounds to the 3,296 source records; acceptance by Minecraft Bedrock's native LevelDB reader; successful `.mcworld` packaging/import.
+- All operations used the separate rebuilt DB. Original sample DB remains read-only.

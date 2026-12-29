@@ -107,3 +107,15 @@
 - [ ] Parse every DataBlock entry/restart array; reconcile total record count, key ordering, and first/last keys with all 3,296 source records.
 - [ ] Test the rebuilt DB with Minecraft Bedrock 26.51's native reader through a separately packaged test world; do not infer compatibility from generic LevelDB checks.
 - [ ] Package a separate `.mcworld` based on the exact original sample map and verify import/open in game. Keep the original sample DB read-only and preserve the existing repeater test world.
+
+
+## 2026-12-29 — SST internal verification completed
+- [x] Parse all 254 SST Index entries and DataBlocks; verify unique one-to-one references.
+- [x] Validate the legal empty Metaindex Block representation.
+- [x] Validate DataBlock physical continuity, Restart arrays, and entry boundaries.
+- [x] Validate Index separator-key relations and monotonic cross-block key ranges.
+- [x] Parse all 3,296 LevelDB Internal Keys; verify Value Type=1 and strictly increasing sequence 1–3,296.
+- [x] Compare all 3,296 user Keys and Values byte-for-byte with output/template_scan_world_records.jsonl.
+- [ ] Inspect original sample world-root metadata and determine the exact packaging/import procedure.
+- [ ] Build a separate world copy with the verified rebuilt DB; preserve original sample DB and existing repeater-test world unchanged.
+- [ ] Test native Bedrock 26.51 open/import; do not claim compatibility until confirmed in game.

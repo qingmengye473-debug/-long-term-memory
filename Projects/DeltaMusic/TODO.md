@@ -157,3 +157,10 @@
 - [ ] Implement read-only Subchunk-only Palette extraction with explicit source provenance; exclude Block Entity and unrelated metadata records.
 - [ ] Merge exact (block name, states) entries while retaining source and evidence level.
 - [ ] Add synthetic Subchunk tests before any world editing.
+
+
+## 2026-12-29 — Confirm tag-based Subchunk filter
+- [x] Census actual tag field alongside key length and suffix for both JSONL datasets.
+- [x] Confirm Subchunk record family: tag 47 (0x2f), 10-byte keys.
+- [x] Confirm Block Entity family: tag 49 (0x31), 9-byte keys.
+- [ ] Implement read-only Subchunk Palette extraction using tag 47 + 10-byte key, with payload validation and source provenance.

@@ -179,3 +179,10 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 - **VERIFIED — FLAT TERRAIN** — In the inspected eastern area, Y=-4 bedrock, Y=-3..-1 stone, Y=0 grass block with snow layer on most positions, and Y>=1 air. For the tested rectangle X=128..191, Z=-4..4, Subchunk Y=0..5 records were present (8/8 relevant chunk/Subchunk-Y combinations in the check); Y=0 had 561 snow-layer and 15 air positions across 576 positions; Y=1..5 were all air. This is consistent with the user's superflat sample world.
 - **PLANNING ONLY — NOT BUILT** — A straight X-axis corridor in the eastern area was discussed, but its final length and exact coordinates are not yet approved. Do not start editing or assume the 64-block proposal is sufficient for the full 56.8879-second MIDI. The complete MIDI module needs a length derived from the actual trigger schedule's minimum/maximum `step` values, using `data["triggers"]`.
 - **PRESERVATION** — Original sample DB, verified Bedrock candidate, and all earlier test worlds remain read-only/untouched. All next editing must use a new isolated copy and generalized multi-chunk/multi-Subchunk logic.
+
+
+## 2026-12-29：支撑方块状态核验
+- 原始样板43个音符盒支撑位置全部成功读取，缺失0，PASS。
+- 唯一支撑方块类型18种：有效非空气方块17种，其中 dirt 26个，另16种各1个；另有1个 air 支撑位置，不计入有效音色。
+- 已确认特殊状态：bone_block `{deprecated:0,pillar_axis:"y"}`；hay_block `{deprecated:0,pillar_axis:"y"}`；pumpkin `{minecraft:cardinal_direction:"north"}`；其余已列支撑块状态为空字典。
+- 该结果可作为新地图Palette方块定义参考；实际音色仍需Bedrock实机试听确认。

@@ -304,3 +304,13 @@
 - Repeater test: tag 47 / 10-byte keys: 233 records per same suffix groups (1165 total). tag 49 / 9-byte keys: 2 Block Entity records.
 - Other world record tags are separate and excluded from Palette inventory. Confirmed initial filter: tag == 47 and key length == 10, followed by payload/key validation.
 - The test dataset remains a separate partial test world; do not merge its world records into the original sample.
+
+
+## 2026-12-29 — Correct identification of Music Block Entity NBT schema
+- A first probe examined only the first entity in the first Block Entity record; it was a `DaylightDetector`, so `Music` was not present.
+- A subsequent probe attempted to check a top-level `Music` key and reported zero matches. That test was invalid because the entity type is stored in the `id` field.
+- The corrected read-only scan iterated every compound in all seven tag-0x31 records in `output/template_scan_world_records.jsonl`.
+- Result: 83 entities total. ID counts: `Music` 43, `DaylightDetector` 2, `Comparator` 2, `PistonArm` 24, `Dropper` 6, `Dispenser` 6.
+- The 43 Music compounds expose fields `BlockEntityVersion`, `id`, `note`, `x`, `y`, `z`; sample: `{'BlockEntityVersion': 0, 'id': 'Music', 'note': 0, 'x': 10, 'y': 1, 'z': -17}`.
+- Interpretation: `Music` is the string value of `id`, not a top-level field. The failed `obj.get("Music")` check was a probe bug, not evidence that Music entities were absent.
+- Next experiment: identify the raw byte boundaries of a Music compound, clone its raw bytes, patch only the note and coordinates, and reparse the result to verify all untouched fields and encoding remain intact. Keep this test isolated and leave the original sample DB read-only.

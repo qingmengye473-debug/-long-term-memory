@@ -1,17 +1,18 @@
 # DeltaMusic TODO
 
-- [x] Parse Bedrock sample world by merging SSTable and active WAL; extract note-block pitches and instrument support blocks.
+- [x] Parse the exact original sample map supplied by the user; preserve its identity and original structures.
+- [x] Parse sample-world SSTable and active WAL; merge records without modifying the original database.
+- [x] Extract Subchunk palette NBT entries for all 1555 Subchunks.
+- [x] Decode packed block-state indices and recover actual component coordinates across the sample map.
+- [x] Verify 43 note blocks, 16 unpowered repeaters, and global redstone-component counts with zero decode errors.
+- [x] Verify all 43 support-block positions directly below the note blocks.
+- [x] Determine sample world chunk bounds: 311 chunks, X -9..11, Z -10..8, Subchunk Y -4..0.
+- [ ] Inspect the 7 Block Entity records to determine whether note-block pitch data is stored there and associate any data with world coordinates.
+- [ ] Analyze the complete original sample-map component layout and choose a music corridor location that preserves every existing structure.
 - [x] Establish note-block pitch table 0–24.
 - [x] Parse MIDI Program Change and inspect track ranges.
 - [x] Map all 328 MIDI events without transposition: track 0 Harp/dirt, track 1 Guitar/light_blue_wool.
 - [x] Generate instrument-aware trigger schedule: 328 triggers, 248 steps, max concurrency 4; Harp 262, Guitar 66.
-- [x] Parse original sample world's SSTable and WAL independently; merge to 3296 live LevelDB records.
-- [x] Extract Subchunk palette NBT entries for all 1555 Subchunks.
-- [x] Determine sample world chunk bounds: 311 chunks, X -9..11, Z -10..8, Subchunk Y -4..0.
-- [ ] Extend Subchunk parsing to retain/decode packed block-state indices for all 4096 positions per storage.
-- [ ] Convert palette indices to actual block names/states and world coordinates; write to a new coordinate-level JSONL file.
-- [ ] Locate all 43 actual note blocks and all redstone components in the sample world; verify counts against global block totals.
-- [ ] Choose a music corridor location that preserves the original sample-world redstone structures.
 - [ ] Verify Harp/Guitar timbres in Bedrock 26.51.
 - [ ] Inspect existing writer and prototype scripts before implementing the new corridor builder.
 - [ ] Implement four parallel lanes with dynamic per-step assignment (not fixed instrument per lane).
@@ -19,7 +20,7 @@
 - [ ] Use `minecraft:quartz_block` placeholders for empty slots.
 - [ ] Add one continuous quartz-block foundation beneath the entire structure.
 - [ ] Add three-block-high quartz side walls along both sides.
-- [ ] Generate a separate prototype world; do not overwrite the verified repeater test world.
+- [ ] Generate a separate prototype world based on the original supplied sample map; do not overwrite the original sample map or verified repeater test world.
 - [ ] Implement and test short-pulse generation and pulse reset/retrigger behavior.
 - [ ] Test simultaneous four-note triggering and independent lane isolation.
 - [ ] Verify foundation, placeholders, and walls do not interfere with note-block timbres.

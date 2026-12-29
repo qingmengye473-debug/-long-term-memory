@@ -1,4 +1,11 @@
 
+## 2026-12-29 — Manifest inspection script reviewed
+- User pasted `inspect_manifest_redstone_repeater_test.py`.
+- It validates Manifest log-record masked CRC32C and parses VersionEdit tags: Comparator, LogNumber, NextFileNumber, LastSequence, PrevLogNumber, CompactPointer, DeletedFile, and NewFile (level, file number, size, smallest/largest keys).
+- It only handles FULL (type 1) and FIRST (type 2) log records, omitting MIDDLE (3) and LAST (4); fragmented records are not safely reconstructed.
+- Hardcoded source paths are `work/template/db/MANIFEST-000004` and `work/compat_redstone_repeater_test/db/MANIFEST-000004`. `work/template` is the older Dec 24 test world, not the confirmed original sample `work/template_original/uyaqKonPSFc=/db/`. The script therefore does not inspect the original sample Manifest.
+- Next inspect the compatibility-test output separately if useful, and build a read-only parser for the original sample Manifest with all FULL/FIRST/MIDDLE/LAST handling. Never open the original sample DB with a mutating LevelDB writer.
+
 ## 2026-12-29 — SST conversion script reviewed
 - User pasted `scripts/convert_sst_redstone_repeater_test.py`.
 - It handles one hardcoded `000005.ldb`: reads Footer handles, verifies block masked CRC32C, decompresses DataBlocks of types 0/4, rebuilds DataBlocks as type 4, reconstructs Index entries with new offsets, copies Metaindex contents unchanged into an uncompressed block, writes a new Footer, and pads the output to the original file length.

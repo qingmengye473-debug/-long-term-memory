@@ -73,8 +73,17 @@
 ## 2026-12-29 — Subchunk v9 and palette decoding
 - [x] Confirm v9 Subchunk field order on original sample: version, storage-layer count, signed Subchunk-Y byte, then storage-layer header.
 - [x] Run corrected read-only header/bounds inspector across all 1,555 Subchunks; zero errors.
-- [ ] Implement little-endian Bedrock NBT palette-entry parsing with exact byte-boundary validation.
-- [ ] Verify parsed palette entry count and end offset for every Subchunk storage layer.
+- [x] Implement little-endian Bedrock NBT palette-entry parsing with exact byte-boundary validation.
+- [x] Verify parsed palette entry count and end offset for every Subchunk storage layer.
 - [ ] Implement and pass a no-op byte-for-byte Subchunk round-trip against output/template_scan_world_records.jsonl before any editing.
 - **Verified counts:** Y=-4: 311 records, bits 1/count 2; Y=-3 and -2: 311 each, bits 0/count 10; Y=-1: 308 records count 3 and 3 records count 4 at bits 2; Y=0: 26 records bits 1/count 2, 276 bits 2/count 3, remainder bits 2–6/count 4–63.
 - **Preservation:** The original sample DB remains read-only. No generalized editor or integrated test map has been built.
+
+
+## 2026-12-29 — Full Subchunk decoding and cross-checks
+- [x] Decode all 1,555 Subchunks into block coordinates; 6,369,280 positions, zero errors.
+- [x] Compare all 158 component coordinates/names/states/layers against the full decoded output; zero missing.
+- [x] Match all 43 note-block coordinates against the full decoded output; zero mismatches.
+- [x] Independently verify all 26 dirt support positions against complete Subchunk palette data; 26/26, zero mismatches and zero parse errors.
+- [x] Confirm the earlier 26 dirt “mismatches” were caused by the special-block export filtering terrain blocks; do not use that filtered export to validate dirt supports.
+- [ ] **CURRENT NEXT STEP:** Implement a read-only no-op byte-for-byte round-trip validator for all 1,555 Subchunk values in `output/template_scan_world_records.jsonl`; require 1,555/1,555 exact byte matches and zero parse errors before any editing.

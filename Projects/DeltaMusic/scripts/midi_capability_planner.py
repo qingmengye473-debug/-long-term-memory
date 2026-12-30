@@ -3,7 +3,6 @@
 import argparse
 import collections
 import hashlib
-import heapq
 import json
 import math
 from pathlib import Path
@@ -65,21 +64,22 @@ def grid_metrics(notes, resolution):
     }
 
 def assign_lanes(notes, resolution, game_ticks_per_step):
-    # Each lane can accept at most one event per schedule step. Reuse is
-    # allowed from the immediately following step, matching a 1-redstone-tick
-    # minimum segment only when one step is physically 0.1 s.
+    # Minimum lane count is the maximum number of events in any quantized
+    # step. Balance counts while ensuring each lane has >=1 step between hits.
     ordered=sorted(notes,key=lambda n:(math.floor(float(n["start_seconds"])/resolution+0.5),
                                        float(n["start_seconds"]),int(n["track"]),int(n["event_index"])))
-    heap=[]  # (next_available_step, lane_index)
-    lane_rows=[]
+    bucket_counts=collections.Counter(
+        math.floor(float(n["start_seconds"])/resolution+0.5) for n in ordered)
+    lane_count=max(bucket_counts.values(),default=0)
+    lane_rows=[[] for _ in range(lane_count)]
+    last_step=[-1]*lane_count
     assignments=[]
     for n in ordered:
         step=math.floor(float(n["start_seconds"])/resolution+0.5)
-        if heap and heap[0][0] <= step:
-            _,lane=heapq.heappop(heap)
-        else:
-            lane=len(lane_rows)
-            lane_rows.append([])
+        eligible=[i for i,last in enumerate(last_step) if last < step]
+        if not eligible:
+            raise ValueError(f"Lane allocation conflict at schedule step {step}")
+        lane=min(eligible,key=lambda i:(len(lane_rows[i]),i))
         row={
             "note_id":n["note_id"],
             "start_event_id":n["start_event_id"],
@@ -95,8 +95,8 @@ def assign_lanes(notes, resolution, game_ticks_per_step):
             "lane":lane+1,
         }
         lane_rows[lane].append(row)
+        last_step[lane]=step
         assignments.append(row)
-        heapq.heappush(heap,(step+1,lane))
     lane_summary=[]
     for i,events in enumerate(lane_rows,1):
         steps=[e["schedule_step"] for e in events]

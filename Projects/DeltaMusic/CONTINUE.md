@@ -432,3 +432,10 @@ Next: implement a standalone read-only adaptive analyzer/report first, retaining
 A new independent read-only analyzer is now committed at `Projects/DeltaMusic/scripts/midi_analyzer_adaptive.py`. Read `ADAPTIVE_ENGINE_SOURCE_AUDIT_2026-12-30.md` for full source audit, spatial-layout derivation, active MIDI analysis, and analyzer test results. The analyzer passed syntax and functional tests here against the exact MIDI SHA, but the user has not yet run it in Termux.
 
 Next action: have the user download/copy this single script into `~/DeltaMusic/scripts/` and run it against `~/DeltaMusic/midi/愿戴荣光坠入天渊.mid`. It should create a new `output/adaptive/<name>_<sha>/` directory containing `source_events.jsonl`, `notes.jsonl`, and `analysis_report.json`. Do not overwrite any existing output. After confirming the Termux output matches, proceed to capability report and adaptive planning; do not generate a schedule or map yet.
+
+
+## 2026-12-30 — Termux analyzer validation passed
+
+The user ran `midi_analyzer_adaptive.py` on the phone successfully after syntax compilation. Exact source SHA matched; 5,526 raw events, 2,589 paired notes, zero unmatched note-ons/offs. Type 1, 2 tracks, 257.940104 s, pitch 25..99 / 57 unique, CC64=344, Program Changes=0. Candidate grids 0.1/0.05/0.025/0.02 s all have maximum six onsets per step; collision steps respectively 650/596/545/535. Mean absolute timing errors respectively 0.024846/0.012613/0.006270/0.004988 s. Output lives at `output/adaptive/愿戴荣光坠入天渊_4a4b0e4a/`. See `ADAPTIVE_ENGINE_SOURCE_AUDIT_2026-12-30.md` for exact validation record.
+
+Next: inspect the generated report/ledgers as needed, then implement a separate read-only capability and adaptive-planning stage. Do not map or drop out-of-range notes, quantize final timing, or generate a map until the plan and all limitations are reviewed.

@@ -387,3 +387,17 @@ The manifest derives all four lane event coordinates directly from the existing 
 - Existing Stage1 18-instrument sample area X=132..217,Z=0 is retained unchanged and is not to be rebuilt/retested.
 
 A coordinate collision check across the new pitch, pulse, fan-out and four-lane structures passed (unique occupied Y=0/Y=-1 coordinates). The manifest status is layout-derived/count-verified only. The builder still needs strict target-footprint, Subchunk-key, palette-definition, Music Block Entity, source-record preservation and output round-trip checks. Do not call this built or in-game verified. Remaining in-game validation includes pulse/retrigger, fan-out, concurrency/isolation, all 328 playback events and cumulative timing.
+
+
+## 2026-12-30 — Terrain finish scan and first consolidated builder draft
+
+User-run read-only scan results:
+- Continuous floor candidate Y=-2, X=260..600, Z=-16..-2: exactly 5,115 cells, all `minecraft:dirt`, no missing Subchunks or unexpected blocks. This is the intended quartz foundation footprint.
+- Side wall candidate Z=-1, X=355..600: Y=-1 grass_block, Y=0 snow_layer, Y=1..3 air, all 246 cells per level present and expected. The intended three-block-high quartz wall is only Y=1..3, 738 blocks total.
+- Opposite wall candidate Z=-17, X=355..600: all 246 cells were missing at every inspected Y=-1..3. Do not write there or generate missing Subchunks. Only the Z=-1 wall is planned.
+
+Updated `uploads/combined_comprehensive_test_layout_v1.json` with `surface_finish` terrain scan evidence (layout commit 68e0e057fb1c44159c1b79a6baef7a7610cc3f23).
+
+Created `uploads/build_combined_comprehensive_test.py` (latest commit 0381650e0419bb3bbec8c1b471b26de5cb1f9b99). It is a fresh builder draft based on Stage1 records and the combined manifest. It plans the quartz foundation/wall, 25 pitch positions, Stage2-derived pulse/retrigger module using unlit lamps, all 328 lane events/673 repeaters/349 unlit lamps, fan-out observer/bus/branches and four lane-start repeaters. It includes baseline terrain checks, coordinate collision rejection, exact schedule-event multiset comparison, timing-segment delay checks, Music entity cloning/coordinate/note validation, preservation checks for original Block Entity bytes and all non-target records, Subchunk decode/re-encode checks, and refuses pre-existing outputs.
+
+Important status: builder source has been authored and reviewed for coordinate/source schema, but it has NOT yet been executed against the user's local files. It is not yet syntax/runtime verified, no records.bin has been generated, no new LevelDB or mcworld exists, and no new map has been imported. Before user execution, continue code review and static validation. Do not claim build PASS or game verification.

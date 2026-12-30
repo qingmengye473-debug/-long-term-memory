@@ -226,3 +226,21 @@ This is a **design hypothesis only**. It depends on Bedrock 26.51 preserving a 2
 Direction: user previously verified that repeater state minecraft:cardinal_direction=east, delay=0, physically outputs west in their test arrangement. A west-facing state is a candidate for +X progression, but do not assume it until a new small in-game orientation check confirms it. Keep all repeaters in one orientation and avoid adjacent side-locking arrangements.
 
 The user's railway is external to the redstone builder; the user will construct it. Keep the redstone timing spine straight along X and allow the railway to run parallel. Preserve the existing Stage 1 18/18 timbre modules and all previous artifacts. No additional Termux checks should be requested unless they are essential to validate this new topology.
+
+
+## 2026-12-30 — Preliminary four-lane MIDI timing plan created
+
+- User confirmed node selection is driven by the music: use a note block where an event occurs and quartz block for a non-event relay/placeholder position; do not force alternating note block/quartz.
+- Standard physical sequence remains the user's in-game-tested pattern: repeater -> note block or quartz -> repeater -> note block or quartz.
+- Read the uploaded source schedule from `Projects/DeltaMusic/uploads/redstone_trigger_schedule_instruments.json` (129,676 bytes; blob SHA `9737d1a25abb3055417069a78137d50100d51b6b`).
+- Parsed all 328 triggers: 248 distinct onset steps, step range 0–564, duration 56.8879 seconds, 0 merged events, maximum concurrency 4. Concurrency histogram: 192 onset steps with 1 event, 40 with 2, 8 with 3, 8 with 4.
+- Created `Projects/DeltaMusic/uploads/four_lane_timing_plan_preliminary.json` (commit `5165942066ac872da4663fd770e2fefeaf6a98e5`). A preliminary balanced assignment places 82 events on each of four lanes and separates all simultaneous events across lanes.
+- Per-lane event span and inter-event repeater planning (each schedule step treated as one redstone tick, since 2 game ticks/step):
+  - Lane 1: step 0–560, 167 repeaters between events, 86 intermediate quartz nodes.
+  - Lane 2: step 0–560, 166 repeaters between events, 85 intermediate quartz nodes.
+  - Lane 3: step 0–564, 170 repeaters between events, 89 intermediate quartz nodes.
+  - Lane 4: step 2–564, 170 repeaters between events, 89 intermediate quartz nodes.
+- Delay values are split into the minimum number of repeater segments with each delay in 1..4 and sum exactly to the target step gap. This is a mathematical schedule, not proof of Bedrock physical timing.
+- Important unresolved physical checks: startup injection for lanes whose first note is at step 0 vs step 2; how one start pulse fans out to four lanes; exact block coordinates/orientation; whether the long chains preserve the intended timing; and cumulative drift during the full 56.8879-second sequence.
+- Do not overwrite or rebuild Stage 1. Stage 1's 18/18 instrument verification remains complete.
+- The preliminary plan is not a Stage 2 world and must not be described as in-game verified. The actual Stage 2 builder still requires the local Stage 1 records bin and the reviewed builder/source files, which are not currently present in this GitHub memory repository.

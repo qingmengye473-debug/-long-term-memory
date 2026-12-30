@@ -1,0 +1,1628 @@
+{
+  "format": "raw_palette_inventory_v1",
+  "definition_count": 143,
+  "definitions": [
+    {
+      "name": "minecraft:activator_rail",
+      "states": {
+        "rail_data_bit": 0,
+        "rail_direction": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6518006d696e6563726166743a616374697661746f725f7261696c0a0600737461746573010d007261696c5f646174615f62697400030e007261696c5f646972656374696f6e000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:activator_rail",
+      "states": {
+        "rail_data_bit": 0,
+        "rail_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6518006d696e6563726166743a616374697661746f725f7261696c0a0600737461746573010d007261696c5f646174615f62697400030e007261696c5f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:activator_rail",
+      "states": {
+        "rail_data_bit": 0,
+        "rail_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6518006d696e6563726166743a616374697661746f725f7261696c0a0600737461746573010d007261696c5f646174615f62697400030e007261696c5f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:activator_rail",
+      "states": {
+        "rail_data_bit": 1,
+        "rail_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6518006d696e6563726166743a616374697661746f725f7261696c0a0600737461746573010d007261696c5f646174615f62697401030e007261696c5f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:activator_rail",
+      "states": {
+        "rail_data_bit": 1,
+        "rail_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6518006d696e6563726166743a616374697661746f725f7261696c0a0600737461746573010d007261696c5f646174615f62697401030e007261696c5f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:air",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650d006d696e6563726166743a6169720a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 313,
+        "repeater_test": 233
+      }
+    },
+    {
+      "name": "minecraft:bedrock",
+      "states": {
+        "infiniburn_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6511006d696e6563726166743a626564726f636b0a0600737461746573010e00696e66696e696275726e5f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 311,
+        "repeater_test": 233
+      }
+    },
+    {
+      "name": "minecraft:bone_block",
+      "states": {
+        "deprecated": 0,
+        "pillar_axis": "y"
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6514006d696e6563726166743a626f6e655f626c6f636b0a0600737461746573030a006465707265636174656400000000080b0070696c6c61725f617869730100790003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:cherry_planks",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a6368657272795f706c616e6b730a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:clay",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650e006d696e6563726166743a636c61790a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:daylight_detector",
+      "states": {
+        "redstone_signal": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651b006d696e6563726166743a6461796c696768745f6465746563746f720a0600737461746573030f0072656473746f6e655f7369676e616c000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:daylight_detector",
+      "states": {
+        "redstone_signal": 15
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651b006d696e6563726166743a6461796c696768745f6465746563746f720a0600737461746573030f0072656473746f6e655f7369676e616c0f0000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:daylight_detector_inverted",
+      "states": {
+        "redstone_signal": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6524006d696e6563726166743a6461796c696768745f6465746563746f725f696e7665727465640a0600737461746573030f0072656473746f6e655f7369676e616c000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:detector_rail",
+      "states": {
+        "rail_data_bit": 0,
+        "rail_direction": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a6465746563746f725f7261696c0a0600737461746573010d007261696c5f646174615f62697400030e007261696c5f646972656374696f6e000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:detector_rail",
+      "states": {
+        "rail_data_bit": 0,
+        "rail_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a6465746563746f725f7261696c0a0600737461746573010d007261696c5f646174615f62697400030e007261696c5f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:detector_rail",
+      "states": {
+        "rail_data_bit": 0,
+        "rail_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a6465746563746f725f7261696c0a0600737461746573010d007261696c5f646174615f62697400030e007261696c5f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dirt",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650e006d696e6563726166743a646972740a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 311,
+        "repeater_test": 233
+      }
+    },
+    {
+      "name": "minecraft:dispenser",
+      "states": {
+        "facing_direction": 0,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a64697370656e7365720a0600737461746573031000666163696e675f646972656374696f6e00000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dispenser",
+      "states": {
+        "facing_direction": 1,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a64697370656e7365720a0600737461746573031000666163696e675f646972656374696f6e01000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dispenser",
+      "states": {
+        "facing_direction": 2,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a64697370656e7365720a0600737461746573031000666163696e675f646972656374696f6e02000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dispenser",
+      "states": {
+        "facing_direction": 3,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a64697370656e7365720a0600737461746573031000666163696e675f646972656374696f6e03000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dispenser",
+      "states": {
+        "facing_direction": 4,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a64697370656e7365720a0600737461746573031000666163696e675f646972656374696f6e04000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dispenser",
+      "states": {
+        "facing_direction": 5,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a64697370656e7365720a0600737461746573031000666163696e675f646972656374696f6e05000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:dropper",
+      "states": {
+        "facing_direction": 0,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6511006d696e6563726166743a64726f707065720a0600737461746573031000666163696e675f646972656374696f6e00000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dropper",
+      "states": {
+        "facing_direction": 1,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6511006d696e6563726166743a64726f707065720a0600737461746573031000666163696e675f646972656374696f6e01000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dropper",
+      "states": {
+        "facing_direction": 2,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6511006d696e6563726166743a64726f707065720a0600737461746573031000666163696e675f646972656374696f6e02000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dropper",
+      "states": {
+        "facing_direction": 3,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6511006d696e6563726166743a64726f707065720a0600737461746573031000666163696e675f646972656374696f6e03000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dropper",
+      "states": {
+        "facing_direction": 4,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6511006d696e6563726166743a64726f707065720a0600737461746573031000666163696e675f646972656374696f6e04000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:dropper",
+      "states": {
+        "facing_direction": 5,
+        "triggered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6511006d696e6563726166743a64726f707065720a0600737461746573031000666163696e675f646972656374696f6e05000000010d007472696767657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:emerald_block",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a656d6572616c645f626c6f636b0a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:glowstone",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a676c6f7773746f6e650a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:gold_block",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6514006d696e6563726166743a676f6c645f626c6f636b0a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:golden_rail",
+      "states": {
+        "rail_data_bit": 0,
+        "rail_direction": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6515006d696e6563726166743a676f6c64656e5f7261696c0a0600737461746573010d007261696c5f646174615f62697400030e007261696c5f646972656374696f6e000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:golden_rail",
+      "states": {
+        "rail_data_bit": 0,
+        "rail_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6515006d696e6563726166743a676f6c64656e5f7261696c0a0600737461746573010d007261696c5f646174615f62697400030e007261696c5f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:golden_rail",
+      "states": {
+        "rail_data_bit": 0,
+        "rail_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6515006d696e6563726166743a676f6c64656e5f7261696c0a0600737461746573010d007261696c5f646174615f62697400030e007261696c5f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:golden_rail",
+      "states": {
+        "rail_data_bit": 1,
+        "rail_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6515006d696e6563726166743a676f6c64656e5f7261696c0a0600737461746573010d007261696c5f646174615f62697401030e007261696c5f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:golden_rail",
+      "states": {
+        "rail_data_bit": 1,
+        "rail_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6515006d696e6563726166743a676f6c64656e5f7261696c0a0600737461746573010d007261696c5f646174615f62697401030e007261696c5f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:grass_block",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6515006d696e6563726166743a67726173735f626c6f636b0a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 311,
+        "repeater_test": 233
+      }
+    },
+    {
+      "name": "minecraft:hay_block",
+      "states": {
+        "deprecated": 0,
+        "pillar_axis": "y"
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a6861795f626c6f636b0a0600737461746573030a006465707265636174656400000000080b0070696c6c61725f617869730100790003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:iron_block",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6514006d696e6563726166743a69726f6e5f626c6f636b0a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:lever",
+      "states": {
+        "lever_direction": "up_east_west",
+        "open_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650f006d696e6563726166743a6c657665720a0600737461746573080f006c657665725f646972656374696f6e0c0075705f656173745f776573740108006f70656e5f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:lever",
+      "states": {
+        "lever_direction": "up_east_west",
+        "open_bit": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650f006d696e6563726166743a6c657665720a0600737461746573080f006c657665725f646972656374696f6e0c0075705f656173745f776573740108006f70656e5f626974010003070076657273696f6e213c150100",
+      "sources": {
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:light_blue_wool",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6519006d696e6563726166743a6c696768745f626c75655f776f6f6c0a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:lit_redstone_lamp",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651b006d696e6563726166743a6c69745f72656473746f6e655f6c616d700a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:noteblock",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a6e6f7465626c6f636b0a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 6,
+        "repeater_test": 3
+      }
+    },
+    {
+      "name": "minecraft:observer",
+      "states": {
+        "minecraft:facing_direction": "down",
+        "powered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6512006d696e6563726166743a6f627365727665720a0600737461746573081a006d696e6563726166743a666163696e675f646972656374696f6e0400646f776e010b00706f77657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:observer",
+      "states": {
+        "minecraft:facing_direction": "down",
+        "powered_bit": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6512006d696e6563726166743a6f627365727665720a0600737461746573081a006d696e6563726166743a666163696e675f646972656374696f6e0400646f776e010b00706f77657265645f626974010003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:observer",
+      "states": {
+        "minecraft:facing_direction": "east",
+        "powered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6512006d696e6563726166743a6f627365727665720a0600737461746573081a006d696e6563726166743a666163696e675f646972656374696f6e040065617374010b00706f77657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:observer",
+      "states": {
+        "minecraft:facing_direction": "east",
+        "powered_bit": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6512006d696e6563726166743a6f627365727665720a0600737461746573081a006d696e6563726166743a666163696e675f646972656374696f6e040065617374010b00706f77657265645f626974010003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:observer",
+      "states": {
+        "minecraft:facing_direction": "north",
+        "powered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6512006d696e6563726166743a6f627365727665720a0600737461746573081a006d696e6563726166743a666163696e675f646972656374696f6e05006e6f727468010b00706f77657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:observer",
+      "states": {
+        "minecraft:facing_direction": "north",
+        "powered_bit": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6512006d696e6563726166743a6f627365727665720a0600737461746573081a006d696e6563726166743a666163696e675f646972656374696f6e05006e6f727468010b00706f77657265645f626974010003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:observer",
+      "states": {
+        "minecraft:facing_direction": "south",
+        "powered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6512006d696e6563726166743a6f627365727665720a0600737461746573081a006d696e6563726166743a666163696e675f646972656374696f6e0500736f757468010b00706f77657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:observer",
+      "states": {
+        "minecraft:facing_direction": "up",
+        "powered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6512006d696e6563726166743a6f627365727665720a0600737461746573081a006d696e6563726166743a666163696e675f646972656374696f6e02007570010b00706f77657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:observer",
+      "states": {
+        "minecraft:facing_direction": "west",
+        "powered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6512006d696e6563726166743a6f627365727665720a0600737461746573081a006d696e6563726166743a666163696e675f646972656374696f6e040077657374010b00706f77657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:packed_ice",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6514006d696e6563726166743a7061636b65645f6963650a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:piston",
+      "states": {
+        "facing_direction": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6510006d696e6563726166743a706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:piston",
+      "states": {
+        "facing_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6510006d696e6563726166743a706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:piston",
+      "states": {
+        "facing_direction": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6510006d696e6563726166743a706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e020000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:piston",
+      "states": {
+        "facing_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6510006d696e6563726166743a706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:piston",
+      "states": {
+        "facing_direction": 4
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6510006d696e6563726166743a706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e040000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:piston",
+      "states": {
+        "facing_direction": 5
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6510006d696e6563726166743a706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e050000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:piston_arm_collision",
+      "states": {
+        "facing_direction": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651e006d696e6563726166743a706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:piston_arm_collision",
+      "states": {
+        "facing_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651e006d696e6563726166743a706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:piston_arm_collision",
+      "states": {
+        "facing_direction": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651e006d696e6563726166743a706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e020000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:piston_arm_collision",
+      "states": {
+        "facing_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651e006d696e6563726166743a706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:piston_arm_collision",
+      "states": {
+        "facing_direction": 4
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651e006d696e6563726166743a706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e040000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:piston_arm_collision",
+      "states": {
+        "facing_direction": 5
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651e006d696e6563726166743a706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e050000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:powered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "east",
+        "repeater_delay": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651a006d696e6563726166743a706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040065617374030e0072657065617465725f64656c6179000000000003070076657273696f6e213c150100",
+      "sources": {
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:powered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "south",
+        "repeater_delay": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651a006d696e6563726166743a706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e0500736f757468030e0072657065617465725f64656c6179000000000003070076657273696f6e213c150100",
+      "sources": {
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:powered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "south",
+        "repeater_delay": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651a006d696e6563726166743a706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e0500736f757468030e0072657065617465725f64656c6179010000000003070076657273696f6e213c150100",
+      "sources": {
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:powered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "south",
+        "repeater_delay": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651a006d696e6563726166743a706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e0500736f757468030e0072657065617465725f64656c6179020000000003070076657273696f6e213c150100",
+      "sources": {
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:pumpkin",
+      "states": {
+        "minecraft:cardinal_direction": "north"
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6511006d696e6563726166743a70756d706b696e0a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e05006e6f7274680003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:quartz_block",
+      "states": {
+        "pillar_axis": "y"
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6516006d696e6563726166743a71756172747a5f626c6f636b0a0600737461746573080b0070696c6c61725f617869730100790003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 3
+      }
+    },
+    {
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650e006d696e6563726166743a7261696c0a0600737461746573030e007261696c5f646972656374696f6e000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650e006d696e6563726166743a7261696c0a0600737461746573030e007261696c5f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650e006d696e6563726166743a7261696c0a0600737461746573030e007261696c5f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 6
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650e006d696e6563726166743a7261696c0a0600737461746573030e007261696c5f646972656374696f6e060000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 7
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650e006d696e6563726166743a7261696c0a0600737461746573030e007261696c5f646972656374696f6e070000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 8
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650e006d696e6563726166743a7261696c0a0600737461746573030e007261696c5f646972656374696f6e080000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:rail",
+      "states": {
+        "rail_direction": 9
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650e006d696e6563726166743a7261696c0a0600737461746573030e007261696c5f646972656374696f6e090000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_block",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6518006d696e6563726166743a72656473746f6e655f626c6f636b0a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 5,
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_lamp",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f6c616d700a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_torch",
+      "states": {
+        "torch_facing_direction": "top"
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6518006d696e6563726166743a72656473746f6e655f746f7263680a0600737461746573081600746f7263685f666163696e675f646972656374696f6e0300746f700003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 3,
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_torch",
+      "states": {
+        "torch_facing_direction": "west"
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6518006d696e6563726166743a72656473746f6e655f746f7263680a0600737461746573081600746f7263685f666163696e675f646972656374696f6e0400776573740003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2,
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 10
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c0a0000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 11
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c0b0000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 12
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c0c0000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 13
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c0d0000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 14
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c0e0000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1,
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 15
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c0f0000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1,
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c020000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 4
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c040000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 5
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c050000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 6
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c060000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 7
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c070000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 8
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c080000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:redstone_wire",
+      "states": {
+        "redstone_signal": 9
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a72656473746f6e655f776972650a0600737461746573030f0072656473746f6e655f7369676e616c090000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:sea_lantern",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6515006d696e6563726166743a7365615f6c616e7465726e0a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:snow_layer",
+      "states": {
+        "covered_bit": 0,
+        "height": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6514006d696e6563726166743a736e6f775f6c617965720a0600737461746573010b00636f76657265645f62697400030600686569676874000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 311,
+        "repeater_test": 233
+      }
+    },
+    {
+      "name": "minecraft:snow_layer",
+      "states": {
+        "covered_bit": 0,
+        "height": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6514006d696e6563726166743a736e6f775f6c617965720a0600737461746573010b00636f76657265645f62697400030600686569676874010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 285,
+        "repeater_test": 219
+      }
+    },
+    {
+      "name": "minecraft:soul_sand",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a736f756c5f73616e640a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston",
+      "states": {
+        "facing_direction": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a737469636b795f706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston",
+      "states": {
+        "facing_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a737469636b795f706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston",
+      "states": {
+        "facing_direction": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a737469636b795f706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e020000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston",
+      "states": {
+        "facing_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a737469636b795f706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston",
+      "states": {
+        "facing_direction": 4
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a737469636b795f706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e040000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston",
+      "states": {
+        "facing_direction": 5
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a737469636b795f706973746f6e0a0600737461746573031000666163696e675f646972656374696f6e050000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston_arm_collision",
+      "states": {
+        "facing_direction": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6525006d696e6563726166743a737469636b795f706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston_arm_collision",
+      "states": {
+        "facing_direction": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6525006d696e6563726166743a737469636b795f706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston_arm_collision",
+      "states": {
+        "facing_direction": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6525006d696e6563726166743a737469636b795f706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e020000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston_arm_collision",
+      "states": {
+        "facing_direction": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6525006d696e6563726166743a737469636b795f706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston_arm_collision",
+      "states": {
+        "facing_direction": 4
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6525006d696e6563726166743a737469636b795f706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e040000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:sticky_piston_arm_collision",
+      "states": {
+        "facing_direction": 5
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6525006d696e6563726166743a737469636b795f706973746f6e5f61726d5f636f6c6c6973696f6e0a0600737461746573031000666163696e675f646972656374696f6e050000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:stone",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d650f006d696e6563726166743a73746f6e650a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1244,
+        "repeater_test": 933
+      }
+    },
+    {
+      "name": "minecraft:stone_bricks",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6516006d696e6563726166743a73746f6e655f627269636b730a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:trip_wire",
+      "states": {
+        "attached_bit": 1,
+        "disarmed_bit": 0,
+        "minecraft:connection_east": 0,
+        "minecraft:connection_north": 1,
+        "minecraft:connection_south": 1,
+        "minecraft:connection_west": 0,
+        "powered_bit": 0,
+        "suspended_bit": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6513006d696e6563726166743a747269705f776972650a0600737461746573010c0061747461636865645f62697401010c0064697361726d65645f626974000119006d696e6563726166743a636f6e6e656374696f6e5f6561737400011a006d696e6563726166743a636f6e6e656374696f6e5f6e6f72746801011a006d696e6563726166743a636f6e6e656374696f6e5f736f757468010119006d696e6563726166743a636f6e6e656374696f6e5f7765737400010b00706f77657265645f62697400010d0073757370656e6465645f626974010003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:tripwire_hook",
+      "states": {
+        "attached_bit": 0,
+        "direction": 3,
+        "powered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a74726970776972655f686f6f6b0a0600737461746573010c0061747461636865645f62697400030900646972656374696f6e03000000010b00706f77657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:tripwire_hook",
+      "states": {
+        "attached_bit": 1,
+        "direction": 0,
+        "powered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a74726970776972655f686f6f6b0a0600737461746573010c0061747461636865645f62697401030900646972656374696f6e00000000010b00706f77657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:tripwire_hook",
+      "states": {
+        "attached_bit": 1,
+        "direction": 2,
+        "powered_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6517006d696e6563726166743a74726970776972655f686f6f6b0a0600737461746573010c0061747461636865645f62697401030900646972656374696f6e02000000010b00706f77657265645f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unlit_redstone_torch",
+      "states": {
+        "torch_facing_direction": "top"
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651e006d696e6563726166743a756e6c69745f72656473746f6e655f746f7263680a0600737461746573081600746f7263685f666163696e675f646972656374696f6e0300746f700003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_comparator",
+      "states": {
+        "minecraft:cardinal_direction": "east",
+        "output_lit_bit": 0,
+        "output_subtract_bit": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651e006d696e6563726166743a756e706f77657265645f636f6d70617261746f720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040065617374010e006f75747075745f6c69745f626974000113006f75747075745f73756274726163745f626974000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    },
+    {
+      "name": "minecraft:unpowered_comparator",
+      "states": {
+        "minecraft:cardinal_direction": "east",
+        "output_lit_bit": 0,
+        "output_subtract_bit": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651e006d696e6563726166743a756e706f77657265645f636f6d70617261746f720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040065617374010e006f75747075745f6c69745f626974000113006f75747075745f73756274726163745f626974010003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "east",
+        "repeater_delay": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040065617374030e0072657065617465725f64656c6179000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1,
+        "repeater_test": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "east",
+        "repeater_delay": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040065617374030e0072657065617465725f64656c6179010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "east",
+        "repeater_delay": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040065617374030e0072657065617465725f64656c6179020000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "east",
+        "repeater_delay": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040065617374030e0072657065617465725f64656c6179030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "north",
+        "repeater_delay": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e05006e6f727468030e0072657065617465725f64656c6179000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "north",
+        "repeater_delay": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e05006e6f727468030e0072657065617465725f64656c6179010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "north",
+        "repeater_delay": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e05006e6f727468030e0072657065617465725f64656c6179020000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "north",
+        "repeater_delay": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e05006e6f727468030e0072657065617465725f64656c6179030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "south",
+        "repeater_delay": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e0500736f757468030e0072657065617465725f64656c6179000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "south",
+        "repeater_delay": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e0500736f757468030e0072657065617465725f64656c6179010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "south",
+        "repeater_delay": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e0500736f757468030e0072657065617465725f64656c6179020000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "south",
+        "repeater_delay": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e0500736f757468030e0072657065617465725f64656c6179030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "west",
+        "repeater_delay": 0
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040077657374030e0072657065617465725f64656c6179000000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "west",
+        "repeater_delay": 1
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040077657374030e0072657065617465725f64656c6179010000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "west",
+        "repeater_delay": 2
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040077657374030e0072657065617465725f64656c6179020000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:unpowered_repeater",
+      "states": {
+        "minecraft:cardinal_direction": "west",
+        "repeater_delay": 3
+      },
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d651c006d696e6563726166743a756e706f77657265645f72657065617465720a0600737461746573081c006d696e6563726166743a63617264696e616c5f646972656374696f6e040077657374030e0072657065617465725f64656c6179030000000003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:waxed_copper",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6516006d696e6563726166743a77617865645f636f707065720a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 1
+      }
+    },
+    {
+      "name": "minecraft:yellow_concrete_powder",
+      "states": {},
+      "version": 18168865,
+      "raw_nbt_hex": "0a00000804006e616d6520006d696e6563726166743a79656c6c6f775f636f6e63726574655f706f776465720a06007374617465730003070076657273696f6e213c150100",
+      "sources": {
+        "template_original": 2
+      }
+    }
+  ]
+}

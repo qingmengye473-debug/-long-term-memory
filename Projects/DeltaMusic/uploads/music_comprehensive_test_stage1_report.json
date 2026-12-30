@@ -1,0 +1,138 @@
+{
+  "source": "/data/data/com.termux/files/home/DeltaMusic/work/template_64_chunk_records.bin",
+  "output": "/data/data/com.termux/files/home/DeltaMusic/work/music_comprehensive_test_stage1_records.bin",
+  "original_records": 3936,
+  "output_records": 3942,
+  "edited_subchunks": 12,
+  "new_music_entities": 18,
+  "verified_music_entities": 18,
+  "positions": [
+    {
+      "x": 132,
+      "y": 0,
+      "z": 0,
+      "support": "light_blue_wool",
+      "instrument": "Guitar"
+    },
+    {
+      "x": 137,
+      "y": 0,
+      "z": 0,
+      "support": "cherry_planks",
+      "instrument": "Bass"
+    },
+    {
+      "x": 142,
+      "y": 0,
+      "z": 0,
+      "support": "dirt",
+      "instrument": "Harp"
+    },
+    {
+      "x": 147,
+      "y": 0,
+      "z": 0,
+      "support": "stone_bricks",
+      "instrument": "Bass drum"
+    },
+    {
+      "x": 152,
+      "y": 0,
+      "z": 0,
+      "support": "yellow_concrete_powder",
+      "instrument": "Snare"
+    },
+    {
+      "x": 157,
+      "y": 0,
+      "z": 0,
+      "support": "sea_lantern",
+      "instrument": "Hi-hat"
+    },
+    {
+      "x": 162,
+      "y": 0,
+      "z": 0,
+      "support": "soul_sand",
+      "instrument": "Cow bell"
+    },
+    {
+      "x": 167,
+      "y": 0,
+      "z": 0,
+      "support": "pumpkin",
+      "instrument": "Didgeridoo"
+    },
+    {
+      "x": 172,
+      "y": 0,
+      "z": 0,
+      "support": "emerald_block",
+      "instrument": "Bit"
+    },
+    {
+      "x": 177,
+      "y": 0,
+      "z": 0,
+      "support": "iron_block",
+      "instrument": "Iron xylophone"
+    },
+    {
+      "x": 182,
+      "y": 0,
+      "z": 0,
+      "support": "hay_block",
+      "instrument": "Banjo"
+    },
+    {
+      "x": 187,
+      "y": 0,
+      "z": 0,
+      "support": "glowstone",
+      "instrument": "Pling"
+    },
+    {
+      "x": 192,
+      "y": 0,
+      "z": 0,
+      "support": "waxed_copper",
+      "instrument": "Trumpet"
+    },
+    {
+      "x": 197,
+      "y": 0,
+      "z": 0,
+      "support": "clay",
+      "instrument": "Flute"
+    },
+    {
+      "x": 202,
+      "y": 0,
+      "z": 0,
+      "support": "packed_ice",
+      "instrument": "Chime"
+    },
+    {
+      "x": 207,
+      "y": 0,
+      "z": 0,
+      "support": "bone_block",
+      "instrument": "Xylophone"
+    },
+    {
+      "x": 212,
+      "y": 0,
+      "z": 0,
+      "support": "gold_block",
+      "instrument": "Bell"
+    },
+    {
+      "x": 217,
+      "y": 0,
+      "z": 0,
+      "support": "air",
+      "instrument": "Air control"
+    }
+  ],
+  "result": "PASS"
+}

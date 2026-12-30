@@ -7,6 +7,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+# Allow imports from the sibling scripts directory when run from any cwd.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import nbtlib
 from subchunk_encoder import decode_subchunk
 from subchunk_editor import set_block, encode_subchunk, identity
@@ -20,7 +23,7 @@ TIMING_PLAN = ROOT / "work/four_lane_timing_plan_preliminary.json"
 OUTPUT = ROOT / "work/music_combined_comprehensive_test_records.bin"
 REPORT = ROOT / "work/music_combined_comprehensive_test_report.json"
 
-SUPERFLAT_ASSUMPTION = "Minecraft Bedrock 1.26.51 confirmed superflat"
+SUPERFLAT_ASSUMPTION = "Minecraft Bedrock 1.26.51 superflat world, user-confirmed"
 VERSION = 18168865
 
 def fail(message):
@@ -171,7 +174,7 @@ def main():
 
     if layout.get("schema") != "deltamusic_combined_comprehensive_test_layout_v1":
         fail("unexpected layout schema")
-    if layout.get("map_assumption") != "Minecraft Bedrock 1.26.51 superflat world, user-confirmed":
+    if layout.get("map_assumption") != SUPERFLAT_ASSUMPTION:
         fail("superflat assumption missing or changed")
     if len(layout["modules"]["pitch_0_24"]["tests"]) != 25:
         fail("pitch module must contain exactly 25 tests")

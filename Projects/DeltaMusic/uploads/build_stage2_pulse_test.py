@@ -284,7 +284,8 @@ if verified_entities != 2:
 
 # All records outside the intended Subchunk and Block Entity keys must be unchanged.
 allowed_changed = set(edited)
-allowed_changed.update(be_values)
+target_be_key = struct.pack("<iiB", note_positions[0][0] // 16, Z // 16, 0x31)
+allowed_changed.add(target_be_key)
 for key, value in original.items():
     if key not in allowed_changed and records.get(key) != value:
         raise ValueError("Unexpected modification to original record: " + key.hex())

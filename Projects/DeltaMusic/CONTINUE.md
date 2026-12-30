@@ -137,3 +137,28 @@ Keep all tests in one straight X-axis corridor with generous spacing, clear labe
 **Preservation:** do not modify `work/template_64_chunk_test`, `work/music_comprehensive_test`, the original sample DB, or any previous test artifacts. Use a fresh staging directory and new output filename for the integrated follow-up map. Do not run legacy builders unchanged. Build and audit records in memory before writing a new LevelDB. Distinguish structural checks, successful packaging, and actual in-game behavior.
 
 The new Stage 1 report and full build details are recorded in `COMPREHENSIVE_TEST_MAP_STAGE1_VERIFIED_2026-12-30.md`.
+
+
+## 2026-12-30 — Stage 1 builder and 64-chunk extension source reviewed
+
+SOURCE REVIEWED FROM USER-PASTED TERMUX OUTPUT: `scripts/build_comprehensive_stage1.py` and `scripts/build_64_chunk_records.py`.
+
+Stage 1 builder facts:
+- Reads `work/template_64_chunk_records.bin` (3,936 records), plus `output/palette_raw_inventory.json`.
+- Uses `decode_subchunk`, `subchunk_editor.set_block`, and `subchunk_editor.encode_subchunk` for palette-aware block edits.
+- Resolves exact block NBT definitions by name, states, and version 18168865.
+- Locates existing Music Block Entity NBT and patches only x/y/z/note before appending entities to the matching 9-byte Block Entity key.
+- Checks sorted unique record keys and validates all 18 added Music entities before writing the 3,942-record output.
+- It is a Stage-1-specific builder: fixed 18 positions at X=132+5*i, support at Y=-1, note block and controls at Y=0, Z=0. It is not a general corridor or MIDI builder.
+
+64-chunk extension builder facts:
+- Reads the 3,296-record original merged JSONL and cross-checks it byte-for-byte against `work/template_leveldb_records.bin`.
+- Uses template Chunk (11,0), requiring five metadata records and Subchunks sy=-4..0.
+- Creates 64 chunks X=12..43, Z=-1/0, with 10 records per chunk (five Subchunks and five metadata records), total 640 new records.
+- Y=0 Subchunk is rebuilt as a snow-layer surface at local Y=0 with air above; lower four Subchunks and metadata are reused from the template.
+- Preserves all original records byte-for-byte, checks uniqueness/sorted order, and writes via exclusive temp-file creation before rename.
+- This script establishes the 64-chunk world-data extension only; it does not construct redstone circuits, Music entities, or the remaining test modules.
+
+NEXT IMPLEMENTATION RULES: Build the integrated follow-up from the verified Stage 1 records, not from the 64-chunk baseline, so the 18 verified timbre structures remain present. Extend the record set with fresh chunks along +X as required; never overwrite existing records. Reuse Stage 1's exact block-definition lookup, palette-aware Subchunk edit, Music entity patching, and strict output validation patterns. Preserve all non-target records byte-for-byte. The integrated builder must separately validate every test module, all Music entity coordinates/notes, trigger repeater orientation/output relationship, and complete MIDI trigger count/timing before writing a fresh records binary and new world DB.
+
+The user has now supplied the complete source of both builders in this session. Do not ask them to paste these two scripts again. Before writing the integrated builder, inspect the actual current `subchunk_editor.py`, the palette inventory definitions relevant to all planned blocks, the actual MIDI trigger schedule data and existing redstone-layout evidence. No unseen circuit topology or block-state encoding should be assumed.

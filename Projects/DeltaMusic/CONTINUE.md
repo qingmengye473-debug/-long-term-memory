@@ -162,3 +162,19 @@ Stage 1 builder facts:
 NEXT IMPLEMENTATION RULES: Build the integrated follow-up from the verified Stage 1 records, not from the 64-chunk baseline, so the 18 verified timbre structures remain present. Extend the record set with fresh chunks along +X as required; never overwrite existing records. Reuse Stage 1's exact block-definition lookup, palette-aware Subchunk edit, Music entity patching, and strict output validation patterns. Preserve all non-target records byte-for-byte. The integrated builder must separately validate every test module, all Music entity coordinates/notes, trigger repeater orientation/output relationship, and complete MIDI trigger count/timing before writing a fresh records binary and new world DB.
 
 The user has now supplied the complete source of both builders in this session. Do not ask them to paste these two scripts again. Before writing the integrated builder, inspect the actual current `subchunk_editor.py`, the palette inventory definitions relevant to all planned blocks, the actual MIDI trigger schedule data and existing redstone-layout evidence. No unseen circuit topology or block-state encoding should be assumed.
+
+
+## 2026-12-30 — Subchunk editor source reviewed
+
+**SOURCE REVIEWED FROM USER-PASTED TERMUX OUTPUT:** `scripts/subchunk_editor.py`.
+
+Verified implementation details:
+- Palette identity compares block name, recursively normalized NBT states, and version.
+- `find_or_insert` keeps palette entries and raw NBT entries aligned and deduplicates exact identities.
+- `set_block` validates the 0..4095 block index and updates the decoded layer's palette index.
+- Palette reordering remaps all indices and keeps raw entries aligned.
+- Encoder chooses a sufficient bit width, packs 4096 indices into little-endian 32-bit words, and serializes the original/raw palette NBT entries.
+- `encode_layer` explicitly rejects `palette_type != 0` (Runtime Palette unsupported); integrated builder must preflight every target Subchunk and stop before writing if any target layer is unsupported.
+- `encode_subchunk` preserves the 3-byte prefix and verifies layer count consistency.
+
+No edits to this editor were made. Its reviewed source is suitable for the planned palette-aware modifications subject to the Runtime Palette preflight and round-trip validation. Next inspect only the actual MIDI schedule and existing redstone-layout evidence needed to determine timing, pitches, and repeater/wire topology; do not ask for already-reviewed builder/editor sources again.

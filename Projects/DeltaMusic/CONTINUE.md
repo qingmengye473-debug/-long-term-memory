@@ -199,3 +199,14 @@ User supplied the complete source of six legacy note-test scripts:
 - None of these scripts is suitable as the Stage 2 builder. Reuse only the reviewed current Stage 1 builder/editor logic and current palette inventory/schedule. Keep all legacy outputs and validated artifacts untouched.
 
 The user has supplied the last requested note-script source batch. Do not request these sources again or ask them to rerun old note tests. Proceed with a new independent Stage 2 design/build script based on verified Stage 1 records. Before writing world records, explicitly solve and validate the pure-redstone timing/pulse distribution topology for 565 steps at 2 game ticks per step; the existing lever/repeater test proves only manual sustained triggering, not an automatic sequencer. Keep one integrated world, preserve the 18 Stage 1 timbre modules, and keep code/DB/package/in-game verification claims separate.
+
+
+## 2026-12-30 — Straight-line railway layout confirmed
+
+The user explicitly chose a **single straight X-axis layout** rather than a folded/serpentine timing chain. The user will build the railway independently; do not include railway construction in the world builder or spend time designing its blocks. Keep the redstone/test corridor straight, with consistent height and orientation, and generous spacing. Do not fold the delay line to save space.
+
+The verified Stage 1 timbre modules at X=132..217 remain preserved. Any Stage 2 output must extend from the verified Stage 1 records into fresh chunks/files, without overwriting prior artifacts.
+
+**Important design gate:** a straight 565-step repeater chain is still only a proposed topology, not a verified circuit. Do not claim it works merely because palette entries exist. Before generating the full MIDI circuit, solve and validate how each timing step both advances the next repeater and triggers up to four note lanes without introducing variable delay, side-locking adjacent repeaters, or crosstalk. Every note block must be powered from a repeater output path. Keep the 565 steps at 2 game ticks each, all 328 triggers, 248 onset steps, no event merging, and the original 56.8879-second duration.
+
+Do not repeat the already-passed 18/18 timbre test, 64-chunk extension, Subchunk encoder roundtrip, or Stage 1 DB writer checks. Next work is a precise straight-line timing/output topology design and a minimal new in-map validation module; only after that topology is proven should the Stage 2 integrated builder generate the full corridor. The user prefers few Termux checks and wants only necessary requests for new evidence.

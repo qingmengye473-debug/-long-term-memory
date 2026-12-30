@@ -304,3 +304,33 @@ The user's railway is external to the redstone builder; the user will construct 
 - Four-lane path cell totals using the current alternation (82 note events + repeaters + one unlit lamp per gap between repeaters): lane 1 = 335, lane 2 = 333, lane 3 = 341, lane 4 = 341 cells. This is geometry arithmetic, not proof of signal propagation.
 - Do not build/package yet. Next design tasks: inspect available chunk topology and safe empty regions, define startup fan-out/turn geometry, map the 328 event coordinates and lamp relay coordinates, and write a fresh builder with strict no-overwrite checks. Final tests remain consolidated into one world/import/session.
 
+
+
+## 2026-12-30 — Four-lane spatial coordinate candidate created
+
+The user confirmed the working map is **superflat** and asked that this assumption be checked at the start of every future map-space analysis/build. Do not repeatedly ask the user to prove it; use it as the project baseline unless the map changes.
+
+User-run read-only inspection of Stage 1 records confirmed four candidate rows:
+- Z=-15, -11, -7, -3.
+- For X=250..703, Y=1..4 contain zero non-air blocks on all four rows.
+- At Y=-1 the inspected rows are grass substrate throughout this range; prior exceptions at the full scan range were only near X=2..22.
+- At Y=0, the target range X=250..703 has no reported old structures; the previously observed exceptions are in the old sample/test area near X=0..190. Surface is mainly snow layer/air.
+- The four rows are therefore suitable spatial candidates without disturbing the old Stage 1 tests.
+
+Created `uploads/four_lane_spatial_layout_candidate.json` (commit 4235ad97cca3681dae255044bb876f533a56655a). It is a coordinate plan only, not a builder and not an in-game-verified circuit:
+- All lanes begin with their first event note block at X=600 and progress toward -X.
+- Lane rows: L1 Z=-15, L2 Z=-11, L3 Z=-7, L4 Z=-3.
+- Event note blocks at Y=0, schedule-defined support blocks at Y=-1.
+- Non-event relay nodes are `minecraft:redstone_lamp`, initially unlit; no quartz relay nodes in the signal path.
+- Repeater facing candidate: east, output toward -X, based on the user's Stage 2 in-game pulse direction.
+- Repeater delay state mapping: state = redstone_ticks - 1.
+- Exact footprints:
+  - L1 X=266..600: 82 event notes, 167 repeaters, 86 unlit lamp relays, 335 occupied positions.
+  - L2 X=268..600: 82 event notes, 166 repeaters, 85 lamp relays, 333 positions.
+  - L3 X=260..600: 82 event notes, 170 repeaters, 89 lamp relays, 341 positions.
+  - L4 X=260..600: 82 event notes, 170 repeaters, 89 lamp relays, 341 positions.
+- Total: 328 event notes, 673 repeaters, 349 lamp relays, 1,350 lane positions. Repeater-delay distribution remains 1 tick ×4, 2 ×56, 3 ×322, 4 ×291.
+- Candidate start-input repeaters at X=601 are not included in lane counts. Proposed delays [1,1,1,3] ticks would preserve lane first-step offsets [0,0,0,2] only if all four receive the same source pulse simultaneously.
+- **Unresolved and must not be presented as verified:** single-pulse source, fan-out to four lane inputs, pulse width/propagation, first-event calibration, and full-length cumulative timing. The start-input repeater/fan-out topology is deliberately marked unverified in the JSON.
+- Do not build the 565-step spine hypothesis. The current coordinate candidate follows the verified 4-lane event-gap timing plan; test its pulse behavior and branch/fan-out in the same combined map before claiming MIDI playback works.
+- Preserve all Stage 1 verified tests and all old artifacts. The user's railway remains external and is not part of the builder.

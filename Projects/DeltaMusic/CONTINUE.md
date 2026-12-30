@@ -187,3 +187,15 @@ No edits to this editor were made. Its reviewed source is suitable for the plann
 **MIDI schedule sample rechecked from user-run Termux output:** `output/redstone_trigger_schedule_instruments.json` has top-level `triggers`; trigger_count=328. Sample records expose `step`, `game_tick`, `instrument`, `support_block`, `note_block_value`, `pitch`, `tracks`, `source_events`, and `sources`. Multiple distinct triggers may share one step (the first step=0 contains three different notes); do not merge them.
 
 **Next source-audit gate before integrated builder:** inspect the actual current source of `inspect_template_note_support.py`, `inspect_template_note_details.py`, `probe_note_indices.py`, `patch_note_test.py`, `verify_note_test.py`, and `prepare_note_test.py`. Do not execute legacy builders. Then design/build the new Stage 2 map from the verified Stage 1 records, preserving its 18 timbre modules and all previous artifacts. The user prefers the fewest necessary Termux checks; ask for these source contents in a compact, staged way and do not repeat already-passed tests.
+
+
+## 2026-12-30 — legacy note-test scripts reviewed
+
+User supplied the complete source of six legacy note-test scripts:
+- `inspect_template_note_support.py` and `inspect_template_note_details.py` are read-only decoders/inspectors for the original merged sample records; their coordinate decoding corroborates the known X/Y/Z index mapping and Music NBT lookup. The latter writes a derived JSONL report.
+- `probe_note_indices.py` reads legacy `output/world_records.jsonl`, not the current Stage 1 baseline or current merged original-template dataset.
+- `patch_note_test.py` and `verify_note_test.py` operate on legacy `world_records.jsonl` / `world_records_note_test.jsonl` Block Entity records and a fixed six-coordinate test. They do not edit Subchunks or build a general pitch test.
+- **DO NOT RUN `prepare_note_test.py`**: it uses destructive `shutil.rmtree` on fixed `work/compat_note_test` and its `db` path before copying the old `work/template`; it is a legacy test-prep script and unsafe/irrelevant for Stage 2.
+- None of these scripts is suitable as the Stage 2 builder. Reuse only the reviewed current Stage 1 builder/editor logic and current palette inventory/schedule. Keep all legacy outputs and validated artifacts untouched.
+
+The user has supplied the last requested note-script source batch. Do not request these sources again or ask them to rerun old note tests. Proceed with a new independent Stage 2 design/build script based on verified Stage 1 records. Before writing world records, explicitly solve and validate the pure-redstone timing/pulse distribution topology for 565 steps at 2 game ticks per step; the existing lever/repeater test proves only manual sustained triggering, not an automatic sequencer. Keep one integrated world, preserve the 18 Stage 1 timbre modules, and keep code/DB/package/in-game verification claims separate.

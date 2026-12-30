@@ -178,3 +178,12 @@ Verified implementation details:
 - `encode_subchunk` preserves the 3-byte prefix and verifies layer count consistency.
 
 No edits to this editor were made. Its reviewed source is suitable for the planned palette-aware modifications subject to the Runtime Palette preflight and round-trip validation. Next inspect only the actual MIDI schedule and existing redstone-layout evidence needed to determine timing, pitches, and repeater/wire topology; do not ask for already-reviewed builder/editor sources again.
+
+
+## 2026-12-30 — repeater trigger confirmed in game; MIDI schedule sample rechecked
+
+**VERIFIED BY USER IN GAME:** The existing repeater test circuit was manually triggered and the note blocks sounded correctly. The circuit uses lever -> redstone wire -> unpowered repeater (state `minecraft:cardinal_direction=east`, `repeater_delay=0`) -> note block. The Stage 1 builder uses the same east-facing repeater state at X+1, wire at X+2, and lever at X+3 relative to the note block at X. This confirms basic sustained-power triggering through the repeater output in Bedrock 26.51. It does not establish short-pulse reliability, rapid retrigger behavior, concurrency, isolation, or complete MIDI playback.
+
+**MIDI schedule sample rechecked from user-run Termux output:** `output/redstone_trigger_schedule_instruments.json` has top-level `triggers`; trigger_count=328. Sample records expose `step`, `game_tick`, `instrument`, `support_block`, `note_block_value`, `pitch`, `tracks`, `source_events`, and `sources`. Multiple distinct triggers may share one step (the first step=0 contains three different notes); do not merge them.
+
+**Next source-audit gate before integrated builder:** inspect the actual current source of `inspect_template_note_support.py`, `inspect_template_note_details.py`, `probe_note_indices.py`, `patch_note_test.py`, `verify_note_test.py`, and `prepare_note_test.py`. Do not execute legacy builders. Then design/build the new Stage 2 map from the verified Stage 1 records, preserving its 18 timbre modules and all previous artifacts. The user prefers the fewest necessary Termux checks; ask for these source contents in a compact, staged way and do not repeat already-passed tests.

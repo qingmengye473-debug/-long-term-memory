@@ -371,3 +371,19 @@ The prior long fan-out candidate (observer X=611, trunk X=610, 10–14 dust step
 - User inspected the central trunk, observer and trigger terrain and confirmed all inspected cells have no unexpected blocks or missing Subchunks. Branch endpoint X=602 lies within the previously cleared lane strips.
 
 Status remains geometry candidate only. Still unverified: observer pulse transfer into dust, seven-step branch pulse survival, actual branch update/arrival skew, all four start repeaters firing exactly once, lane-4 two-step offset, and full-length cumulative timing. The shortened fan-out is to be tested only inside the single consolidated comprehensive map; do not make a separate test world or claim it works before in-game validation.
+
+
+## 2026-12-30 — Consolidated comprehensive-map layout manifest derived
+
+Created `uploads/combined_comprehensive_test_layout_v1.json` (commit 6dd8b5dc429f47d0477e1ff4b610717a9dcacaa0). This is a deterministic coordinate manifest, not a builder or game verification.
+
+The manifest derives all four lane event coordinates directly from the existing 4-lane timing plan and confirms each segment delay sum equals its schedule delta. It independently reconstructs:
+- 328 event note blocks (82 per lane), 673 repeaters, 349 unlit redstone-lamp relays, 1,350 lane cells.
+- Lane endpoints: L1 X=600..266 at Z=-15; L2 X=600..268 at Z=-11; L3 X=600..260 at Z=-7; L4 X=600..260 at Z=-3.
+- Repeater delay state = redstone ticks - 1; all lanes face east/output -X.
+- Pitch test: 25 independent harp note blocks, note values 0..24, at X=230+5*i, Z=0; each uses the already-tested Stage1 pattern of note block, east-facing repeater, redstone wire, and lever at 5-block spacing.
+- Pulse/retrigger test: observer (246,0,4), stone trigger (247,0,4), repeaters X=245,243,241,239, note blocks X=244 and 240, unlit lamp relays X=242 and 238; dirt supports X=238..247 at Y=-1. This reuses the known Stage2 test topology but replaces quartz relays with unlit lamps.
+- Shortened four-lane fan-out uses the inspected positions already recorded in the spatial candidate: observer (604,0,-9), trigger (605,0,-9), trunk X=603, branches X=602, lane input repeaters X=601.
+- Existing Stage1 18-instrument sample area X=132..217,Z=0 is retained unchanged and is not to be rebuilt/retested.
+
+A coordinate collision check across the new pitch, pulse, fan-out and four-lane structures passed (unique occupied Y=0/Y=-1 coordinates). The manifest status is layout-derived/count-verified only. The builder still needs strict target-footprint, Subchunk-key, palette-definition, Music Block Entity, source-record preservation and output round-trip checks. Do not call this built or in-game verified. Remaining in-game validation includes pulse/retrigger, fan-out, concurrency/isolation, all 328 playback events and cumulative timing.

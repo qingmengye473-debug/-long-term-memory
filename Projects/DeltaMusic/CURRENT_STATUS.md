@@ -312,3 +312,12 @@ Generate a Minecraft Bedrock 26.51 world/map that plays MIDI music through a pur
 ## 2026-12-29 — Latest session: source/data inspection checkpoint
 
 See `INTEGRATION_PREPARATION_2026-12-29.md` for the full record. User supplied actual source/output confirming: (1) `subchunk_encoder.encode_subchunk` is raw no-op reassembly, while edits must use `subchunk_editor.encode_subchunk`; (2) Music entity test preserves 7 original records and adds 8 Music entities only for the original 8 chunks, so it is not a full-corridor builder; (3) mixed-block test covers only four positions in one real Subchunk; (4) MIDI schedule has 328 triggers, 0 merges, and uses root field `triggers`; (5) palette inventory contains 143 definitions / 49 names, and the 20 inspected target blocks each have one exact state/version match. No files or maps were modified in the user's Termux session during these inspections. Comprehensive test map and redstone pulse/retrigger/concurrency/isolation behavior remain unbuilt/unverified. Next action: inspect the 158-record `output/template_components_v2.jsonl` output (still pending user execution).
+
+
+## Adaptive MIDI engine update — 2026-12-30
+
+- First full-fidelity analyzer is committed and passed the user's Termux run. See `ADAPTIVE_ENGINE_SOURCE_AUDIT_2026-12-30.md`.
+- Second read-only capability/lane planner is committed at `scripts/midi_capability_planner.py` (blob `058a7006332eccef4d310284777af7519befa50d`); user-side execution pending.
+- For the active 2,589-note MIDI, catalogued pitched note-block instruments cover 2,584 notes exactly across MIDI 30..102; five notes (25×2, 27×1, 29×2) are below the catalogued range. Harp-only range covers 1,485 notes.
+- 0.1-second grid has maximum six events per step; a balanced six-lane mathematical allocation is possible with 431/432 events per lane and at least one step between events on each lane.
+- Six-lane physical fanout, long-chain timing accuracy, pitch/timbre policy, and handling of the five low notes remain unverified. Do not generate the final schedule/world yet.

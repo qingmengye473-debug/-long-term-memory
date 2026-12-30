@@ -254,3 +254,19 @@ The user's railway is external to the redstone builder; the user will construct 
 - Candidate isolated test corridor is at Z=4, X=238..247, Y=0, with dirt supports at Y=-1. Proposed chain from east to west: observer (246,0,4; facing east), user-breakable stone trigger (247,0,4), repeater at X=245, note block at 244, repeater at 243, quartz at 242, repeater at 241, note block at 240, repeater at 239, quartz at 238. All repeaters use the already tested east state / delay 0. The two note blocks have cloned Music entities at note=0.
 - This is a **candidate physical test only**, not a selected final topology. It tests whether a block-change-triggered observer pulse can enter the user's repeater -> note/quartz -> repeater chain and survive four minimum-delay repeater stages. The observer orientation/output relationship, pulse propagation, node relay behavior, and note sounds remain unverified in-game. It does not test 565-step cumulative timing or four-lane fan-out.
 - Next: user pulls the new builder into `~/DeltaMusic/scripts/`, runs it once, and shares the complete output/report. Then write the generated records to a brand-new LevelDB, package a separate copy of the Stage 1 world, and let the user test by breaking the stone trigger block at (247,0,4). Do not modify Stage 1 records, DB, package, 64-chunk template, or original sample. Do not repeat the 18/18 timbre test.
+
+## 2026-12-30 — Stage 2 pulse-test LevelDB written and backup verified
+
+**VERIFIED FROM USER-RUN TERMUX OUTPUT:**
+- Stage 2 records binary: `work/music_stage2_pulse_test_records.bin`, 3,943 records; its builder previously passed with 4 edited Subchunks, 20 target blocks verified, and 2/2 Music entities verified.
+- New Stage 2 database: `work/music_stage2_pulse_test/db`.
+- Generic writer output: input records 3,943; input validation PASS; written records 3,943; exact Key/Value comparisons after reopen 3,943; final `PASS`.
+- Independent Stage 2 world directory: `work/music_stage2_pulse_test`, cloned from the verified Stage 1 world framework before replacing only the cloned DB.
+- Stage 1 DB backup: `work/music_stage2_stage1_db_backup`.
+- User ran `diff -qr work/music_comprehensive_test_stage1/db work/music_stage2_stage1_db_backup`; it produced no differences and exit code 0. Thus the copied backup is byte-for-byte identical to Stage 1 DB.
+- Stage 1 source DB and Stage 1 package remain preserved.
+- Stage 2 DB directory is about 1.5 MB and contains the new LevelDB files. World metadata files (`level.dat`, `level.dat_old`, `levelname.txt`, pack manifests, and icon) are present.
+
+**SCOPE:** This confirms records build, LevelDB write/readback, and backup integrity only. It does NOT prove package integrity or in-game pulse propagation.
+
+**Immediate next step:** package the Stage 2 directory as a new independent file `work/output/DeltaMusic_Stage2_Pulse_Test.mcworld`, preserving the same archive-root layout as the verified Stage 1 package. Verify ZIP integrity and archive contents, then have the user import it into Bedrock 26.51 and test by breaking the stone trigger block at (247,0,4). Do not overwrite Stage 1 or claim pulse success before in-game observation.

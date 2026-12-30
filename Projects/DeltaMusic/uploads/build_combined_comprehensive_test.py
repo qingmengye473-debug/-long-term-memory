@@ -298,7 +298,7 @@ def main():
     for lane in playback["lanes"]:
         for event in lane["events"]:
             support = event["support_block"]
-            if support not in blocks:
+            if "support:" + support not in blocks:
                 fail("missing support palette block: " + support)
             plan(event["x"], -1, event["z"], blocks["support:" + support],
                  "minecraft:grass_block", "lane_support")
@@ -475,8 +475,8 @@ def main():
         sub = decode_subchunk(records[key_subchunk(x, y, z)])
         idx = (x % 16) * 256 + (z % 16) * 16 + (y % 16)
         entry = sub["layers"][0]["palette"][sub["layers"][0]["indices"][idx]]
-        if str(entry["name"]) != str(item["block"]["name"]):
-            fail("serialized target block mismatch at " + str((x,y,z)))
+        if identity(entry) != identity(item["block"]):
+            fail("serialized target block/state mismatch at " + str((x,y,z)))
 
     # Verify exact Music entity coordinate/note set after appending.
     found_new = {}

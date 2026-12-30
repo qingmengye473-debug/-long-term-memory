@@ -190,3 +190,49 @@ Fetched the exact GitHub source files referenced by the user's layout JSON:
 8. Preserve source event IDs and report every quantization, mapping, unsupported feature, or merge; do not silently discard source MIDI data.
 
 This algorithm is a design inference from the old JSON, not yet code-reviewed or game-verified for arbitrary MIDI.
+
+
+## Active MIDI read-only analysis — `愿戴荣光坠入天渊.mid` (2026-12-30)
+
+The original file was read directly from the uploaded source at `/mnt/data/愿戴荣光坠入天渊.mid`; SHA-256 verified as `4a4b0e4aa71a69450f55299e1aedb21bccd2242d6d4a9630d0deb3d5d812abea` (17,764 bytes). No file was modified.
+
+### File/event structure
+- MIDI Type 1; 384 ticks per beat; 2 tracks.
+- Track 0 contains one tempo event (500,000 μs/beat = 120 BPM), one time signature, and end-of-track.
+- Track 1 contains 5,178 `note_on` messages (2,589 positive-velocity note-ons plus 2,589 velocity-zero note-offs) and 344 control-change messages.
+- All musical/controller events are on MIDI channel 0.
+- 2,589 note-on events were paired with note-offs; unmatched note-ons=0; unmatched note-offs=0.
+- No Program Change events exist. The MIDI file does not explicitly identify instrument/timbre.
+- All 344 control changes are CC64 sustain-pedal events: 172 values=127 (pedal down), 172 values=0 (pedal up).
+- Last note-off occurs at 247.5 seconds; last controller event occurs at 257.938802 seconds; full MIDI file length is 257.940104 seconds. Do not truncate the file to the last note-off; pedal/controller tail remains part of the source timeline.
+
+### Musical data
+- 2,589 paired notes.
+- Pitch range 25..99; 57 unique pitches.
+- Velocity range 26..101.
+- Note duration range approximately 0.005208..6.005208 seconds; median duration approximately 0.545573 seconds.
+- Median interval between sorted note-onsets approximately 0.052083 seconds.
+- Maximum simultaneous note-ons at the same exact MIDI tick: 3.
+- Maximum overlapping note intervals: 19.
+- For the old fixed note-block mapping base MIDI 54 / values 0..24 (MIDI pitches 54..78), 1,485 notes are in range and 1,104 are outside (668 below, 436 above). This mapping would cover only about 57.36% of this file; it must not be used as if it preserves the full pitch range.
+
+### Candidate 0.1-second schedule analysis
+Using the legacy rounding rule `step = floor(start_seconds / 0.1 + 0.5)`:
+- 1,352 distinct onset steps.
+- 650 steps contain more than one onset.
+- 702 steps contain exactly one onset.
+- 1,887 notes fall in steps with collisions.
+- Bucket-size histogram: 1 onset=702 steps; 2=300; 3=185; 4=105; 5=48; 6=12.
+- Maximum scheduled onsets in one 0.1-second step: 6. This is a lower bound of 6 independent event lanes if every event at the same scheduled step must play separately and each lane carries only one event per step.
+- No same-pitch duplicates occur within a single quantized 0.1-second step (zero same-pitch excess under this analysis).
+- Maximum absolute rounding error approximately 0.05 seconds; mean absolute error approximately 0.024846 seconds; 95th percentile approximately 0.046875 seconds.
+- 0.05-second and finer mathematical grids still show a maximum bucket concurrency of 6, but the reviewed repeater-chain design's minimum repeater delay is one redstone tick and assumes 0.1 seconds per step. Do not claim those finer grids are realizable by the current repeater-only topology without a separately tested circuit design.
+
+### Implications for the adaptive engine
+1. The old 4-lane / 328-trigger spatial candidate is not suitable for this MIDI. At a 0.1-second repeater grid, the observed maximum onset bucket is 6, so at least 6 lanes are needed to avoid merging simultaneous scheduled events under a one-event-per-lane-per-step model.
+2. The old inspected terrain candidate only covers four Z rows (-15,-11,-7,-3); any 6-lane-or-more map requires a fresh terrain/Subchunk inspection before assigning additional lane rows.
+3. The old fixed 54..78 note mapping cannot preserve 1,104 of the 2,589 notes. A capability report must flag the full 25..99 pitch range and 57 distinct pitches before any mapping decision.
+4. Since the MIDI has no Program Change, timbre selection cannot be recovered from the file's event data. Do not invent instrument assignments.
+5. CC64 sustain pedal is a material part of the MIDI: 344 pedal events, including the final controller tail. The pure note-block trigger model has no corresponding pedal/note-off semantics; preserve these events in the analysis/provenance and explicitly report them as unsupported by the current redstone note-block model.
+6. Preserve the 257.940104-second full source timeline, not merely the 247.5-second last note-off time.
+7. These are read-only analysis results, not a generated adaptive schedule or an in-game-verified six-lane plan.

@@ -86,3 +86,54 @@ Read `COMPREHENSIVE_TEST_MAP_CHECKPOINT_2026-12-29.md` first. The user has now c
 ## Latest correction — do not optimize for space (2026-12-29)
 
 The 64-Chunk extension is already complete and Bedrock 1.26.51 verified. The independent copy `work/music_comprehensive_test` already exists and passed byte-for-byte `diff -qr` verification. Layout calculations are only to establish exact module footprints and coordinates, not to save space. Use generous spacing; do not compress modules, shorten MIDI timing, or omit tests. If the independent working copy needs more room, extend it further along X. Keep all modules in one straight corridor in one map. Mandatory: every note block is driven by a repeater output. Next action remains read-only inspection of the actual working-copy DB, then spacious layout planning. Do not repeat the already-passed 64-Chunk extension or import tests.
+
+## Latest continuation override — Stage 1 timbre module verified in Bedrock (2026-12-30)
+
+The user successfully built and imported `work/output/DeltaMusic_Comprehensive_Stage1.mcworld` into Minecraft Bedrock 26.51.
+
+**Verified build results from user-run Termux output:**
+- `scripts/build_comprehensive_stage1.py` read the verified 3,936-record 64-chunk baseline.
+- Edited 12 Subchunks and added 18 Music Block Entities.
+- All 18 Music entity coordinates and note=0 values validated.
+- Output record count: 3,942.
+- Generic LevelDB writer wrote 3,942 records and reopened the DB; all 3,942 Key/Value pairs matched byte-for-byte.
+- `DeltaMusic_Comprehensive_Stage1.mcworld` packaged with 13 files; ZIP integrity passed; size 1,612,701 bytes.
+
+**VERIFIED IN GAME BY USER — all 18 timbre positions were heard and confirmed:**
+- X=132 light_blue_wool — Guitar
+- X=137 cherry_planks — Bass
+- X=142 dirt — Harp
+- X=147 stone_bricks — Bass Drum
+- X=152 yellow_concrete_powder — Snare
+- X=157 sea_lantern — Hi-hat
+- X=162 soul_sand — Cow Bell
+- X=167 pumpkin — Didgeridoo
+- X=172 emerald_block — Bit
+- X=177 iron_block — Iron Xylophone
+- X=182 hay_block — Banjo
+- X=187 glowstone — Pling
+- X=192 waxed_copper — Trumpet
+- X=197 clay — Flute
+- X=202 packed_ice — Chime
+- X=207 bone_block — Xylophone (user described the sound as wooden-fish-drum-like)
+- X=212 gold_block — Bell
+- X=217 air comparison — default Harp; user confirmed it sounds the same as dirt-supported Harp.
+
+All 18/18 timbre tests passed in Bedrock 26.51. Do not repeat this module or ask the user to retest it.
+
+**Important scope distinction:** this confirms timbres and that the user could trigger each note block via its lever/repeater/wire setup. It does NOT yet establish short-pulse reliability, fast repeated retrigger, lane isolation, four-note concurrency, long-duration stability, or complete MIDI playback.
+
+**Next task:** continue in the same one-map corridor by extending the already imported Stage 1 world, preserving the 18 verified timbre tests. Plan and build the remaining modules together in one comprehensive map:
+1. Pitch values 0–24.
+2. Short-pulse behavior.
+3. Repeated retrigger.
+4. Four-lane simultaneous concurrency.
+5. Lane isolation / no crosstalk.
+6. Quartz placeholders, continuous foundation, and three-block-high side walls.
+7. Full MIDI playback using all 328 triggers, 248 onset steps, 565 timeline steps, 56.8879 seconds, with four-lane dynamic allocation and no merging or timeline compression.
+
+Keep all tests in one straight X-axis corridor with generous spacing, clear labels, consistent orientation/elevation. Every note block must be driven from a repeater output side; never use dust directly to trigger a note block. Extend the independent Stage 1 world further along X if needed; do not compress the layout to save space.
+
+**Preservation:** do not modify `work/template_64_chunk_test`, `work/music_comprehensive_test`, the original sample DB, or any previous test artifacts. Use a fresh staging directory and new output filename for the integrated follow-up map. Do not run legacy builders unchanged. Build and audit records in memory before writing a new LevelDB. Distinguish structural checks, successful packaging, and actual in-game behavior.
+
+The new Stage 1 report and full build details are recorded in `COMPREHENSIVE_TEST_MAP_STAGE1_VERIFIED_2026-12-30.md`.

@@ -143,3 +143,50 @@ Then design a dynamic layout schema and a compact analyzer prototype. Preserve t
 
 ## Critical limitation
 Do not claim pure vanilla Bedrock redstone note blocks can perfectly reproduce arbitrary MIDI. Explicitly report timing quantization, note-block pitch range, timbre mapping, velocity, sustain pedal, overlaps, and any unrepresentable controller data. Never silently drop, transpose, fold octaves, merge, or quantize source events without recording the transformation and its error. Preserve the original MIDI unchanged.
+
+
+## Additional source-data inspection — spatial candidate and layout lineage (2026-12-30)
+
+Fetched the exact GitHub source files referenced by the user's layout JSON:
+- `uploads/four_lane_spatial_layout_candidate.json`, blob SHA `55d37a339c3b8c7c32774d8abed0a61b4a578774`
+- `uploads/four_lane_timing_plan_preliminary.json`, blob SHA `9a1cd644b991b8282f22eeebc701a2fbebaf41a8`
+- `uploads/redstone_trigger_schedule_instruments.json`, blob SHA `9737d1a25abb3055417069a78137d50100d51b6b`
+- `uploads/combined_comprehensive_test_layout_v1.json`, blob SHA `4efdd659d081b76cc057f928a5aec1d3c62ab3f0`
+
+### Spatial candidate facts
+- schema: `deltamusic_four_lane_spatial_layout_candidate_v1`
+- status: `COORDINATE_PLAN_ONLY_NOT_BUILT_NOT_IN_GAME_VERIFIED`
+- inspected X region 250..703; lane Z rows -15, -11, -7, -3.
+- Placement: first event X=600, progresses toward -X; note Y=0, support Y=-1.
+- Repeaters face east and output toward -X; repeater state mapping is `state = redstone_ticks - 1`.
+- Event node: `minecraft:noteblock`; non-event relay node: initially unlit `minecraft:redstone_lamp`; candidate explicitly says no quartz in signal path.
+- Event note blocks use each event's schedule.support_block directly below.
+- Candidate totals: 328 events, 673 repeaters, 349 intermediate lamps, 1,350 physical positions. Delay histogram: 1 redstone tick=4; 2=56; 3=322; 4=291.
+- Four lanes each contain 82 events. Lane repeater counts: 167, 166, 170, 170. Intermediate lamp counts: 86, 85, 89, 89. Last event X: 266, 268, 260, 260 respectively.
+- Each lane has one candidate start-input repeater at X=601. Its status in the candidate is `UNVERIFIED_START_INJECTION_AND_FANOUT`; lane candidate delays are 1,1,1,3, matching initial lane steps 0,0,0,2 only as a relative offset if all four receive the same source pulse. This specific timing offset should not be called verified merely because the later general four-way fanout test passed.
+- Physical-count identity: 328 event nodes + 673 repeaters + 349 lamps = 1,350 positions.
+- For each inter-event segment with N repeaters, the candidate inserts N-1 relay lamps. Event-to-event X distance is 2N. Total relay count is therefore sum(repeater counts) - total inter-event segments = 673 - (328 - 4) = 349. This is directly consistent with the coordinate examples.
+- Lane 3/4 first event streams and end steps differ from lane 1/2; lane 3/4 last step is 564, lane 1/2 last step is 560.
+
+### Timing-plan / spatial-plan discrepancy
+- The preliminary timing plan describes `intermediate_quartz_nodes` as the non-event intermediate node.
+- The spatial candidate and actual combined layout instead use `intermediate_lamps` / `lamps` with `minecraft:redstone_lamp`.
+- The reviewed combined Builder places `lane["lamps"]` as redstone lamps at Y=0. Thus the spatial/combined layout is the concrete block-placement representation; the timing plan's quartz label is an earlier/abstract description and must not be blindly used by a new builder.
+- The candidate's repeater delay encoding uses values 1..4 redstone ticks and state = delay - 1. The source file says one schedule step corresponds to one redstone tick based on game_ticks_per_step=2; retain this as an assumption that must be validated against the tested pulse/circuit behavior.
+
+### Lineage
+- Local source grep found only the combined Builder as a consumer of the four-lane layout/timing fields; no generator for the spatial candidate or timing-plan JSON was found among the user's `scripts/*.py` files.
+- GitHub code searches for `intermediate_lamp_count`, `four_lane_spatial_layout_candidate`, and `repeater_delays_redstone_ticks` returned no matching source files. Therefore the original layout-generation implementation is not currently identified; do not assume a reusable generator exists.
+- The spatial candidate and timing plan are for the previous 328-trigger / 56.8879-second song, not the current MIDI `愿戴荣光坠入天渊.mid`.
+
+### Dynamic layout algorithm that can be derived from this candidate (design hypothesis, not yet implemented)
+1. Allocate every onset group across distinct lanes so no lane receives two events at the same scheduled step; lane count must be at least the maximum number of simultaneous scheduled onsets. Add further constraints if the physical circuit requires them.
+2. Sort each lane by scheduled step. For each consecutive pair, let `delta_steps` be the positive step difference.
+3. Split `delta_steps` into the minimum number N of repeater delays in [1,4], distributed as evenly as possible, with exact sum = `delta_steps`.
+4. Insert N repeaters and N-1 unlit redstone-lamp relay nodes between the two note blocks.
+5. Map repeater delay d to palette state d-1; keep each event note block's support block directly underneath.
+6. Calculate physical lane length from the actual node sequence, not from event count alone; the previous candidate uses 2N X blocks per inter-event segment.
+7. Generate lane Z coordinates and inspect actual world terrain/available Subchunks before placement; the old four rows cannot be assumed to exist for a larger lane count.
+8. Preserve source event IDs and report every quantization, mapping, unsupported feature, or merge; do not silently discard source MIDI data.
+
+This algorithm is a design inference from the old JSON, not yet code-reviewed or game-verified for arbitrary MIDI.

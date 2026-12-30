@@ -514,6 +514,17 @@ def main():
     if len(check) != len(records): fail("packed record count mismatch")
     if list(check) != sorted(check): fail("packed record ordering mismatch")
 
+    # A full in-memory structural preflight; do not create or modify any files.
+    if "--check-only" in sys.argv[1:]:
+        print("PREFLIGHT PASS (no files written)")
+        print("Edited Subchunks:", len(edited_subs))
+        print("Placed blocks:", len(targets))
+        print("New Music entities:", len(music_targets))
+        print("Preserved existing Music:", original_music_count)
+        print("Preserved non-Music Block Entities:", original_non_music_count)
+        print("Records:", len(original), "->", len(records))
+        return
+
     # No output is written until all structural checks above have passed.
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_bytes(packed)

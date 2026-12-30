@@ -236,3 +236,25 @@ Using the legacy rounding rule `step = floor(start_seconds / 0.1 + 0.5)`:
 5. CC64 sustain pedal is a material part of the MIDI: 344 pedal events, including the final controller tail. The pure note-block trigger model has no corresponding pedal/note-off semantics; preserve these events in the analysis/provenance and explicitly report them as unsupported by the current redstone note-block model.
 6. Preserve the 257.940104-second full source timeline, not merely the 247.5-second last note-off time.
 7. These are read-only analysis results, not a generated adaptive schedule or an in-game-verified six-lane plan.
+
+
+## First adaptive analyzer implementation (2026-12-30)
+
+Added `Projects/DeltaMusic/scripts/midi_analyzer_adaptive.py` (GitHub commit `0f562736b62a63129c282da4deb6acbe7f6eb8e5`). This is an independent, read-only analyzer; it does not edit the MIDI, map pitches, quantize events into a schedule, or generate a world.
+
+Outputs:
+- `source_events.jsonl`: every raw MIDI event, including meta events, with stable event ID `tNN:eNNNNNN`, track/index, original delta ticks, absolute tick, meta flag, original message fields, and absolute seconds.
+- `notes.jsonl`: paired note events with source note-on and note-off event IDs, track/channel/pitch/velocity, start/end ticks and seconds, duration.
+- `analysis_report.json`: tempo map, track/event counts, pairing integrity, pitch/velocity/duration range, Program Changes, controller counts/values, overlap/concurrency, and quantization candidate statistics.
+
+Tested in the model's Python environment against the exact original MIDI SHA-256 `4a4b0e4aa71a69450f55299e1aedb21bccd2242d6d4a9630d0deb3d5d812abea`:
+- `py_compile` passed.
+- Analyzer output: 5,526 raw events (5,522 non-meta); 2,589 paired notes; unmatched note-ons=0; unmatched note-offs=0.
+- Output ledgers: 5,526 raw-event JSONL lines and 2,589 note JSONL lines.
+- MIDI Type 1, 2 tracks, TPB 384, full duration 257.940104 s.
+- Pitch 25..99 / 57 unique; velocity 26..101.
+- Program Changes=0; Control Changes=344, all CC64 (172 pedal-down=127, 172 pedal-up=0).
+- Candidate grids 0.1/0.05/0.025/0.02 s all showed max onset concurrency 6; at 0.1 s, 650 collision steps and mean absolute quantization error 0.024846 s.
+- The script refuses to overwrite an existing output directory and writes only new analysis files.
+
+**Important:** this script has been tested here against the original uploaded MIDI, but has not yet been run by the user in Termux. Its output on the user's device remains pending. Do not claim Termux validation until the user runs it and returns the concise console summary.

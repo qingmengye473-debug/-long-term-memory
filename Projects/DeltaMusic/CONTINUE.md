@@ -352,3 +352,22 @@ Candidate fan-out:
 - Critical risks: pulse transfer from observer into dust, dust propagation/update timing, whether the 14-step outer branches receive the short observer pulse, relative arrival skew, and whether all four start repeaters trigger exactly once. No game verification yet.
 - Do not claim fan-out works until tested. Do not generate the full playback map as final until pulse/fan-out behavior is validated or the user explicitly accepts a one-shot integrated trial in the combined map.
 - The user requires one combined test map and one import; if adding the fan-out test, integrate it into that final comprehensive map rather than producing a separate test world.
+
+
+## 2026-12-30 — Combined-map test-region clearance and shortened fan-out candidate
+
+User-run read-only inspection against `music_comprehensive_test_stage1_records.bin` confirmed all target cells clear in the confirmed superflat world:
+- Pitch test strip: Z=0, X=230..354; Y=-1 grass_block, Y=0 snow_layer, Y=1..4 air; no unexpected or missing cells.
+- Pulse/retrigger strip: Z=4, X=225..255; Y=-1 grass_block, Y=0 snow_layer, Y=1..4 air; no unexpected or missing cells.
+- Startup center: Z=-9, X=602..612; Y=-1 grass_block, Y=0 snow_layer, Y=1..4 air; no unexpected or missing cells.
+- Additional fan-out geometry inspection confirmed X=603, Z=-15..-3, plus observer/trigger positions (604,0,-9) and (605,0,-9), have grass substrate at Y=-1, snow layer at Y=0 and air at Y=1. The four lane rows already had clear inspected footprints through X=250..703, including branch endpoints at X=602.
+
+The prior long fan-out candidate (observer X=611, trunk X=610, 10–14 dust steps) is superseded by a shorter geometry candidate:
+- Observer (604,0,-9), facing east, output toward -X; breakable stone trigger (605,0,-9).
+- Observer output dust at (603,0,-9); common dust trunk X=603, Z=-15..-3.
+- Four one-cell branch endpoints at (602,0,Z) for Z=-15,-11,-7,-3; each feeds the east-facing lane input repeater at X=601. First note blocks remain X=600.
+- Each endpoint is seven dust steps from the source dust by the static Manhattan-path estimate; assuming source dust strength 15, theoretical remaining strength is 8. This is only a static estimate, not Bedrock simulation or in-game verification.
+- Lane input repeater delays remain 1,1,1,3 redstone ticks (states 0,0,0,2).
+- User inspected the central trunk, observer and trigger terrain and confirmed all inspected cells have no unexpected blocks or missing Subchunks. Branch endpoint X=602 lies within the previously cleared lane strips.
+
+Status remains geometry candidate only. Still unverified: observer pulse transfer into dust, seven-step branch pulse survival, actual branch update/arrival skew, all four start repeaters firing exactly once, lane-4 two-step offset, and full-length cumulative timing. The shortened fan-out is to be tested only inside the single consolidated comprehensive map; do not make a separate test world or claim it works before in-game validation.

@@ -401,3 +401,11 @@ Updated `uploads/combined_comprehensive_test_layout_v1.json` with `surface_finis
 Created `uploads/build_combined_comprehensive_test.py` (latest commit 0381650e0419bb3bbec8c1b471b26de5cb1f9b99). It is a fresh builder draft based on Stage1 records and the combined manifest. It plans the quartz foundation/wall, 25 pitch positions, Stage2-derived pulse/retrigger module using unlit lamps, all 328 lane events/673 repeaters/349 unlit lamps, fan-out observer/bus/branches and four lane-start repeaters. It includes baseline terrain checks, coordinate collision rejection, exact schedule-event multiset comparison, timing-segment delay checks, Music entity cloning/coordinate/note validation, preservation checks for original Block Entity bytes and all non-target records, Subchunk decode/re-encode checks, and refuses pre-existing outputs.
 
 Important status: builder source has been authored and reviewed for coordinate/source schema, but it has NOT yet been executed against the user's local files. It is not yet syntax/runtime verified, no records.bin has been generated, no new LevelDB or mcworld exists, and no new map has been imported. Before user execution, continue code review and static validation. Do not claim build PASS or game verification.
+
+
+Builder draft follow-up review (2026-12-30):
+- Latest builder commit: `60eee46e0df36ebaa087951fe038dcee7e2e1778`.
+- Fixed event support palette lookup to use the `support:<block-name>` cache key.
+- Added all four lane-start input repeaters from the fan-out branch records; these were missing from the first draft.
+- Tightened serialized target block validation to compare full palette identity (name, states, version), not only the block name.
+- Reviewed source/schema references and all planned target footprints. Still not executed on the user's Termux files; Python syntax/runtime and full build remain pending. Next safe step is download builder + three JSON inputs into fresh local paths and run `python -m py_compile` only. Do not execute the builder until syntax check is clean and the user is ready.

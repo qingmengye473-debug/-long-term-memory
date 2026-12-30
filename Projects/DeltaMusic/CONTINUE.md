@@ -439,3 +439,10 @@ Next action: have the user download/copy this single script into `~/DeltaMusic/s
 The user ran `midi_analyzer_adaptive.py` on the phone successfully after syntax compilation. Exact source SHA matched; 5,526 raw events, 2,589 paired notes, zero unmatched note-ons/offs. Type 1, 2 tracks, 257.940104 s, pitch 25..99 / 57 unique, CC64=344, Program Changes=0. Candidate grids 0.1/0.05/0.025/0.02 s all have maximum six onsets per step; collision steps respectively 650/596/545/535. Mean absolute timing errors respectively 0.024846/0.012613/0.006270/0.004988 s. Output lives at `output/adaptive/愿戴荣光坠入天渊_4a4b0e4a/`. See `ADAPTIVE_ENGINE_SOURCE_AUDIT_2026-12-30.md` for exact validation record.
 
 Next: inspect the generated report/ledgers as needed, then implement a separate read-only capability and adaptive-planning stage. Do not map or drop out-of-range notes, quantize final timing, or generate a map until the plan and all limitations are reviewed.
+
+
+## Latest continuation — capability planner added (2026-12-30)
+
+New script: `Projects/DeltaMusic/scripts/midi_capability_planner.py`, current blob `058a7006332eccef4d310284777af7519befa50d`. It consumes the analyzer output directory and emits a read-only capability report plus a balanced preliminary lane feasibility file. It does not emit a final schedule or map. The source-grounded pitch coverage and timing/lane conclusions are recorded in `ADAPTIVE_ENGINE_SOURCE_AUDIT_2026-12-30.md`.
+
+Next user action: download the planner into `~/DeltaMusic/scripts/` and run it on `~/DeltaMusic/output/adaptive/愿戴荣光坠入天渊_4a4b0e4a`. Expected console summary should report 2,584 exact-pitch events, 5 unsupported low notes (25×2, 27×1, 29×2), six lanes, balanced lane counts near 431/432, and valid minimum one-step lane spacing. User-side run is pending; do not claim Termux validation until confirmed.

@@ -1,0 +1,6570 @@
+{
+  "timing_resolution": 0.1,
+  "game_ticks_per_step": 2,
+  "duration_seconds": 56.8879,
+  "source_event_count": 328,
+  "trigger_count": 328,
+  "merged_event_count": 0,
+  "triggers": [
+    {
+      "step": 0,
+      "game_tick": 0,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 4,
+      "pitch": 46,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 0.0,
+          "duration": 0.221296,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "game_tick": 0,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 5,
+      "pitch": 47,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 0.0,
+          "duration": 1.77685,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "game_tick": 0,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 0.0,
+          "duration": 0.221296,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "game_tick": 4,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 12,
+      "pitch": 54,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 0.222222,
+          "duration": 2.443516,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "game_tick": 4,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 0.222222,
+          "duration": 0.110185,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "game_tick": 6,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 0.333333,
+          "duration": 0.221296,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "game_tick": 12,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 4,
+      "pitch": 58,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 0.555555,
+          "duration": 0.110185,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "game_tick": 14,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 0.666666,
+          "duration": 0.110185,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "game_tick": 16,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 0.777777,
+          "duration": 0.110185,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "game_tick": 18,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 0.888888,
+          "duration": 0.443518,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "game_tick": 26,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 1.333332,
+          "duration": 0.05463,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "game_tick": 28,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 1.444443,
+          "duration": 0.05463,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "game_tick": 32,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 1.555554,
+          "duration": 0.05463,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "game_tick": 34,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 1.666665,
+          "duration": 0.05463,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "game_tick": 36,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 1.777776,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 22,
+      "game_tick": 44,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 2.22222,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 24,
+      "game_tick": 48,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 2.444442,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 26,
+      "game_tick": 52,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 2.555553,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 27,
+      "game_tick": 54,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 2.666664,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 31,
+      "game_tick": 62,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 3.111108,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 36,
+      "game_tick": 72,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 7,
+      "pitch": 49,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 3.555552,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 36,
+      "game_tick": 72,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 3.555552,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 38,
+      "game_tick": 76,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 14,
+      "pitch": 56,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 3.777774,
+          "duration": 2.443516,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 38,
+      "game_tick": 76,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 3.777774,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 39,
+      "game_tick": 78,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 3.888885,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 41,
+      "game_tick": 82,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 4,
+      "pitch": 58,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 4.111107,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 42,
+      "game_tick": 84,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 4.222218,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 43,
+      "game_tick": 86,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 4.333329,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 44,
+      "game_tick": 88,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 4.44444,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 49,
+      "game_tick": 98,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 4.888884,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 53,
+      "game_tick": 106,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 5.333328,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 58,
+      "game_tick": 116,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 5.777772,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 60,
+      "game_tick": 120,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 5.999994,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 61,
+      "game_tick": 122,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 6.111105,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 62,
+      "game_tick": 124,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 6.222216,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 67,
+      "game_tick": 134,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 6.66666,
+          "duration": 0.05463,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 68,
+      "game_tick": 136,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 6.777771,
+          "duration": 0.05463,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 69,
+      "game_tick": 138,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 6.888882,
+          "duration": 0.05463,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 70,
+      "game_tick": 140,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 6.999993,
+          "duration": 0.05463,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 71,
+      "game_tick": 142,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 7.111104,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 71,
+      "game_tick": 142,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 7.111104,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 73,
+      "game_tick": 146,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 7.333326,
+          "duration": 0.333333,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 73,
+      "game_tick": 146,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 7.333326,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 74,
+      "game_tick": 148,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 7.444437,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 76,
+      "game_tick": 152,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 12,
+      "pitch": 54,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 7.555548,
+          "duration": 1.332406,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 77,
+      "game_tick": 154,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 4,
+      "pitch": 58,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 7.666659,
+          "duration": 2.110183,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 78,
+      "game_tick": 156,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 7.77777,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 78,
+      "game_tick": 156,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 7.77777,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 79,
+      "game_tick": 158,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 7.888881,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 80,
+      "game_tick": 160,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 7.999992,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 84,
+      "game_tick": 168,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 8.444436,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 89,
+      "game_tick": 178,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 14,
+      "pitch": 68,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 8.88888,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 91,
+      "game_tick": 182,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 9.111102,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 92,
+      "game_tick": 184,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 9.222213,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 96,
+      "game_tick": 192,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 9.555546,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 97,
+      "game_tick": 194,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 9.666657,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 98,
+      "game_tick": 196,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 9.777768,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 100,
+      "game_tick": 200,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 9.99999,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 102,
+      "game_tick": 204,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 10.222212,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 103,
+      "game_tick": 206,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 10.333323,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 104,
+      "game_tick": 208,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 10.444434,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 107,
+      "game_tick": 214,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 10.666656,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 107,
+      "game_tick": 214,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 10.666656,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 109,
+      "game_tick": 218,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 10.888878,
+          "duration": 1.554628,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 109,
+      "game_tick": 218,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 10.888878,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 110,
+      "game_tick": 220,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 10.999989,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 111,
+      "game_tick": 222,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 11.1111,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 113,
+      "game_tick": 226,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 11.333322,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 113,
+      "game_tick": 226,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 11.333322,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 114,
+      "game_tick": 228,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 11.444433,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 116,
+      "game_tick": 232,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 11.555544,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 120,
+      "game_tick": 240,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 11.999988,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 124,
+      "game_tick": 248,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 12.444432,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 124,
+      "game_tick": 248,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 12.444432,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 124,
+      "game_tick": 248,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 12.444432,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 124,
+      "game_tick": 248,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 14,
+      "pitch": 68,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 12.444432,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 127,
+      "game_tick": 254,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 12.666654,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 129,
+      "game_tick": 258,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 12.888876,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 131,
+      "game_tick": 262,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 13.111098,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 131,
+      "game_tick": 262,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 13.111098,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 131,
+      "game_tick": 262,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 13.111098,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 131,
+      "game_tick": 262,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 13.111098,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 132,
+      "game_tick": 264,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 13.222209,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 133,
+      "game_tick": 266,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 13.33332,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 138,
+      "game_tick": 276,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 13.777764,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 138,
+      "game_tick": 276,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 13.777764,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 138,
+      "game_tick": 276,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 13.777764,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 138,
+      "game_tick": 276,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 13.777764,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 142,
+      "game_tick": 284,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 5,
+      "pitch": 47,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 14.222208,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 142,
+      "game_tick": 284,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 17,
+      "pitch": 59,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 14.222208,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 142,
+      "game_tick": 284,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 14.222208,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 143,
+      "game_tick": 286,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 14.333319,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 144,
+      "game_tick": 288,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 12,
+      "pitch": 54,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 14.44443,
+          "duration": 2.443516,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 144,
+      "game_tick": 288,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 14.44443,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 146,
+      "game_tick": 292,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 14.555541,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 147,
+      "game_tick": 294,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 14.666652,
+          "duration": 1.332406,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 148,
+      "game_tick": 296,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 14.777763,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 149,
+      "game_tick": 298,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 14.888874,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 149,
+      "game_tick": 298,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 14.888874,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 151,
+      "game_tick": 302,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 15.111096,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 156,
+      "game_tick": 312,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 15.55554,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 160,
+      "game_tick": 320,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 15.999984,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 164,
+      "game_tick": 328,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 16.444428,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 169,
+      "game_tick": 338,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 16.888872,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 173,
+      "game_tick": 346,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 17.333316,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 178,
+      "game_tick": 356,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 4,
+      "pitch": 46,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 17.77776,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 178,
+      "game_tick": 356,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 17.77776,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 178,
+      "game_tick": 356,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 17.77776,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 179,
+      "game_tick": 358,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 17.888871,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 180,
+      "game_tick": 360,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 14,
+      "pitch": 56,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 17.999982,
+          "duration": 2.443516,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 180,
+      "game_tick": 360,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 17.999982,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 181,
+      "game_tick": 362,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 18.111093,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 182,
+      "game_tick": 364,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 18.222204,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 183,
+      "game_tick": 366,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 18.333315,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 184,
+      "game_tick": 368,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 18.444426,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 184,
+      "game_tick": 368,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 18.444426,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 187,
+      "game_tick": 374,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 18.666648,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 191,
+      "game_tick": 382,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 19.111092,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 196,
+      "game_tick": 392,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 19.555536,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 200,
+      "game_tick": 400,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 19.99998,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 204,
+      "game_tick": 408,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 20.444424,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 207,
+      "game_tick": 414,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 20.666646,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 209,
+      "game_tick": 418,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 20.888868,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 211,
+      "game_tick": 422,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 21.11109,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 213,
+      "game_tick": 426,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 21.333312,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 213,
+      "game_tick": 426,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 17,
+      "pitch": 59,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 21.333312,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 213,
+      "game_tick": 426,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 21.333312,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 214,
+      "game_tick": 428,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 21.444423,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 216,
+      "game_tick": 432,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 21.555534,
+          "duration": 3.332404,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 216,
+      "game_tick": 432,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 21.555534,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 217,
+      "game_tick": 434,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 21.666645,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 218,
+      "game_tick": 436,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 21.777756,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 219,
+      "game_tick": 438,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 21.888867,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 220,
+      "game_tick": 440,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 21.999978,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 220,
+      "game_tick": 440,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 21.999978,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 222,
+      "game_tick": 444,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 22.2222,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 227,
+      "game_tick": 454,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 22.666644,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 231,
+      "game_tick": 462,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 23.111088,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 236,
+      "game_tick": 472,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 23.555532,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 240,
+      "game_tick": 480,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 23.999976,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 242,
+      "game_tick": 484,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 24.222198,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 244,
+      "game_tick": 488,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 24.44442,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 249,
+      "game_tick": 498,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 24.888864,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 249,
+      "game_tick": 498,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 24.888864,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 249,
+      "game_tick": 498,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 24,
+      "pitch": 66,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 24.888864,
+          "duration": 0.111111,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 249,
+      "game_tick": 498,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 24.888864,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 250,
+      "game_tick": 500,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 24.999975,
+          "duration": 0.222222,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 251,
+      "game_tick": 502,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 25.111086,
+          "duration": 1.554628,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 251,
+      "game_tick": 502,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 25.111086,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 252,
+      "game_tick": 504,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 25.222197,
+          "duration": 0.222222,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 253,
+      "game_tick": 506,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 25.333308,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 254,
+      "game_tick": 508,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 25.444419,
+          "duration": 0.111111,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 256,
+      "game_tick": 512,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 25.55553,
+          "duration": 1.110184,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 256,
+      "game_tick": 512,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 25.55553,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 258,
+      "game_tick": 516,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 25.777752,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 262,
+      "game_tick": 524,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 14,
+      "pitch": 68,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 26.222196,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 262,
+      "game_tick": 524,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 26.222196,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 267,
+      "game_tick": 534,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 26.66664,
+          "duration": 0.332407,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 270,
+      "game_tick": 540,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 26.999973,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 271,
+      "game_tick": 542,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 27.111084,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 276,
+      "game_tick": 552,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 27.555528,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 276,
+      "game_tick": 552,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 14,
+      "pitch": 68,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 27.555528,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 280,
+      "game_tick": 560,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 27.999972,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 280,
+      "game_tick": 560,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 27.999972,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 284,
+      "game_tick": 568,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 4,
+      "pitch": 46,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 28.444416,
+          "duration": 0.221296,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 284,
+      "game_tick": 568,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 5,
+      "pitch": 47,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 28.444416,
+          "duration": 1.77685,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 284,
+      "game_tick": 568,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 28.444416,
+          "duration": 0.221296,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 287,
+      "game_tick": 574,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 12,
+      "pitch": 54,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 28.666638,
+          "duration": 2.443516,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 287,
+      "game_tick": 574,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 28.666638,
+          "duration": 0.110185,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 288,
+      "game_tick": 576,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 28.777749,
+          "duration": 0.221296,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 290,
+      "game_tick": 580,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 4,
+      "pitch": 58,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 28.999971,
+          "duration": 0.110185,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 291,
+      "game_tick": 582,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 29.111082,
+          "duration": 0.110185,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 292,
+      "game_tick": 584,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 29.222193,
+          "duration": 0.110185,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 293,
+      "game_tick": 586,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 29.333304,
+          "duration": 0.443518,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 298,
+      "game_tick": 596,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 29.777748,
+          "duration": 0.05463,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 299,
+      "game_tick": 598,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 29.888859,
+          "duration": 0.05463,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 300,
+      "game_tick": 600,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 29.99997,
+          "duration": 0.05463,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 301,
+      "game_tick": 602,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 30.111081,
+          "duration": 0.05463,
+          "velocity": 64
+        }
+      ]
+    },
+    {
+      "step": 302,
+      "game_tick": 604,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 30.222192,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 307,
+      "game_tick": 614,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 30.666636,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 309,
+      "game_tick": 618,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 30.888858,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 310,
+      "game_tick": 620,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 30.999969,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 311,
+      "game_tick": 622,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 31.11108,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 316,
+      "game_tick": 632,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 31.555524,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 320,
+      "game_tick": 640,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 7,
+      "pitch": 49,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 31.999968,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 320,
+      "game_tick": 640,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 31.999968,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 322,
+      "game_tick": 644,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 14,
+      "pitch": 56,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 32.22219,
+          "duration": 2.443516,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 322,
+      "game_tick": 644,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 32.22219,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 323,
+      "game_tick": 646,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 32.333301,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 326,
+      "game_tick": 652,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 4,
+      "pitch": 58,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 32.555523,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 327,
+      "game_tick": 654,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 32.666634,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 328,
+      "game_tick": 656,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 32.777745,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 329,
+      "game_tick": 658,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 32.888856,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 333,
+      "game_tick": 666,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 33.3333,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 338,
+      "game_tick": 676,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 33.777744,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 342,
+      "game_tick": 684,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 34.222188,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 344,
+      "game_tick": 688,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 34.44441,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 346,
+      "game_tick": 692,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 34.555521,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 347,
+      "game_tick": 694,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 34.666632,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 351,
+      "game_tick": 702,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 35.111076,
+          "duration": 0.05463,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 352,
+      "game_tick": 704,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 35.222187,
+          "duration": 0.05463,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 353,
+      "game_tick": 706,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 35.333298,
+          "duration": 0.05463,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 354,
+      "game_tick": 708,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 35.444409,
+          "duration": 0.05463,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 356,
+      "game_tick": 712,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 35.55552,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 356,
+      "game_tick": 712,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 35.55552,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 358,
+      "game_tick": 716,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 35.777742,
+          "duration": 0.333333,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 358,
+      "game_tick": 716,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 35.777742,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 359,
+      "game_tick": 718,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 35.888853,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 360,
+      "game_tick": 720,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 12,
+      "pitch": 54,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 35.999964,
+          "duration": 1.332406,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 361,
+      "game_tick": 722,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 4,
+      "pitch": 58,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 36.111075,
+          "duration": 2.110183,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 362,
+      "game_tick": 724,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 36.222186,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 362,
+      "game_tick": 724,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 36.222186,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 363,
+      "game_tick": 726,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 36.333297,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 364,
+      "game_tick": 728,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 36.444408,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 369,
+      "game_tick": 738,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 36.888852,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 373,
+      "game_tick": 746,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 14,
+      "pitch": 68,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 37.333296,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 376,
+      "game_tick": 752,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 37.555518,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 377,
+      "game_tick": 754,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 37.666629,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 380,
+      "game_tick": 760,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 37.999962,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 381,
+      "game_tick": 762,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 38.111073,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 382,
+      "game_tick": 764,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 38.222184,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 384,
+      "game_tick": 768,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 38.444406,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 387,
+      "game_tick": 774,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 38.666628,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 388,
+      "game_tick": 776,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 38.777739,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 389,
+      "game_tick": 778,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 38.88885,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 391,
+      "game_tick": 782,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 39.111072,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 391,
+      "game_tick": 782,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 39.111072,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 393,
+      "game_tick": 786,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 39.333294,
+          "duration": 1.554628,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 393,
+      "game_tick": 786,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 39.333294,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 394,
+      "game_tick": 788,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 39.444405,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 396,
+      "game_tick": 792,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 39.555516,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 398,
+      "game_tick": 796,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 39.777738,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 398,
+      "game_tick": 796,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 39.777738,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 399,
+      "game_tick": 798,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 39.888849,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 400,
+      "game_tick": 800,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 39.99996,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 404,
+      "game_tick": 808,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 40.444404,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 409,
+      "game_tick": 818,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 40.888848,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 409,
+      "game_tick": 818,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 40.888848,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 409,
+      "game_tick": 818,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 40.888848,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 409,
+      "game_tick": 818,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 14,
+      "pitch": 68,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 40.888848,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 411,
+      "game_tick": 822,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 41.11107,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 413,
+      "game_tick": 826,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 41.333292,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 416,
+      "game_tick": 832,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 41.555514,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 416,
+      "game_tick": 832,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 41.555514,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 416,
+      "game_tick": 832,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 41.555514,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 416,
+      "game_tick": 832,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 41.555514,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 417,
+      "game_tick": 834,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 41.666625,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 418,
+      "game_tick": 836,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 41.777736,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 422,
+      "game_tick": 844,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 42.22218,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 422,
+      "game_tick": 844,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 42.22218,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 422,
+      "game_tick": 844,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 42.22218,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 422,
+      "game_tick": 844,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 42.22218,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 427,
+      "game_tick": 854,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 5,
+      "pitch": 47,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 42.666624,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 427,
+      "game_tick": 854,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 17,
+      "pitch": 59,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 42.666624,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 427,
+      "game_tick": 854,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 42.666624,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 428,
+      "game_tick": 856,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 42.777735,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 429,
+      "game_tick": 858,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 12,
+      "pitch": 54,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 42.888846,
+          "duration": 2.443516,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 429,
+      "game_tick": 858,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 42.888846,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 430,
+      "game_tick": 860,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 42.999957,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 431,
+      "game_tick": 862,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 43.111068,
+          "duration": 1.332406,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 432,
+      "game_tick": 864,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 43.222179,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 433,
+      "game_tick": 866,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 43.33329,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 433,
+      "game_tick": 866,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 43.33329,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 436,
+      "game_tick": 872,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 43.555512,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 440,
+      "game_tick": 880,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 43.999956,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 444,
+      "game_tick": 888,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 44.4444,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 449,
+      "game_tick": 898,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 44.888844,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 453,
+      "game_tick": 906,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 45.333288,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 458,
+      "game_tick": 916,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 45.777732,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 462,
+      "game_tick": 924,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 4,
+      "pitch": 46,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 46.222176,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 462,
+      "game_tick": 924,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 46.222176,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 462,
+      "game_tick": 924,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 46.222176,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 463,
+      "game_tick": 926,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 46.333287,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 464,
+      "game_tick": 928,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 14,
+      "pitch": 56,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 46.444398,
+          "duration": 2.443516,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 464,
+      "game_tick": 928,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 46.444398,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 466,
+      "game_tick": 932,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 46.555509,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 467,
+      "game_tick": 934,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 46.66662,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 468,
+      "game_tick": 936,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 46.777731,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 469,
+      "game_tick": 938,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 46.888842,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 469,
+      "game_tick": 938,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 46.888842,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 471,
+      "game_tick": 942,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 47.111064,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 476,
+      "game_tick": 952,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 47.555508,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 480,
+      "game_tick": 960,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 47.999952,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 484,
+      "game_tick": 968,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 48.444396,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 489,
+      "game_tick": 978,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 48.88884,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 491,
+      "game_tick": 982,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 49.111062,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 493,
+      "game_tick": 986,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 49.333284,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 496,
+      "game_tick": 992,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 49.555506,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 498,
+      "game_tick": 996,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 49.777728,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 498,
+      "game_tick": 996,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 17,
+      "pitch": 59,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 49.777728,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 498,
+      "game_tick": 996,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 49.777728,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 499,
+      "game_tick": 998,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 49.888839,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 500,
+      "game_tick": 1000,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 49.99995,
+          "duration": 3.332404,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 500,
+      "game_tick": 1000,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 49.99995,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 501,
+      "game_tick": 1002,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 50.111061,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 502,
+      "game_tick": 1004,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 50.222172,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 503,
+      "game_tick": 1006,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 50.333283,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 504,
+      "game_tick": 1008,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 50.444394,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 504,
+      "game_tick": 1008,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 50.444394,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 507,
+      "game_tick": 1014,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 50.666616,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 511,
+      "game_tick": 1022,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 51.11106,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 516,
+      "game_tick": 1032,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 51.555504,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 520,
+      "game_tick": 1040,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 51.999948,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 524,
+      "game_tick": 1048,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 52.444392,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 527,
+      "game_tick": 1054,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 17,
+      "pitch": 71,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 52.666614,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 529,
+      "game_tick": 1058,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 52.888836,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 533,
+      "game_tick": 1066,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 9,
+      "pitch": 51,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 53.33328,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 533,
+      "game_tick": 1066,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 19,
+      "pitch": 61,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 53.33328,
+          "duration": 1.77685,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 533,
+      "game_tick": 1066,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 24,
+      "pitch": 66,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 53.33328,
+          "duration": 0.111111,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 533,
+      "game_tick": 1066,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 53.33328,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 534,
+      "game_tick": 1068,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 53.444391,
+          "duration": 0.222222,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 536,
+      "game_tick": 1072,
+      "instrument": "guitar",
+      "support_block": "minecraft:light_blue_wool",
+      "note_block_value": 16,
+      "pitch": 58,
+      "tracks": [
+        1
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 1,
+          "start": 53.555502,
+          "duration": 1.554628,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 536,
+      "game_tick": 1072,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 53.555502,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 537,
+      "game_tick": 1074,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 53.666613,
+          "duration": 0.222222,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 538,
+      "game_tick": 1076,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 53.777724,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 539,
+      "game_tick": 1078,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 53.888835,
+          "duration": 0.111111,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 540,
+      "game_tick": 1080,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 53.999946,
+          "duration": 1.110184,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 540,
+      "game_tick": 1080,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 24,
+      "pitch": 78,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 53.999946,
+          "duration": 0.221296,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 542,
+      "game_tick": 1084,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 23,
+      "pitch": 77,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 54.222168,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 547,
+      "game_tick": 1094,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 14,
+      "pitch": 68,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 54.666612,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 547,
+      "game_tick": 1094,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 54.666612,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 551,
+      "game_tick": 1102,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 55.111056,
+          "duration": 0.332407,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 554,
+      "game_tick": 1108,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 16,
+      "pitch": 70,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 55.444389,
+          "duration": 0.110185,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 556,
+      "game_tick": 1112,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 19,
+      "pitch": 73,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 55.5555,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 560,
+      "game_tick": 1120,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 11,
+      "pitch": 65,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 55.999944,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 560,
+      "game_tick": 1120,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 14,
+      "pitch": 68,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 55.999944,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 564,
+      "game_tick": 1128,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 7,
+      "pitch": 61,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 56.444388,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    },
+    {
+      "step": 564,
+      "game_tick": 1128,
+      "instrument": "harp",
+      "support_block": "minecraft:dirt",
+      "note_block_value": 12,
+      "pitch": 66,
+      "tracks": [
+        0
+      ],
+      "source_events": 1,
+      "sources": [
+        {
+          "track": 0,
+          "start": 56.444388,
+          "duration": 0.443518,
+          "velocity": 80
+        }
+      ]
+    }
+  ]
+}

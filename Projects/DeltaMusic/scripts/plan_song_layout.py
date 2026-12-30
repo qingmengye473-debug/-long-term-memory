@@ -231,7 +231,7 @@ def main():
             "placed_note_blocks": counts["note_block"],
             "placed_support_blocks": counts["support_block"],
             "every_trigger_once": len(event_ids_seen) == len(set(event_ids_seen)) == len(events),
-            "coordinate_collisions": 0,
+            "coordinate_collision_free": len(occupied) == len(blocks),
             "all_note_values_0_to_24": all(0 <= int(e["note_block_value"]) <= 24 for e in events),
             "all_repeaters_delay_1_to_4": all(1 <= int(b.get("delay_redstone_ticks", 1)) <= 4 for b in blocks if "repeater" in b["kind"]),
             "all_segment_delays_match": all(sum(int(v) for v in s["repeater_delays_redstone_ticks"]) == int(s["delta_steps"]) for l in lanes for s in l["segments"]),

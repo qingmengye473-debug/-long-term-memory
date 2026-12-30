@@ -334,3 +334,21 @@ Created `uploads/four_lane_spatial_layout_candidate.json` (commit 4235ad97cca368
 - **Unresolved and must not be presented as verified:** single-pulse source, fan-out to four lane inputs, pulse width/propagation, first-event calibration, and full-length cumulative timing. The start-input repeater/fan-out topology is deliberately marked unverified in the JSON.
 - Do not build the 565-step spine hypothesis. The current coordinate candidate follows the verified 4-lane event-gap timing plan; test its pulse behavior and branch/fan-out in the same combined map before claiming MIDI playback works.
 - Preserve all Stage 1 verified tests and all old artifacts. The user's railway remains external and is not part of the builder.
+
+
+## 2026-12-30 — Single-observer four-lane fan-out geometry candidate
+
+Updated `uploads/four_lane_spatial_layout_candidate.json` in commit 9c169a807e0a7cedbaa23fb0925cf309db4a70b1. This remains a coordinate/design candidate, not a builder or in-game verification.
+
+Candidate fan-out:
+- One observer at (611,0,-9), facing east, powered_bit=0; it watches one breakable stone trigger at (612,0,-9) and outputs toward -X.
+- Observer output is adjacent to a redstone dust trunk at (610,0,-9).
+- Common trunk: redstone wire at X=610, Y=0, Z=-15..-3.
+- Four branch rows at Z=-15,-11,-7,-3; each has redstone wire X=602..609, Y=0.
+- Each branch endpoint (602,0,Z) feeds the east-facing start repeater at (601,0,Z), which outputs toward -X into first event note block at (600,0,Z).
+- Lane 1/2/3 start repeater delay: 1 redstone tick (state 0); Lane 4: 3 redstone ticks (state 2), intended to preserve the two-step initial offset.
+- All dust should be encoded as `minecraft:redstone_wire` with initial `redstone_signal=0`; observer initial state is facing_direction=east, powered_bit=0; trigger block is stone. These definitions exist in the exact Bedrock 1.26.51 palette inventory.
+- Candidate dust path lengths from observer output dust to endpoints: outer lanes 14, inner lanes 10. Assuming source dust power 15 and one strength lost per dust step, theoretical endpoint strength is 1 on outer lanes and 5 on inner lanes. This is only a static estimate.
+- Critical risks: pulse transfer from observer into dust, dust propagation/update timing, whether the 14-step outer branches receive the short observer pulse, relative arrival skew, and whether all four start repeaters trigger exactly once. No game verification yet.
+- Do not claim fan-out works until tested. Do not generate the full playback map as final until pulse/fan-out behavior is validated or the user explicitly accepts a one-shot integrated trial in the combined map.
+- The user requires one combined test map and one import; if adding the fan-out test, integrate it into that final comprehensive map rather than producing a separate test world.

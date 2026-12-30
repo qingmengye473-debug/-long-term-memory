@@ -409,3 +409,12 @@ Builder draft follow-up review (2026-12-30):
 - Added all four lane-start input repeaters from the fan-out branch records; these were missing from the first draft.
 - Tightened serialized target block validation to compare full palette identity (name, states, version), not only the block name.
 - Reviewed source/schema references and all planned target footprints. Still not executed on the user's Termux files; Python syntax/runtime and full build remain pending. Next safe step is download builder + three JSON inputs into fresh local paths and run `python -m py_compile` only. Do not execute the builder until syntax check is clean and the user is ready.
+
+
+## Latest continuation override — adaptive MIDI engine audit (2026-12-30)
+
+Read `ADAPTIVE_ENGINE_SOURCE_AUDIT_2026-12-30.md` before continuing. This is the latest source-review checkpoint for the adaptive MIDI-to-Bedrock pipeline. It records the reviewed MIDI parser/scheduler scripts, the complete 608-line combined Builder and its safety invariants, compact summaries of the old layout/timing JSON, and the exact spatial candidate/timing/schedule findings fetched from GitHub.
+
+Important: the old four-lane candidate is for 328 triggers / 56.8879 seconds and is not the active new MIDI. The spatial plan uses note blocks + east-facing repeaters (output -X) + unlit redstone-lamp relay nodes; the preliminary timing JSON's quartz relay wording is inconsistent with the concrete spatial/combined layout. The old Builder remains fixed at four lanes, 328 triggers, 82 events per lane, and 81 segments per lane. Do not modify it or verified maps.
+
+Next: continue with a read-only adaptive analysis of the current original MIDI `midi/愿戴荣光坠入天渊.mid`. Calculate quantized onset collision/concurrency under candidate timing resolutions and report note-range/timbre/controller limitations before writing any new scheduler or map builder. Use compact outputs and do not ask the user to repeat already supplied scripts or JSON summaries.

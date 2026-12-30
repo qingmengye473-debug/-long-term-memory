@@ -12416,5 +12416,42 @@
     "Pulse/retrigger chain must be revalidated in the consolidated map.",
     "Full 328-event playback, simultaneous concurrency, lane isolation, and cumulative timing remain in-game unverified.",
     "The 25 pitch test positions and Music entity note values are layout-derived, not yet built."
-  ]
+  ],
+  "surface_finish": {
+    "status": "TERRAIN_INSPECTED_NOT_BUILT",
+    "quartz_foundation": {
+      "x_min": 260,
+      "x_max": 600,
+      "z_min": -16,
+      "z_max": -2,
+      "y": -2,
+      "block": "minecraft:quartz_block",
+      "states": {
+        "pillar_axis": "y"
+      },
+      "count": 5115,
+      "baseline": "minecraft:dirt",
+      "inspection": "all 5115 cells present and expected"
+    },
+    "quartz_side_wall": {
+      "x_min": 355,
+      "x_max": 600,
+      "z": -1,
+      "y_min": 1,
+      "y_max": 3,
+      "block": "minecraft:quartz_block",
+      "states": {
+        "pillar_axis": "y"
+      },
+      "count": 738,
+      "baseline": "minecraft:air",
+      "inspection": "all 738 cells present and expected"
+    },
+    "omitted_side_wall": {
+      "z": -17,
+      "x_min": 355,
+      "x_max": 600,
+      "reason": "all 246 scanned cells across Y=-1..3 lacked Subchunk records; builder must not create missing chunks or write there"
+    }
+  }
 }

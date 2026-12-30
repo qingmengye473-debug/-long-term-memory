@@ -14260,5 +14260,266 @@
         }
       ]
     }
-  ]
+  ],
+  "fanout_candidate": {
+    "status": "GEOMETRY_CANDIDATE_UNVERIFIED_IN_GAME",
+    "trigger": {
+      "observer": {
+        "x": 611,
+        "y": 0,
+        "z": -9,
+        "facing": "east",
+        "powered_bit": 0,
+        "output_direction": "-X"
+      },
+      "break_block": {
+        "x": 612,
+        "y": 0,
+        "z": -9,
+        "name": "minecraft:stone"
+      },
+      "observer_output_wire": {
+        "x": 610,
+        "y": 0,
+        "z": -9,
+        "name": "minecraft:redstone_wire",
+        "redstone_signal": 0
+      }
+    },
+    "common_bus": {
+      "y": 0,
+      "z_min": -15,
+      "z_max": -3,
+      "x": 610,
+      "wire_positions": [
+        {
+          "x": 610,
+          "y": 0,
+          "z": -15,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -14,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -13,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -12,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -11,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -10,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -9,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -8,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -7,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -6,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -5,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -4,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "z": -3,
+          "name": "minecraft:redstone_wire",
+          "redstone_signal": 0
+        }
+      ]
+    },
+    "branches": [
+      {
+        "lane": 1,
+        "z": -15,
+        "wire_x_min": 602,
+        "wire_x_max": 609,
+        "wire_count": 8,
+        "endpoint": {
+          "x": 602,
+          "y": 0,
+          "z": -15
+        },
+        "input_repeater": {
+          "x": 601,
+          "y": 0,
+          "z": -15,
+          "facing": "east",
+          "output_direction": "-X",
+          "delay_redstone_ticks": 1,
+          "delay_state": 0
+        },
+        "first_note": {
+          "x": 600,
+          "y": 0,
+          "z": -15
+        }
+      },
+      {
+        "lane": 2,
+        "z": -11,
+        "wire_x_min": 602,
+        "wire_x_max": 609,
+        "wire_count": 8,
+        "endpoint": {
+          "x": 602,
+          "y": 0,
+          "z": -11
+        },
+        "input_repeater": {
+          "x": 601,
+          "y": 0,
+          "z": -11,
+          "facing": "east",
+          "output_direction": "-X",
+          "delay_redstone_ticks": 1,
+          "delay_state": 0
+        },
+        "first_note": {
+          "x": 600,
+          "y": 0,
+          "z": -11
+        }
+      },
+      {
+        "lane": 3,
+        "z": -7,
+        "wire_x_min": 602,
+        "wire_x_max": 609,
+        "wire_count": 8,
+        "endpoint": {
+          "x": 602,
+          "y": 0,
+          "z": -7
+        },
+        "input_repeater": {
+          "x": 601,
+          "y": 0,
+          "z": -7,
+          "facing": "east",
+          "output_direction": "-X",
+          "delay_redstone_ticks": 1,
+          "delay_state": 0
+        },
+        "first_note": {
+          "x": 600,
+          "y": 0,
+          "z": -7
+        }
+      },
+      {
+        "lane": 4,
+        "z": -3,
+        "wire_x_min": 602,
+        "wire_x_max": 609,
+        "wire_count": 8,
+        "endpoint": {
+          "x": 602,
+          "y": 0,
+          "z": -3
+        },
+        "input_repeater": {
+          "x": 601,
+          "y": 0,
+          "z": -3,
+          "facing": "east",
+          "output_direction": "-X",
+          "delay_redstone_ticks": 3,
+          "delay_state": 2
+        },
+        "first_note": {
+          "x": 600,
+          "y": 0,
+          "z": -3
+        }
+      }
+    ],
+    "theoretical_wire_path_lengths": {
+      "lane1": 14,
+      "lane2": 10,
+      "lane3": 10,
+      "lane4": 14,
+      "assumption": "Observer-output dust at (610,0,-9) is source point; count dust-to-dust steps to branch endpoint at x=602.",
+      "theoretical_remaining_signal_strength_if_source_dust_is_15": {
+        "lane1": 1,
+        "lane2": 5,
+        "lane3": 5,
+        "lane4": 1
+      },
+      "warning": "This is a geometry/power-strength estimate only. Bedrock dust update timing, observer-to-wire pulse transfer, endpoint power and relative lane arrival timing are not verified. Longest branches are at theoretical strength 1 and must be tested."
+    },
+    "rationale": [
+      "A single observer watches one breakable stone trigger block.",
+      "The observer output enters one connected dust trunk with four branches.",
+      "Each branch feeds the east-facing input side of its lane's start repeater at x=601.",
+      "Start repeaters output west toward the first note block at x=600.",
+      "Lane 4 uses 3 redstone ticks versus 1 on lanes 1-3 to add the planned two-step offset.",
+      "The bus is symmetric: outer lanes have 14 dust steps and inner lanes have 10."
+    ],
+    "validation_requirements": [
+      "Verify the observer pulse reaches all four input repeaters through the dust bus.",
+      "Verify all four first-note events fire exactly once.",
+      "Measure inter-lane arrival skew, especially outer versus inner branches.",
+      "Verify the shortest observer pulse is not lost on the 14-step branches.",
+      "Verify lane 4 begins exactly two schedule steps after lanes 1-3.",
+      "Verify repeated pulse behavior is not required; this is a one-shot start."
+    ]
+  }
 }

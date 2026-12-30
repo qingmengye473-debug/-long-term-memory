@@ -258,3 +258,38 @@ Tested in the model's Python environment against the exact original MIDI SHA-256
 - The script refuses to overwrite an existing output directory and writes only new analysis files.
 
 **Important:** this script has been tested here against the original uploaded MIDI, but has not yet been run by the user in Termux. Its output on the user's device remains pending. Do not claim Termux validation until the user runs it and returns the concise console summary.
+
+
+## Adaptive capability and preliminary lane feasibility (2026-12-30)
+
+Added `scripts/midi_capability_planner.py` (initial commit `cb752d28f5a12c402cddf8aa97803aef9416525b`, balanced allocator refinement commit `1a2cdcc5b8a9f29974819ee099c864b8a5bb1abf`; current blob `058a7006332eccef4d310284777af7519befa50d`). This is a separate read-only stage consuming the analyzer's `analysis_report.json` and `notes.jsonl`. It produces `capability_report.json` and `lane_feasibility_0p1s.json`; it does not generate a final trigger schedule, edit MIDI, or build a world.
+
+### Source-grounded pitch capability
+Using the project's extracted Bedrock note-block catalog:
+- Bass / didgeridoo: MIDI 30..54.
+- Guitar: 42..66.
+- Harp/default, bit, iron xylophone, banjo, pling, and the sampled waxed-copper trumpet: 54..78.
+- Flute / cow bell: 66..90.
+- Bell / chime / xylophone: 78..102.
+- Bass drum, snare, hi-hat are untuned percussion and cannot represent exact melodic pitch.
+- The union of catalogued pitched instruments is MIDI 30..102.
+- The active MIDI's 2,589 notes include exactly 2,584 within that union and 5 below it: pitch 25 (2 notes), 27 (1), 29 (2). No pitches exceed 102.
+- The old harp-only 54..78 range covers 1,485 notes and excludes 1,104.
+- Exact-pitch coverage for the 2,584 notes requires switching support-block instrument ranges across notes; this changes timbre. The source MIDI contains zero Program Change messages, so it does not specify a deliberate instrument program. The planner therefore lists options rather than silently selecting a timbre.
+- Optional +12 semitone folding would bring the five low notes into range but changes octave; it must remain an explicit lossy option and is not applied.
+
+### Timing / lanes
+Independent recomputation from the original MIDI confirms at 0.1-second nearest-grid quantization:
+- 1,352 distinct schedule steps.
+- Maximum 6 notes in one step.
+- 650 steps contain collisions; 1,887 notes fall in collision steps.
+- Mean absolute quantization error 0.024846 s; maximum is approximately 0.05 s.
+- A balanced interval partition using six lanes yields event counts 432, 432, 432, 431, 431, 431; every lane has minimum separation of one schedule step.
+- 0.05/0.025/0.02-second grids have similar or lower mathematical quantization error but are below the known 0.1-second minimum repeater-delay assumption and are not compatible with the verified repeater-chain model.
+- Six lanes are a mathematical minimum under this 0.1-second one-event-per-lane-per-step model, not yet a physically validated six-lane circuit. The user's prior four-way fanout test does not prove six-way fanout. Long-chain timing drift and start injection still require an end-to-end timing test.
+
+### Known non-representable MIDI properties
+Plain note-block playback does not reproduce per-note MIDI velocity/dynamics, CC64 sustain pedal behavior (344 CC64 events in this file), or arbitrary MIDI note durations. These must be reported, not silently discarded.
+
+### Next action
+The new planner has been committed but has not yet been run in the user's Termux. Download it and run against the existing analyzer output directory; then inspect only its compact console summary. No final schedule or map is authorized until the pitch/timbre policy, five low notes, six-lane physical design, and timing assumptions are reviewed.

@@ -210,3 +210,19 @@ The verified Stage 1 timbre modules at X=132..217 remain preserved. Any Stage 2 
 **Important design gate:** a straight 565-step repeater chain is still only a proposed topology, not a verified circuit. Do not claim it works merely because palette entries exist. Before generating the full MIDI circuit, solve and validate how each timing step both advances the next repeater and triggers up to four note lanes without introducing variable delay, side-locking adjacent repeaters, or crosstalk. Every note block must be powered from a repeater output path. Keep the 565 steps at 2 game ticks each, all 328 triggers, 248 onset steps, no event merging, and the original 56.8879-second duration.
 
 Do not repeat the already-passed 18/18 timbre test, 64-chunk extension, Subchunk encoder roundtrip, or Stage 1 DB writer checks. Next work is a precise straight-line timing/output topology design and a minimal new in-map validation module; only after that topology is proven should the Stage 2 integrated builder generate the full corridor. The user prefers few Termux checks and wants only necessary requests for new evidence.
+
+
+## 2026-12-30 — Straight-line timing topology hypothesis (not yet verified)
+
+The proposed layout is a **travelling pulse on a straight repeater spine**, not a continuously running clock and not a folded chain:
+
+- One minimum-delay repeater per timeline step, arranged end-to-end along X. Each stage represents one 0.1-second / 2-game-tick step.
+- A stage output also branches sideways to only the event-specific output repeater(s) for that step. There are 328 event outputs total and no more than four at one step.
+- Each event output repeater independently drives its note block from its output side. The branch must not add delay to the main spine; all event branches should have identical added delay so relative timing remains uniform.
+- A step with no events has no note-output branch. Different events at the same step remain separate; never merge notes.
+
+This is a **design hypothesis only**. It depends on Bedrock 26.51 preserving a 2-game-tick pulse through each minimum-delay repeater stage and reliably forwarding it to the next stage while also powering a branch. It must first be tested with a small observer-triggered source and a short straight chain (for example 3–4 minimum-delay repeaters), plus one and then multiple event-output branches. Verify exact pulse width, rising-edge timing, whether the next stage receives every pulse, branch-induced interference, and note-block triggering. Do not generate the 565-stage line until this passes.
+
+Direction: user previously verified that repeater state minecraft:cardinal_direction=east, delay=0, physically outputs west in their test arrangement. A west-facing state is a candidate for +X progression, but do not assume it until a new small in-game orientation check confirms it. Keep all repeaters in one orientation and avoid adjacent side-locking arrangements.
+
+The user's railway is external to the redstone builder; the user will construct it. Keep the redstone timing spine straight along X and allow the railway to run parallel. Preserve the existing Stage 1 18/18 timbre modules and all previous artifacts. No additional Termux checks should be requested unless they are essential to validate this new topology.

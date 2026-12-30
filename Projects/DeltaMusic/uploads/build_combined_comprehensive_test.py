@@ -300,7 +300,7 @@ def main():
             support = event["support_block"]
             if support not in blocks:
                 fail("missing support palette block: " + support)
-            plan(event["x"], -1, event["z"], blocks[support],
+            plan(event["x"], -1, event["z"], blocks["support:" + support],
                  "minecraft:grass_block", "lane_support")
             plan(event["x"], event["y"], event["z"], blocks["noteblock"],
                  "minecraft:snow_layer", "lane_note")
@@ -332,6 +332,10 @@ def main():
         endpoint = branch["endpoint"]
         plan(endpoint["x"], endpoint["y"], endpoint["z"], blocks["wire"],
              "minecraft:snow_layer", "fanout_branch_wire")
+        start_repeater = branch["input_repeater"]
+        plan(start_repeater["x"], start_repeater["y"], start_repeater["z"],
+             blocks["repeaters"][start_repeater["delay_state"]],
+             "minecraft:snow_layer", "fanout_lane_start_repeater")
 
     # Verify source terrain and ensure every requested target Subchunk exists before editing.
     print("Planned block placements:", len(targets))

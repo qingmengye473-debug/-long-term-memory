@@ -13,7 +13,7 @@
 | General preferences | [Global/Preferences.md](Global/Preferences.md) | Durable workflow and response preferences |
 | DeltaMusic | [Project index](Projects/DeltaMusic/README.md) | Bedrock 26.51 MIDI-to-redstone map workflow |
 | DeltaAI | [Project index](Projects/DeltaAI/README.md) | Android game-market recognition assistant |
-| Other projects | [Other projects](Projects/OtherProjects/README.md) | Future project notes |
+| Other projects | [Other projects](Projects/OtherProjects/README.md) | Future project notes, including [WWII Mod Research](Projects/OtherProjects/WWII_Mod/README.md) |
 
 ## Confidence labels
 - **VERIFIED** — directly tested or confirmed by the user/tool output.

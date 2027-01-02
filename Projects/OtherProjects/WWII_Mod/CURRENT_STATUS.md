@@ -162,3 +162,34 @@ Immediate functions to inspect: 0x4A546FF4, 0x4A48F95C, 0x4A3E2DE8, 0x4A3E1C74, 
 - HYPOTHESIS: 0x4A547AA0 is an object/property lookup accessor chain.
 - UNKNOWN: which object stores local campaign unlocks, whether YCProfile participates in offline persistence, where campaign resource values live, and the actual save file/key.
 - No patch, overlay, or modified APK has been built or tested.
+
+
+## 2027-01-02 — Capstone disassembly: accessor/container chain
+
+### Environment verified
+- In Termux, `analysis/s3e_extract/WWII_aarch64` exists.
+- `llvm-objdump` is installed at `/data/data/com.termux/files/usr/bin/llvm-objdump`.
+- Python Capstone 5.0.7 is installed and successfully decoded the target AArch64 functions.
+
+### User-provided disassembly findings
+- `0x4A546FF4` reads `this+0x38`, passes it to `0x4A3E2DE8`, wraps the returned pointer using `0x4A3E1C74`, and calls `0x4A546E10`; it then updates an output shared_ptr-like holder. This is not independently proven to be a save read.
+- `0x4A546E10` reads `this+0x40`, calls `0x4A3FAEF0`, wraps the returned pointer, then calls `0x4A3E1580` and stores the result in its output holder.
+- `0x4A3E1C74` stores a pointer and increments its reference count: shared_ptr-like copy helper.
+- `0x4A3E1580` initializes a compact object with fields including length at +0x1C and buffer at +0x20, then copies length/data from another object. Exact semantic type unknown.
+- `0x4A3FAEF0` obtains integer values from virtual slot +0x40 on two objects, uses a divisor/count at `this+0x38` and an index array at `this+0x30` to select a bucket, walks entries in a table at `this+0x20` with stride 0x20, compares a key through virtual slot +0x48, and on match returns entry +0x10. This strongly suggests a bucketed keyed lookup, but the concrete container and business meaning are unconfirmed.
+- `0x4A3DCB20` reads a compact object's length via `0x4A3E3E54`, checks type/element values through `0x4A3E392C`, and calls `0x4A3DC708` with 10 or 16 depending on branch. The values 0x30 and 0x78 are not yet mapped to business-level types.
+- `0x4A3E3E54` is simply `ldr w0, [x0,#0x1c]; ret`.
+- `0x4A3DC708` appears to perform a nontrivial parse/convert operation on the compact buffer, but only its first 0x100 bytes have been inspected; semantics remain unknown.
+- `0x4A49A738` begins with shared_ptr-like release/destruction. The function beginning at `0x4A49A770` is separate and accesses `this+0x80`.
+
+### Current interpretation
+- VERIFIED: call/argument flow and the low-level data-structure operations listed above.
+- STRONG HYPOTHESIS: `0x4A3FAEF0` is a hash/bucket-style key lookup.
+- UNKNOWN: whether this lookup is the YCProfile property path, whether it relates to campaign unlocks, and whether any object in this chain reaches persistent storage.
+- No binary patch has been made.
+
+### Next investigation
+1. Inspect the complete `0x4A3DC708` function and its callers to identify the buffer format/parser.
+2. Inspect callers and concrete object constructors for `0x4A3FAEF0`; identify the table and key/value object types.
+3. Trace the objects passed through `0x4A546E10` and `0x4A546FF4` back to their owning class and determine whether it is YCProfile, a generic property manager, or an unrelated container.
+4. Keep campaign-unlock and persistence conclusions separate until a verified state field and read/write path are found.

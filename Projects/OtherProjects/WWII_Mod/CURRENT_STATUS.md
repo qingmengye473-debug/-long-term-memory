@@ -1,6 +1,6 @@
 # WWII Mod — Current Status
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 ## Goal
 Research and modify the first-generation Android game **Strategy & Tactics: World War II** (HeroCraft, package `com.herocraft.game.ww2`, version 1.2.38 / versionCode 10238).
@@ -91,3 +91,20 @@ Consequences:
 - Distinguish VERIFIED / HYPOTHESIS / UNKNOWN.
 - Generic Marmalade APIs are not proof of game-specific save routines.
 - Android overlay permission alone does not grant access to another app's private files or process memory.
+
+## 2027-01-02 — YCProfile RTTI and vtable identification
+
+### Verified from user-provided terminal output
+- Vtable address point 0x4A99E300 has Itanium ABI prefix: vtable[-2] = 0 (offset-to-top), vtable[-1] = 0x4A99E1F8 (typeinfo pointer).
+- RTTI object 0x4A99E1F8 contains type_info vptr 0x4A9B9840, name pointer 0x4A7FB790 -> N3com9herocraft3sdk9YCProfileE, and parent RTTI 0x4A99AE60 (DObject). Thus 0x4A99E300 is confirmed as the YCProfile vtable address point.
+- Vtable address point 0x4A99E2A0 has vtable[-2] = 0 and vtable[-1] = 0x4A99E210.
+- RTTI object 0x4A99E210 contains type_info vptr 0x4A9B9840, name pointer 0x4A7FB7B0 -> N3com9herocraft3sdk9YCProfile15DelegateAdapterE, and parent RTTI 0x4A99AE60 (DObject). Thus 0x4A99E2A0 is confirmed as the YCProfile::DelegateAdapter vtable address point.
+- Both YCProfile and YCProfile::DelegateAdapter directly inherit DObject; neither is a subclass of the other.
+- Relevant YCProfile vtable entries include 0x4A49B580 and 0x4A49B78C. DelegateAdapter entries include 0x4A49AA54 and 0x4A49AA90. Their semantics are not yet established.
+- Searching the extracted image for the literal 8-byte value 0x4A99E300 returned zero hits. This does not prove the vtable is unreferenced: ARM64 code may materialize its address through ADRP+ADD or ADRP+LDR sequences.
+- Pointer scans around 0x4A99E300, 0x4A99E2A0, and 0x4A99E1F8 confirmed the local RTTI/vtable cluster but did not identify a code reference or constructor caller.
+
+### Interpretation limits
+- This confirms C++ type identities and direct DObject parent relationships only.
+- It does not establish that YCProfile stores single-player campaign progress, unlock state, or local save data.
+- The relationship between YCProfile, LocalProfileImpl, and YCProfilePropertiesManager remains to be traced.

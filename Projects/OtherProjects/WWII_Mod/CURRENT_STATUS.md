@@ -108,3 +108,57 @@ Consequences:
 - This confirms C++ type identities and direct DObject parent relationships only.
 - It does not establish that YCProfile stores single-player campaign progress, unlock state, or local save data.
 - The relationship between YCProfile, LocalProfileImpl, and YCProfilePropertiesManager remains to be traced.
+
+## 2027-01-02 — Expanded YCProfile / LocalProfileImpl investigation
+
+### LocalProfileImpl
+- RTTI name VA 0x4A8054E0; RTTI record file offset 0x9CBCED; parent RTTI 0x4A99AE60 = DObject.
+- Vtable address point 0x4A9AA9A0. Slots [5] 0x4A5468A8 and [6] 0x4A546A3C release shared_ptr-like members and reset vptr; cleanup/destructor-like, not demonstrated save read/write.
+- Constructor 0x4A546BD8 has a unique direct caller at 0x4A49CF5C.
+- Owner constructor spans 0x4A49CE04–0x4A49D194. It attaches LocalProfileImpl at member +0xB8 using shared_ptr-like helper 0x4A0021BC. Members +0x90, +0x98, +0xA0, +0xB0 also receive objects; semantic roles unknown.
+- The owner constructor builds a string resembling //update.herocraft.com/jaa/ and passes a constructed object to 0x4A3E697C. Follow-up analysis established 0x4A3E697C is a string/buffer construction/copy helper, not proof of URL consumption or save I/O.
+- A member vtable is initialized to 0x4A99E300 (YCProfile); a nearby object/vtable value 0x4A99E2A0 is YCProfile::DelegateAdapter. This supports an association in the containing object, not a save-manager conclusion.
+
+### YCProfilePropertiesManager
+- RTTI name VA 0x4A8055B0; RTTI record file offset 0x9CBD9D; parent RTTI 0x4A9AA9F0 = PropertiesManager.
+- Vtable address point 0x4A9AABC0. Inspected methods perform generic property-map/container operations and shared-pointer handling. No direct file I/O was found in the inspected methods.
+- Do not conflate YCProfilePropertiesManager with YCProfile or LocalProfileImpl; ownership and runtime data flow remain unresolved.
+
+### YCProfile vtable functions and helpers
+- YCProfile vtable 0x4A99E300 includes 0x4A49B580, 0x4A49B78C, 0x4A49AD38, and methods around 0x4A49A658–0x4A49A6C0.
+- 0x4A49B580 and 0x4A49B78C release shared_ptr-like members at +0x20/+0x28, reset vptr to PromotionInfo vtable 0x4A99E240, process flags, and call cleanup helpers. Destructor/cleanup-like, not evidence of persistence.
+- 0x4A3DF05C releases/clears object member +0x10. 0x4A3E6254 manipulates object bitfields/counts according to flags at +0x0C. Neither showed file I/O.
+- 0x4A3E629C is a generic indexed handle/table lookup with generation/validity checks; not a save reader.
+- 0x4A6F1B50 branches to 0x4A6F8B48 and 0x4A6F1B54 to 0x4A6F8B2C; likely allocation/deallocation plumbing, exact names unconfirmed.
+- 0x4A3DE56C accesses global 0x4A9C4BB0 and appears lazy-init/synchronization-related; semantics unknown.
+- 0x4A3DBB30 uses global tables and integer operations; caller 0x4A49B978 passes a value from [x19+0x88]. Profile/save relationship unproven.
+- 0x4A3DE870 appears to be generic object/buffer initialization and cleanup, not demonstrated save handling.
+
+### Latest unresolved call chain: 0x4A547AA0
+User-provided disassembly shows:
+1. Input object x0 is saved in x20.
+2. Second argument is dereferenced and its pointee reference count incremented, consistent with a shared_ptr-like wrapper.
+3. Member [x20+0x30] is passed to 0x4A3E2DE8; the return value is wrapped in a temporary shared_ptr-like object via 0x4A3E1C74.
+4. 0x4A546FF4 is called with x0=this, x1 pointing to the derived shared object, and x8 pointing to an output temporary.
+5. 0x4A48F95C is called on that output temporary with argument 0; its integer return value is returned.
+This is an accessor/lookup hypothesis only. It is NOT proven to read a profile property or persistent save.
+Immediate functions to inspect: 0x4A546FF4, 0x4A48F95C, 0x4A3E2DE8, 0x4A3E1C74, and 0x4A49A738.
+
+### Persistence evidence and limits
+- Imports include s3eFileRead, s3eFileWrite, s3eFileCheckExists, s3eFileOpen, s3eSecureStoragePut, and s3eSecureStorageGet. Presence alone does not identify game-specific save paths.
+- String GGUISettingsScreen::isServerSaveExistsResult exists = <%d>, errorCode = <%d> proves a server-save-exists callback/log string exists, not that single-player campaign progress is stored remotely.
+- SubNetworkSet actions include submitProgress, deleteProgress, getProgress_Action, syncAchievementsProgress, YourCraft_GetProfileInfo_Action, and YourCraft_UpdateProfileInfo_Action. These indicate online/social profile APIs, not necessarily campaign-save persistence.
+- SQLite-related strings exist, but no proof that SQLite stores local player progress.
+- Config strings around image+0x7FC110 include _PP13145_ and [pltf] [prod] [port] [prov] [ver] [country]; no demonstrated link to campaign saves.
+- Shader cache routines 0x4A458904–0x4A458960 and resource-group loaders 0x4A77A8E4/0x4A77A9B8 were excluded as unrelated to player saves.
+
+### Resource modification lead
+- RTTI includes hoi::tutorial::TAChangeResourceAmount.
+- Candidate execution function at 0x38B19C reads a target object ID from target +0x1C, looks up the object in a manager collection, calls a virtual getter at vtable +0xF8, adds delta at +0x24, then calls virtual setter at +0x108. A boolean getter at +0xC0 controls a notification path.
+- This proves a generic tutorial action changes a selected numeric object. It does NOT prove that object is the player's campaign resource balance. Follow the manager lookup and identify the concrete target type.
+
+### Current conclusions
+- VERIFIED: class identities and several generic property/lifetime operations.
+- HYPOTHESIS: 0x4A547AA0 is an object/property lookup accessor chain.
+- UNKNOWN: which object stores local campaign unlocks, whether YCProfile participates in offline persistence, where campaign resource values live, and the actual save file/key.
+- No patch, overlay, or modified APK has been built or tested.

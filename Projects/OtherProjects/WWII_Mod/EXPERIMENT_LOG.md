@@ -69,3 +69,47 @@ Reparse Type 0 and Type 4 from raw bytes using exact block boundaries. Decode al
 - VERIFIED: vtable/typeinfo identities for YCProfile and YCProfile::DelegateAdapter, plus their direct DObject parent.
 - UNKNOWN: constructor/caller, object ownership, relation to LocalProfileImpl / YCProfilePropertiesManager, and whether this SDK object handles single-player saves or campaign progression.
 - Do not claim the YourCraft profile path is the campaign save path without further evidence.
+
+## 2027-01-02 — LocalProfileImpl, YCProfilePropertiesManager, and accessor-chain update
+
+### LocalProfileImpl
+- RTTI name VA 0x4A8054E0; RTTI record file offset 0x9CBCED; parent RTTI 0x4A99AE60 = DObject.
+- Vtable address point 0x4A9AA9A0.
+- Constructor 0x4A546BD8 has unique direct caller 0x4A49CF5C.
+- Owner constructor 0x4A49CE04–0x4A49D194 attaches LocalProfileImpl at +0xB8 using shared_ptr-like helper 0x4A0021BC. Members +0x90/+0x98/+0xA0/+0xB0 also receive objects; semantic roles unknown.
+- Vtable methods 0x4A5468A8 and 0x4A546A3C release shared_ptr-like members and reset vptr; cleanup/destructor-like, not save read/write.
+- Owner constructor builds a string resembling //update.herocraft.com/jaa/. Function 0x4A3E697C was followed up and is a string/buffer construction/copy helper; no proof of URL consumption or save I/O.
+
+### YCProfilePropertiesManager
+- RTTI name VA 0x4A8055B0; RTTI record file offset 0x9CBD9D; parent RTTI 0x4A9AA9F0 = PropertiesManager.
+- Vtable address point 0x4A9AABC0. Inspected methods perform generic property-map/container operations and shared-pointer handling; no direct file I/O identified.
+
+### YCProfile helpers
+- 0x4A49B580 and 0x4A49B78C release members +0x20/+0x28, reset vptr to PromotionInfo vtable 0x4A99E240, process flags, and call cleanup helpers. Destructor/cleanup-like.
+- 0x4A3DF05C releases/clears member +0x10.
+- 0x4A3E6254 manipulates object flags/counts; no persistence evidence.
+- 0x4A3E629C is a generic indexed handle-table lookup with generation/validity checks.
+- 0x4A6F1B50 and 0x4A6F1B54 branch to allocator/deallocator-looking helpers 0x4A6F8B48 and 0x4A6F8B2C; exact semantics unconfirmed.
+- 0x4A3DE56C accesses global 0x4A9C4BB0; appears lazy-init/synchronization-related, exact semantics unknown.
+- 0x4A3DBB30 uses global tables and integer operations; caller 0x4A49B978 passes [x19+0x88]. No profile/save relation established.
+- 0x4A3DE870 appears generic object/buffer initialization and cleanup.
+
+### Latest user-provided disassembly: 0x4A547AA0
+- Saves input x0 in x20.
+- Dereferences second argument and increments pointee reference count, consistent with shared_ptr-like wrapper.
+- Passes [x20+0x30] to 0x4A3E2DE8; wraps returned pointer in a temporary shared_ptr-like object via 0x4A3E1C74.
+- Calls 0x4A546FF4 with this object, the derived shared object, and output temporary in x8.
+- Calls 0x4A48F95C on output temporary with argument 0 and returns its integer result.
+- Interpretation is only an accessor/lookup hypothesis. Not proven to read profile properties or persistent save.
+- Next disassembly targets: 0x4A546FF4 (0x180 bytes), 0x4A48F95C (0x180), 0x4A3E2DE8 (0x100), 0x4A3E1C74 (0x100), 0x4A49A738 (0x80).
+
+### Online/persistence and resource leads
+- String GGUISettingsScreen::isServerSaveExistsResult exists = <%d>, errorCode = <%d> is a server-save-exists callback/log string; not proof of server-stored single-player progress.
+- Online/social actions include SubNetworkSet::submitProgress, deleteProgress, getProgress_Action, syncAchievementsProgress, YourCraft_GetProfileInfo_Action, and YourCraft_UpdateProfileInfo_Action. Their relation to offline campaign state is unresolved.
+- s3eFileRead/Write/Open/CheckExists and s3eSecureStoragePut/Get imports exist; no game-specific save path identified.
+- SQLite strings exist; no proof SQLite is used for local progress.
+- Config strings near image+0x7FC110 include _PP13145_ and [pltf] [prod] [port] [prov] [ver] [country], with no proven save relation.
+- TAChangeResourceAmount execution at 0x38B19C reads target ID +0x1C, calls virtual getter +0xF8, adds delta +0x24, then calls virtual setter +0x108. The concrete object type and whether it is player resources remain unknown.
+- Shader cache 0x4A458904–0x4A458960 and resource-group loaders 0x4A77A8E4/0x4A77A9B8 were excluded from save-path investigation.
+
+No campaign unlock/resource patch, overlay, or modified APK has been implemented or tested.

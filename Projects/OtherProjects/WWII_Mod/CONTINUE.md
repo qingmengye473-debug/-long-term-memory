@@ -66,3 +66,14 @@ Old <HI parser is wrong. Parse six-byte records as <HHH: offset_high, offset_low
 - Keep VERIFIED / HYPOTHESIS / UNKNOWN separate.
 - Do not report GitHub sync unless a real commit succeeds and remote read-back confirms it.
 - No campaign unlock patch, resource editor, overlay, or modified APK has been implemented or verified yet.
+
+
+## 2027-01-02 update — next reverse-engineering step
+
+Termux Capstone 5.0.7 successfully decoded the latest targets. Prioritize:
+1. Disassemble the complete `0x4A3DC708` function and inspect its callers; it receives a compact length+buffer object and mode/limit values 10 or 16.
+2. Inspect callers and constructors of `0x4A3FAEF0`. Current instructions show bucket selection using `this+0x30` and `this+0x38`, 0x20-byte entries under `this+0x20`, key comparison via virtual slot +0x48, and a matched value returned from entry +0x10. Hash/bucket lookup is a strong hypothesis, not a confirmed business meaning.
+3. Trace the owner class for `this+0x38` and `this+0x40` in `0x4A546FF4` / `0x4A546E10`.
+4. Do not classify this as YCProfile, campaign progress, or persistence until concrete callers/types and state flow prove it.
+
+Verified environment: extracted payload exists at `analysis/s3e_extract/WWII_aarch64`; Termux has Capstone 5.0.7 and llvm-objdump.

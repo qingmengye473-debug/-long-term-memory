@@ -52,3 +52,20 @@ Thus `0x009B` is likely the high half of the target offset, not a record type. T
 
 ## Next action
 Reparse Type 0 and Type 4 from raw bytes using exact block boundaries. Decode all Type 4 entries as `<HHH`, calculate `(hi << 16) | lo`, validate every import index against Type 0 count, validate every target offset against code memory size and alignment, then print a compact summary and inspect a few correctly addressed target slots.
+
+## 2027-01-02 — YCProfile RTTI and vtable confirmation
+
+### User-provided observations
+- The vtable address point 0x4A99E300 has a zero offset-to-top at -0x10 and typeinfo pointer 0x4A99E1F8 at -0x08.
+- RTTI 0x4A99E1F8 points to the mangled name at 0x4A7FB790: N3com9herocraft3sdk9YCProfileE. Its parent RTTI pointer is 0x4A99AE60 (DObject).
+- The vtable address point 0x4A99E2A0 has a zero offset-to-top at -0x10 and typeinfo pointer 0x4A99E210 at -0x08.
+- RTTI 0x4A99E210 points to the mangled name at 0x4A7FB7B0: N3com9herocraft3sdk9YCProfile15DelegateAdapterE. Its parent RTTI pointer is also 0x4A99AE60 (DObject).
+- Therefore both classes directly inherit DObject; DelegateAdapter is not derived from YCProfile.
+- YCProfile vtable includes entries 0x4A49B580 and 0x4A49B78C; DelegateAdapter vtable includes 0x4A49AA54 and 0x4A49AA90. Function meanings remain unknown.
+- A literal 64-bit search for 0x4A99E300 returned no hits. This is inconclusive because ARM64 code can construct addresses using ADRP+ADD/LDR.
+- A nearby pointer scan found the RTTI/vtable cluster, but no code reference or constructor caller.
+
+### Conclusion
+- VERIFIED: vtable/typeinfo identities for YCProfile and YCProfile::DelegateAdapter, plus their direct DObject parent.
+- UNKNOWN: constructor/caller, object ownership, relation to LocalProfileImpl / YCProfilePropertiesManager, and whether this SDK object handles single-player saves or campaign progression.
+- Do not claim the YourCraft profile path is the campaign save path without further evidence.

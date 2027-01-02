@@ -2,6 +2,24 @@
 
 Read `CURRENT_STATUS.md` first.
 
+## Current focus (2027-01-02): trace YCProfile implementation
+
+Confirmed type identities:
+- YCProfile vtable address point: 0x4A99E300; RTTI object: 0x4A99E1F8; mangled name at 0x4A7FB790 is N3com9herocraft3sdk9YCProfileE; parent RTTI 0x4A99AE60 = DObject.
+- YCProfile::DelegateAdapter vtable address point: 0x4A99E2A0; RTTI object: 0x4A99E210; mangled name at 0x4A7FB7B0 is N3com9herocraft3sdk9YCProfile15DelegateAdapterE; parent RTTI 0x4A99AE60 = DObject.
+- Both classes directly inherit DObject. Do not describe DelegateAdapter as a subclass of YCProfile.
+
+### Next investigation steps
+1. Disassemble YCProfile vtable methods 0x4A49B580 and 0x4A49B78C; establish their semantics and follow any calls to property, file, secure-storage, or network routines.
+2. Disassemble DelegateAdapter methods 0x4A49AA54 and 0x4A49AA90 for context, but prioritize YCProfile.
+3. Find constructor/vtable initialization references using ARM64 ADRP+ADD/LDR-aware analysis. A literal 8-byte search for 0x4A99E300 returned zero and is not evidence of no references.
+4. Trace constructor callers and member ownership. Compare with LocalProfileImpl and YCProfilePropertiesManager only when supported by call/data flow.
+5. Keep the key question open: does YCProfile participate in single-player campaign progress/save persistence, or only online account/profile functionality? No evidence currently proves either.
+
+## Secondary pending task: validate XE3U Type 4 import bindings
+
+Continue with the existing Type 4 validation procedure below after the YCProfile method trace, unless the investigation yields a strong reason to switch priorities.
+
 ## Immediate next task: validate Type 4 import bindings
 
 Working directory:

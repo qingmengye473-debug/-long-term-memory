@@ -1,78 +1,68 @@
 # Continue — WWII Mod
 
-Read `CURRENT_STATUS.md` first.
+Read CURRENT_STATUS.md and EXPERIMENT_LOG.md first.
 
-## Current focus (2027-01-02): trace YCProfile implementation
+## Immediate task — resolve 0x4A547AA0 call chain
 
-Confirmed type identities:
-- YCProfile vtable address point: 0x4A99E300; RTTI object: 0x4A99E1F8; mangled name at 0x4A7FB790 is N3com9herocraft3sdk9YCProfileE; parent RTTI 0x4A99AE60 = DObject.
-- YCProfile::DelegateAdapter vtable address point: 0x4A99E2A0; RTTI object: 0x4A99E210; mangled name at 0x4A7FB7B0 is N3com9herocraft3sdk9YCProfile15DelegateAdapterE; parent RTTI 0x4A99AE60 = DObject.
-- Both classes directly inherit DObject. Do not describe DelegateAdapter as a subclass of YCProfile.
+The latest user-provided disassembly shows a shared_ptr-like lookup/accessor sequence. It is not yet proven to be a profile property read or save operation.
 
-### Next investigation steps
-1. Disassemble YCProfile vtable methods 0x4A49B580 and 0x4A49B78C; establish their semantics and follow any calls to property, file, secure-storage, or network routines.
-2. Disassemble DelegateAdapter methods 0x4A49AA54 and 0x4A49AA90 for context, but prioritize YCProfile.
-3. Find constructor/vtable initialization references using ARM64 ADRP+ADD/LDR-aware analysis. A literal 8-byte search for 0x4A99E300 returned zero and is not evidence of no references.
-4. Trace constructor callers and member ownership. Compare with LocalProfileImpl and YCProfilePropertiesManager only when supported by call/data flow.
-5. Keep the key question open: does YCProfile participate in single-player campaign progress/save persistence, or only online account/profile functionality? No evidence currently proves either.
+Run from Termux:
+```bash
+cd ~/WWII_Mod
+python - <<'PY'
+from capstone import Cs, CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN
 
-## Secondary pending task: validate XE3U Type 4 import bindings
+d = open("analysis/s3e_extract/WWII_aarch64", "rb").read()
+BASE, CODE = 0x4A000000, 0x21375
+md = Cs(CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN)
 
-Continue with the existing Type 4 validation procedure below after the YCProfile method trace, unless the investigation yields a strong reason to switch priorities.
+for va, size in [
+    (0x4A546FF4, 0x180),
+    (0x4A48F95C, 0x180),
+    (0x4A3E2DE8, 0x100),
+    (0x4A3E1C74, 0x100),
+    (0x4A49A738, 0x80),
+]:
+    off = CODE + va - BASE
+    print(f"\\n===== {va:#x} =====")
+    for i in md.disasm(d[off:off+size], va):
+        print(f"{i.address:08X}: {i.mnemonic:8} {i.op_str}")
+PY
+```
 
-## Immediate next task: validate Type 4 import bindings
+Track x0/x1/x8 and object offsets. Determine whether 0x4A546FF4 is a map/property lookup, what 0x4A48F95C does to the output temporary, and why it receives argument 0. Inspect callers before assigning semantics. Do not call it a save read unless the chain reaches a concrete persistence backend or verified save key/path.
 
-Working directory:
-`cd ~/WWII_Mod`
+## Campaign unlock investigation
+1. Trace CampaignInfo, LevelLoader, LevelTaskProgress, Profile, and campaign-selection UI event handlers.
+2. Identify the exact locked/unlocked state field and owner.
+3. Trace reads/writes to determine whether state is local, online, or derived from mission prerequisites.
+4. Only then design a minimal offline patch and verify in-game.
 
-Payload:
-`analysis/s3e_extract/WWII_aarch64`
+## Resource editor investigation
+1. Continue from TAChangeResourceAmount execution at 0x38B19C.
+2. Trace manager collection lookup using target ID at +0x1C.
+3. Identify the concrete object whose virtual getter (+0xF8) and setter (+0x108) are called.
+4. Determine whether it represents campaign/player resources or tutorial/task variables.
+5. Android overlay permission alone does not grant another app's private storage or process-memory access.
 
-External references:
-- https://github.com/LuisFellp/sims3port/blob/main/docs/s3e-format.md
-- https://github.com/PKpro4/VectorVita/blob/main/source/s3e_loader.c
-- https://github.com/knot126/Marmalade-Modding/blob/trunk/dump_s3e.py
+## Confirmed facts
+- YCProfile vtable address point 0x4A99E300; RTTI 0x4A99E1F8; name N3com9herocraft3sdk9YCProfileE; parent DObject.
+- YCProfile::DelegateAdapter vtable address point 0x4A99E2A0; RTTI 0x4A99E210; name N3com9herocraft3sdk9YCProfile15DelegateAdapterE; parent DObject. It is not a subclass of YCProfile.
+- LocalProfileImpl vtable 0x4A9AA9A0; constructor 0x4A546BD8; unique direct caller 0x4A49CF5C; owner constructor 0x4A49CE04–0x4A49D194 attaches it at +0xB8.
+- YCProfilePropertiesManager vtable 0x4A9AABC0; parent RTTI PropertiesManager; inspected methods are generic property-container operations, no direct file I/O found.
+- 0x4A49B580 and 0x4A49B78C are cleanup/destructor-like.
+- 0x4A3E629C is a generic indexed handle-table lookup.
+- 0x4A3E697C is a string/buffer construction helper, not proof of URL use.
+- s3e file/secure-storage imports and online profile/progress actions do not identify the offline campaign save path.
+- TAChangeResourceAmount at 0x38B19C is a generic numeric-target update lead; concrete target remains unknown.
 
-### Important correction
-Do **not** use the old `<HI` Type 4 parser. The matching XE3U loader references describe each Type 4 record as:
-`<HHH = offset_high, offset_low, import_index>`.
-Target image offset = `(offset_high << 16) | offset_low`.
-The apparent `0x009B` is likely the high 16 bits of the target offset, not a record type.
-
-### Step 1 — Parse exact Type 0 and Type 4 blocks
-- Walk fixup blocks using `type:u32, size:u32`; size includes the 8-byte header.
-- Type 0 payload begins with a 16-bit import count, then NUL-terminated names.
-- Type 4 payload begins with a 32-bit count, followed by 6-byte `<HHH` records.
-- Check all names end inside the Type 0 block.
-- Check Type 4 block consumes exactly its declared payload (allow only documented trailing padding if present).
-- Verify all import indices are less than the Type 0 import count.
-
-### Step 2 — Validate target offsets
-For each Type 4 record:
-- target = `(hi << 16) | lo`.
-- Check 4-byte alignment and `target + 4 <= code_mem_size`.
-- Classify target as text if `target < data_offset`, otherwise data.
-- For file-backed target slots, inspect `payload[code_offset + target : code_offset + target + 4]`.
-- If target is in BSS, note it is zero-fill at load time and cannot be read from the file image.
-- Do not inspect `CODE + old_pseudo_offset`.
-
-### Step 3 — Report
-Print:
-- Type 0 import count and exact names.
-- Type 4 record count.
-- Invalid import indices / invalid offsets / unaligned offsets.
-- Target range min/max and text/data/BSS counts.
-- For each import name, number of Type 4 bindings and a few target offsets.
-- First 20 and last 20 decoded records.
-- A small sample of correctly addressed slots.
-
-### Other investigation leads (after Type 4 is validated)
-- Trace `TAChangeResourceAmount` into the actual resource object and identify whether it is campaign/player resources.
-- Trace `LocalProfileImpl` / `YCProfile` and campaign progression for unlock persistence.
-- Avoid repeating completed string greps unless the source file changes.
+## Secondary task — XE3U Type 4 validation
+Old <HI parser is wrong. Parse six-byte records as <HHH: offset_high, offset_low, import_index. Target = (offset_high << 16) | offset_low. Validate all 362 records against Type 0 import table and code memory range. See EXPERIMENT_LOG.md for details. Do not reuse old pseudo-offsets or old target-byte samples.
 
 ## Constraints
-- Work only under `~/WWII_Mod`.
+- Work only under ~/WWII_Mod; do not confuse it with ~/DeltaMusic or ~/DeltaAI.
 - Never overwrite original APK or raw extracted payload.
+- Do not rerun already-passed checks without reason.
 - Keep VERIFIED / HYPOTHESIS / UNKNOWN separate.
-- Do not claim a patch works without build and runtime verification.
+- Do not report GitHub sync unless a real commit succeeds and remote read-back confirms it.
+- No campaign unlock patch, resource editor, overlay, or modified APK has been implemented or verified yet.
